@@ -118,26 +118,16 @@
 
   // ───────────────────────────── OUTILS ─────────────────────────────
   var $ = function(i){ return document.getElementById(i); };
-  // MODE ESSAI (pour filmer avant l'ouverture) : calendrier.elkhab.com/?essai=film-k7q2
-  // le calendrier se croit au 1er décembre ; rien n'est enregistré (ni registre, ni téléphone), aucun gain n'arrive au panier
-  var ESSAI = /[?&]essai=film-k7q2(&|$)/.test(location.search);
-  function simulation(action){
-    var r = { ok: true, inscrite: true, jour: 1, ouvert: false, jours: [], codeAmie: 'ESSAI1', gagnantes: {}, tirage: 6, chancesDimanche: 0, chances24: 0, amies: 0 };
-    if(action === 'ouvrir'){ r.ouvert = true; r.jours = [1]; r.chancesDimanche = 1; r.chances24 = 1; }
-    return new Promise(function(ok){ setTimeout(function(){ ok(r); }, 300); });
-  }
   function lire(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
-  function ecrire(k, v){ if(ESSAI) return; try { if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e){} }
+  function ecrire(k, v){ try { if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e){} }
   function valideMail(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); }
   // la date à Paris, quel que soit le réglage du téléphone
   function paris(){
-    if(ESSAI) return { year: 2026, month: 12, day: 1, hour: 10, minute: 0, second: 0 };
     var p = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
     var o = {}; p.forEach(function(x){ o[x.type] = +x.value; }); return o;
   }
   function appeler(action, donnees){
     donnees = donnees || {}; donnees.action = action;
-    if(ESSAI) return simulation(action);
     // « text/plain » : Google accepte la demande sans vérification préalable du navigateur
     return fetch(REGLAGES.registre, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(donnees), redirect: 'follow' })
       .then(function(r){ return r.json(); });
@@ -145,7 +135,6 @@
   // le gain du jour, gardé jusqu'à minuit et lisible par le panier sur tous les sites elkhab.com
   function domaine(){ return /(^|\.)elkhab\.com$/.test(location.hostname) ? '; domain=.elkhab.com' : ''; }
   function garderGain(jour){
-    if(ESSAI) return;
     var p = paris(), reste = ((23 - p.hour) * 3600 + (59 - p.minute) * 60 + (60 - p.second));
     document.cookie = 'eb_calendrier=' + REGLAGES.annee + '-12-' + (jour < 10 ? '0' : '') + jour + (estCollab(jour) ? '-c' : '') + '; max-age=' + reste + '; path=/' + domaine() + '; SameSite=Lax';
   }
@@ -183,7 +172,6 @@
   var tir = null, fond = null;
   var etat = 'ferme', anims = [], attente = false, compte1 = false, P = 'perspective(420px) ', demT = null, nlT = null;
   var S = { email: lire('ebcal_email') || '', inscrite: false, jour: 0, ouvert: false, jours: [], codeAmie: lire('ebcal_code') || '', tirage: 0, chancesDimanche: 0, chances24: 0, gagnantes: {} };
-  if(ESSAI) S.email = 'essai@elkhab.com';
   var periode = '';          // avant / jeu / apres
   var nbPart = +(lire('ebcal_partages') || 0);
   // lien d'amie ou de collaboratrice : gardé pour l'inscription
