@@ -27,16 +27,12 @@ var BALANCE = {
     inci: "calm-balance-jour",
     avis: "Balance Calm Jour",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-calm-jour-miniature.png",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-calm-balance-jour.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. BOÎTE + FLACON
-        "https://elkhabskincare.github.io/elkhab-site/balance-calm-jour-boite-flacon.png",
-        // 📷 2. FLACON SEUL
-        "https://elkhabskincare.github.io/elkhab-site/balance-calm-jour-flacon.png",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-calm-balance-jour-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-calm-balance-jour-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/TEXTURE_CALM_JOUR_3.png?v=1793810533",
-        // 📷 4. VISAGE
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/VISAGE_CALM_JOUR_4.png?v=1793810536"
       ]
     },
@@ -97,14 +93,11 @@ var BALANCE = {
     inci: "calm-balance-nuit",
     avis: "Balance Calm Nuit",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-calm-nuit-miniature.png",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-calm-balance-nuit.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. BOÎTE + FLACON
-        "https://elkhabskincare.github.io/elkhab-site/balance-calm-nuit-boite-flacon.png",
-        // 📷 2. FLACON SEUL
-        "https://elkhabskincare.github.io/elkhab-site/balance-calm-nuit-flacon.png",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-calm-balance-nuit-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-calm-balance-nuit-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/TEXTURE_d91c1c53-6ad3-40e7-b6af-8bd6fc4320aa.png?v=1793810582"
       ]
     },
@@ -164,14 +157,11 @@ var BALANCE = {
     inci: "hydra-balance",
     avis: "Hydra Balance",
     media: {
-      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-hydra-balance-miniature-v7.jpg",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-hydra-balance.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. BOÎTE + FLACON
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-hydra-balance-1-boite-flacon-v7.jpg",
-        // 📷 2. FLACON SEUL
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-hydra-balance-2-flacon-v7.jpg",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-hydra-balance-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-hydra-balance-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/TEXTURE_68d4e2b1-4b7a-408e-b982-bdd0859e8f36.png?v=1793813457"
       ]
     },
@@ -232,16 +222,12 @@ var BALANCE = {
     inci: "fusion-balance",
     avis: "Fusion Balance",
     media: {
-      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-fusion-balance-miniature-v6.jpg",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-fusion-balance.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. BOÎTE + FLACON
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-fusion-balance-1-boite-flacon-v6.jpg",
-        // 📷 2. FLACON SEUL
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-fusion-balance-2-flacon-v6.jpg",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-fusion-balance-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-fusion-balance-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/TEXTURE_a83a3578-c07d-491a-8a83-e496c32dc0b0.png?v=1793697938",
-        // 📷 4. YEUX
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/IMAGE_YEUX.png?v=1793697938"
       ]
     },
@@ -261,19 +247,19 @@ var BALANCE = {
     ],
     routine: {
       etapes: [
-        { moment: "Le soir", soin: "fusion-balance", texte: "Agitez le flacon pour mélanger les deux phases. Imbibez un coton, posez-le quelques secondes sur les paupières fermées, puis glissez-le vers l'extérieur, sans frotter. Recommencez sur le visage jusqu'à ce que le coton ressorte propre. Pour un double nettoyage, poursuivez avec Milky Bloom." },
+        { moment: "Le soir", soin: "fusion-balance", texte: "Agitez le flacon pour mélanger les deux phases. Imbibez un coton, posez-le quelques secondes sur les paupières fermées, puis glissez-le doucement vers l'extérieur. Recommencez sur le visage jusqu'à ce que le coton ressorte propre. Pour un double nettoyage, poursuivez avec Milky Bloom." },
         { moment: "Le soir", soin: "calm-balance-nuit", texte: "Sur une peau nette, appliquez une à trois pressions de Balance Calm Nuit, selon vos besoins : elle apaise et nourrit la peau pendant votre sommeil." }
       ]
     },
     sections: [
       { titre: "L'expérience",
-        texte: "Un geste, et le maquillage s'efface. Fusion Balance réunit une phase huileuse et une phase aqueuse qui, mélangées d'un mouvement, dissolvent le maquillage des yeux et du visage, même waterproof ou longue tenue, en quelques secondes. Pas besoin de frotter : votre contour des yeux est préservé et vos cils ne sont pas malmenés.\nL'aloe vera, premier ingrédient de sa formule, associé à la glycérine, laisse une peau nette, souple et fraîche, jamais tiraillée. Sans parfum ajouté, il accompagne aussi bien les peaux sensibles que les démaquillages du quotidien." },
+        texte: "Un geste, et le maquillage s'efface. Fusion Balance réunit une phase huileuse et une phase aqueuse qui, mélangées d'un mouvement, dissolvent le maquillage des yeux et du visage, même waterproof ou longue tenue, en quelques secondes. Le contour des yeux est respecté et les cils ne sont pas malmenés.\nL'aloe vera, premier ingrédient de sa formule, associé à la glycérine, laisse une peau nette, souple et fraîche, jamais tiraillée. Sans parfum ajouté, il accompagne aussi bien les peaux sensibles que les démaquillages du quotidien." },
       { titre: "Pourquoi vous allez l'aimer",
         texte: "Son secret tient dans ses deux phases. La phase huileuse capte les pigments et la texture du maquillage, même waterproof ou longue tenue. La phase aqueuse rince les impuretés et laisse une sensation de fraîcheur, sans film gras.\nLe choix des maquilleurs professionnels pour le démaquillage des yeux, il s'adapte à vos habitudes : seul pour un démaquillage complet, ou en première étape d'un double nettoyage, avant votre nettoyant. La peau garde ses huiles naturelles, celles qui protègent sa barrière." },
       { titre: "Bénéfices clés",
-        liste: ["Yeux et visage en un geste : il dissout le maquillage, même waterproof, sans frotter", "Une peau qui ne tiraille pas : il nettoie sans retirer les huiles naturelles de la peau", "La fraîcheur de l'aloe vera, premier ingrédient de la formule", "Polyvalent : seul, ou en première étape du double nettoyage"] },
+        liste: ["Yeux et visage en un geste : il dissout le maquillage, même waterproof", "Une peau qui ne tiraille pas : il nettoie sans retirer les huiles naturelles de la peau", "La fraîcheur de l'aloe vera, premier ingrédient de la formule", "Polyvalent : seul, ou en première étape du double nettoyage"] },
       { titre: "Pensé pour",
-        texte: "Tous les types de peau, y compris sensibles, et toutes celles qui veulent un démaquillage efficace des yeux, sans parfum et sans frotter." },
+        texte: "Tous les types de peau, y compris sensibles, et toutes celles qui veulent un démaquillage efficace des yeux, sans parfum." },
       { titre: "Texture & sensorialité",
         texte: "Deux phases visibles dans le flacon, qui fusionnent dès qu'on l'agite. La texture glisse sur la peau, fond sur le maquillage puis disparaît, laissant une peau nette et fraîche. Sans parfum ajouté, pour un geste épuré." },
       { titre: "Engagement ELKHA.B",
@@ -282,7 +268,7 @@ var BALANCE = {
     accord: {
       fiche: "calm-balance-nuit",
       nom: "Balance Calm Nuit",
-      texte: "Le rituel du soir des peaux sensibles.\nFusion Balance démaquille les yeux et le visage sans frotter.\nBalance Calm Nuit apaise et nourrit la peau pendant votre sommeil.",
+      texte: "Le rituel du soir des peaux sensibles.\nFusion Balance démaquille les yeux et le visage en douceur.\nBalance Calm Nuit apaise et nourrit la peau pendant votre sommeil.",
       prix: "36,90€",
       variantId: "60321802289497"
     }
@@ -301,14 +287,11 @@ var BALANCE = {
     inci: "ceramide-night-restore",
     avis: "Ceramide Night Restore",
     media: {
-      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-ceramide-night-restore-miniature-v6.jpg",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-ceramide-night-restore.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. BOÎTE + FLACON
-        "https://elkhabskincare.github.io/elkhab-site/balance-ceramide-night-restore-boite-flacon.png",
-        // 📷 2. FLACON SEUL
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-ceramide-night-restore-2-flacon-v6.jpg",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-ceramide-night-restore-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-ceramide-night-restore-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/TEXTURE_CERAMIDE_NIGHT_RESTORE.png?v=1793812031"
       ]
     },
@@ -368,16 +351,12 @@ var BALANCE = {
     inci: "cellular-reveal",
     avis: "Cellular Reveal",
     media: {
-      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-cellular-reveal-miniature-v6.jpg",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-cellular-reveal.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. BOÎTE + FLACON
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-cellular-reveal-1-boite-flacon-v6.jpg",
-        // 📷 2. FLACON SEUL
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-cellular-reveal-2-flacon-v6.jpg",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-cellular-reveal-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-cellular-reveal-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/TEXTURE_ed684b00-a269-4809-aa95-f2c2b730d913.png?v=1793811843",
-        // 📷 4. VISAGE
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Comparatif_peau_avant_et_apres.png?v=1793811844"
       ]
     },
@@ -434,16 +413,12 @@ var BALANCE = {
     inci: "cellular-eye-restore",
     avis: "Cellular Eye Restore",
     media: {
-      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-cellular-eye-restore-miniature-v6.jpg",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-cellular-eye-restore.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. BOÎTE + FLACON
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-cellular-eye-restore-1-boite-flacon-v6.jpg",
-        // 📷 2. FLACON SEUL
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-cellular-eye-restore-2-flacon-v6.jpg",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-cellular-eye-restore-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-cellular-eye-restore-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Sculpture_cremeuse_ivoire_sur_fond_peche.png?v=1793974940",
-        // 📷 4. VISAGE
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/VISAGE_3f77e7a5-3a2d-4ba0-974e-7b4578b2cc9b.png?v=1793811380"
       ]
     },
@@ -504,14 +479,11 @@ var BALANCE = {
     inci: "active-lift",
     avis: "Active Lift",
     media: {
-      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-active-lift-miniature-v8.jpg",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-active-lift.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. BOÎTE + FLACON
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-active-lift-1-boite-flacon-v8.jpg",
-        // 📷 2. FLACON SEUL
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-active-lift-2-flacon-v8.jpg",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-active-lift-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-active-lift-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/TEXTURE_06a1d45e-98c6-4973-aec6-fb156d56eb71.png?v=1793974534"
       ]
     },
@@ -572,16 +544,12 @@ var BALANCE = {
     inci: "age-lift",
     avis: "Age Lift",
     media: {
-      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-age-lift-miniature-v6.jpg",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-age-lift.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. BOÎTE + FLACON
-        "https://elkhabskincare.github.io/elkhab-site/balance-age-lift-boite-flacon.png",
-        // 📷 2. FLACON SEUL
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-age-lift-2-flacon-v6.jpg",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-age-lift-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-age-lift-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Texture_rose_soyeuse_et_brillante.png?v=1793809129",
-        // 📷 4. VISAGE
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Gros_plan_realiste_d_un_oeil_souriant.png?v=1793809130"
       ]
     },
@@ -642,14 +610,11 @@ var BALANCE = {
     inci: "eye-lift",
     avis: "Eye Lift",
     media: {
-      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-eye-lift-miniature-v8.jpg",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-eye-lift.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. BOÎTE + FLACON
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-eye-lift-1-boite-flacon-v7.jpg",
-        // 📷 2. FLACON SEUL
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-eye-lift-2-flacon-v8.jpg",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-eye-lift-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-eye-lift-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/TEXTURE_e85beec6-d44a-46d8-8f0d-f3c33891593d.png?v=1793812462"
       ]
     },
@@ -711,16 +676,12 @@ var BALANCE = {
     inci: "bakuchiol-elixir",
     avis: "Bakuchiol Elixir",
     media: {
-      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-bakuchiol-elixir-miniature-v7.jpg",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-bakuchiol-elixir.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. BOÎTE + FLACON
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-bakuchiol-elixir-1-boite-flacon-v7.jpg",
-        // 📷 2. FLACON SEUL
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-bakuchiol-elixir-2-flacon-v7.jpg",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-bakuchiol-elixir-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-bakuchiol-elixir-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/TEXTURE_BAKUCHIOL.png?v=1793809224",
-        // 📷 4. VISAGE
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Portrait_macro_realiste_au_septum_dore.png?v=1793809225"
       ]
     },
@@ -781,16 +742,12 @@ var BALANCE = {
     inci: "bright-control",
     avis: "Bright Control",
     media: {
-      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-bright-control-miniature-v6.jpg",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-bright-control.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. BOÎTE + FLACON
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-bright-control-1-boite-flacon-v6.jpg",
-        // 📷 2. FLACON SEUL
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-bright-control-2-flacon-v6.jpg",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-bright-control-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-bright-control-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/TEXTURE_78c56c59-cbdf-43d7-ab9e-6648bdb6ce80.png?v=1793814159",
-        // 📷 4. VISAGE
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/VISAGE_SOPT_CONTROL_2.png?v=1793813315"
       ]
     },
@@ -847,16 +804,12 @@ var BALANCE = {
     inci: "spot-control",
     avis: "Spot Control",
     media: {
-      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-spot-control-miniature-v7.jpg",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-spot-control.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. BOÎTE + FLACON
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-spot-control-1-boite-flacon-v7.jpg",
-        // 📷 2. FLACON SEUL
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-spot-control-2-flacon-v7.jpg",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-spot-control-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-spot-control-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/TEXTURE_SPOT_CONTROL_3.png?v=1793813315",
-        // 📷 4. VISAGE
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/VISAGE_SOPT_CONTROL_2.png?v=1793813315"
       ]
     },
@@ -913,16 +866,12 @@ var BALANCE = {
     inci: "glyco-balance",
     avis: "Glyco Balance",
     media: {
-      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-glyco-balance-miniature-v6.jpg",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-glyco-balance.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. FLACON SEUL
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-glyco-balance-1-flacon-v6.jpg",
-        // 📷 2. DOS DU FLACON (composition)
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-glyco-balance-2-dos-v6.jpg",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-glyco-balance-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-glyco-balance-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/TEXTURE_ef8e4805-83a7-4864-81ac-eb869d05f1d1.png?v=1793813096",
-        // 📷 4. VISAGE
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Gros_plan_beaute_peau_radieuse.png?v=1793813098"
       ]
     },
@@ -977,14 +926,11 @@ var BALANCE = {
     inci: "aha-balance-peel",
     avis: "AHA Balance Peel",
     media: {
-      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-aha-balance-peel-miniature-v6.jpg",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-aha-balance-peel.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. BOÎTE + FLACON
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-aha-balance-peel-1-boite-flacon-v6.jpg",
-        // 📷 2. FLACON SEUL
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-aha-balance-peel-2-flacon-v6.jpg",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-aha-balance-peel-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-aha-balance-peel-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/TEXTURE_AHA_PEEL.png?v=1793809180"
       ]
     },
@@ -1041,16 +987,12 @@ var BALANCE = {
     inci: "cellular-renew",
     avis: "Cellular Renew",
     media: {
-      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-cellular-renew-miniature-v6.jpg",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-cellular-renew.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. BOÎTE + FLACON
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-cellular-renew-1-boite-flacon-v6.jpg",
-        // 📷 2. FLACON SEUL
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-cellular-renew-2-flacon-v6.jpg",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-cellular-renew-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-cellular-renew-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/TEXTURE_cbb6f776-9ef2-4a7b-b89e-d6bf4745c47a.png?v=1793811094",
-        // 📷 4. VISAGE
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Comparaison_avant-apres_du_front.png?v=1793811027"
       ]
     },
@@ -1112,14 +1054,11 @@ var BALANCE = {
     inci: "bha-balance",
     avis: "BHA Balance",
     media: {
-      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-bha-balance-miniature-v6.jpg",   // 📷 petite photo (routines, accord parfait) : flacon seul
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-bha-balance.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
       type: "diaporama",
       images: [
-        // 📷 1. FLACON SEUL
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-bha-balance-1-flacon-v6.jpg",
-        // 📷 2. DOS DU FLACON (composition)
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-bha-balance-2-dos-v6.jpg",
-        // 📷 3. TEXTURE
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-bha-balance-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-bha-balance-2.png",
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Portrait_monochrome_d_un_visage_ruisselant.png?v=1793810187"
       ]
     },
@@ -1174,10 +1113,13 @@ var BALANCE = {
     variantId: "60321991131481",
     avis: "Routine anti-âge",
     media: {
+      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-routine-anti-age-v10.png",   // 📷 petite photo (carte, recherche, panier) : inchangée
       type: "diaporama",
       images: [
-        // 📷 1. PHOTO DE LA ROUTINE
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-routine-anti-age-v10.png"
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-routine-anti-age-balance.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-active-lift-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-age-lift-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-eye-lift-1.png"
       ]
     },
     routine: {
@@ -1205,10 +1147,13 @@ var BALANCE = {
     variantId: "60321834402137",
     avis: "Routine essentielle",
     media: {
+      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-routine-essentielle-v8.png",   // 📷 petite photo (carte, recherche, panier) : inchangée
       type: "diaporama",
       images: [
-        // 📷 1. PHOTO DE LA ROUTINE
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-routine-essentielle-v8.png"
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-routine-essentielle.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-cellular-reveal-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-cellular-renew-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-cellular-eye-restore-1.png"
       ]
     },
     routine: {
@@ -1236,10 +1181,13 @@ var BALANCE = {
     variantId: "60322009776473",
     avis: "Routine anti-taches",
     media: {
+      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-routine-anti-taches-v9.png",   // 📷 petite photo (carte, recherche, panier) : inchangée
       type: "diaporama",
       images: [
-        // 📷 1. PHOTO DE LA ROUTINE
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-routine-anti-taches-v9.png"
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-routine-anti-taches.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-aha-balance-peel-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-bright-control-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-spot-control-1.png"
       ]
     },
     routine: {
@@ -1266,10 +1214,13 @@ var BALANCE = {
     variantId: "60322013479257",
     avis: "Routine apaisante",
     media: {
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-routine-apaisante.png",   // 📷 petite photo (carte, recherche, panier) : inchangée
       type: "diaporama",
       images: [
-        // 📷 1. PHOTO DE LA ROUTINE
-        "https://elkhabskincare.github.io/elkhab-site/balance-routine-apaisante.png"
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-routine-apaisante.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-hydra-balance-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-calm-balance-jour-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-calm-balance-nuit-1.png"
       ]
     },
     routine: {
@@ -1297,10 +1248,12 @@ var BALANCE = {
     variantId: "60322017608025",
     avis: "Routine renouvellement",
     media: {
+      miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-routine-renouvellement-v8.png",   // 📷 petite photo (carte, recherche, panier) : inchangée
       type: "diaporama",
       images: [
-        // 📷 1. PHOTO DE LA ROUTINE
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-routine-renouvellement-v8.png"
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-routine-renouvellement.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-bakuchiol-elixir-1.png",
+        "https://elkhabskincare.github.io/elkhab-site/balance-fiche-ceramide-night-restore-1.png"
       ]
     },
     routine: {
@@ -1323,9 +1276,6 @@ var BALANCE = {
     details: ["Coffret · 3 soins", "Vegan"],
     note: "Édition limitée des fêtes",
     prix: "92€",
-    // BLACK WEEK : du lun. 23 nov. 0 h au lun. 30 nov. 23 h 59 (heure de Paris), le prix devient 78,20 € tout seul sur le site.
-    // Le prix payé à la caisse vient de la réduction automatique Shopify « Black Week · Prix privilège » (mêmes dates).
-    promo: { prix: "78,20€", debut: "2026-11-23T00:00:00+01:00", fin: "2026-12-01T00:00:00+01:00", texte: "Privilège Black Week, jusqu'au 30 novembre" },
     variantId: "60381914235225",
     coffret: true,
     carte: { position: "50% 58%", zoom: 1.05 },   // cadrage de la photo sur la carte de la page Routines
@@ -1389,11 +1339,11 @@ var BALANCE = {
     },
     routine: {
       titreSoins: "Dans le coffret",
-      intro: "Un coffret cadeau pour le rituel du soir : démaquiller, raffermir, reposer le regard.\nFusion Balance, démaquillant biphasé sans parfum, dissout le maquillage du visage et des yeux, même waterproof, sans frotter. Luminescence Boost, aux extraits de cresson et de sureau, accompagne la peau face à la perte de fermeté pour un visage plus lisse et rebondi au réveil. Radiance Eye Cream, à l'acide hyaluronique, hydrate le contour des yeux et atténue l'apparence des poches et des cernes. Trois soins Bloom et Balance réunis dans un écrin des fêtes, à offrir ou à s'offrir.",
+      intro: "Un coffret cadeau pour le rituel du soir : démaquiller, raffermir, reposer le regard.\nFusion Balance, démaquillant biphasé sans parfum, dissout le maquillage du visage et des yeux, même waterproof. Luminescence Boost, aux extraits de cresson et de sureau, accompagne la peau face à la perte de fermeté pour un visage plus lisse et rebondi au réveil. Radiance Eye Cream, à l'acide hyaluronique, hydrate le contour des yeux et atténue l'apparence des poches et des cernes. Trois soins Bloom et Balance réunis dans un écrin des fêtes, à offrir ou à s'offrir.",
       soins: ["fusion-balance", "luminescence-boost", "radiance-eye-cream"],
       moment: "Le soir",
       etapes: [
-        { soin: "fusion-balance", texte: "Agitez le flacon pour mélanger les deux phases. Imbibez un coton, posez-le quelques secondes sur les paupières fermées, puis glissez-le vers l'extérieur, sans frotter. Recommencez sur le visage jusqu'à ce que le coton ressorte propre. Pour un double nettoyage, poursuivez avec Milky Bloom." },
+        { soin: "fusion-balance", texte: "Agitez le flacon pour mélanger les deux phases. Imbibez un coton, posez-le quelques secondes sur les paupières fermées, puis glissez-le doucement vers l'extérieur. Recommencez sur le visage jusqu'à ce que le coton ressorte propre. Pour un double nettoyage, poursuivez avec Milky Bloom." },
         { soin: "luminescence-boost", texte: "Sur peau nette, appliquez une pression de Luminescence Boost sur le visage et le cou, en remontant du bas vers le haut." },
         { soin: "radiance-eye-cream", texte: "Terminez par une petite quantité de Radiance Eye Cream sur le contour des yeux, en tapotant du bout des doigts jusqu'à absorption." }
       ],
