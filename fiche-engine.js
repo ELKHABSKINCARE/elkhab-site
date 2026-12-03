@@ -204,7 +204,7 @@
   + ".eb-fp-exp + .eb-fp-sep{border-top:none;margin-top:30px}"
   + ".eb-fp-kicker{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:center;margin:0 0 10px}"
   + ".eb-fp-accord-img{display:block;width:calc(100% + 48px);max-width:none;height:auto;margin:22px -24px 22px}"
-  + ".eb-fp-accord-img.eb-fp-accord-flacon{width:calc(100% + 48px);max-width:none;height:340px;object-fit:contain;background:#ece5db;margin:26px -24px 26px}"   /* bande sable d'un bord à l'autre (même sable que la photo) */
+  + ".eb-fp-accord-img.eb-fp-accord-flacon{width:auto;max-width:100%;height:320px;object-fit:contain;margin:26px auto 26px}"
   + ".eb-fp-accord-nom{font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:#000;margin:-8px 0 4px}"
   + ".eb-fp-accord-sous{font-size:12px;font-weight:400;line-height:1.6;text-align:center;color:#4a4a4a;margin:0 0 18px}"
   + ".eb-fp-accord-text{font-size:14px;line-height:1.8;color:#222;text-align:center}"
@@ -242,7 +242,7 @@
   +   ".eb-fp-exp > .eb-fp-avis{max-width:320px}"
   // Accord parfait : photo à taille raisonnable, centrée
   +   ".eb-fp-accord-img{width:100%;max-width:380px !important;margin:26px auto 26px !important}"
-  +   ".eb-fp-accord-img.eb-fp-accord-flacon{width:calc(100% + 128px) !important;max-width:none !important;height:400px;object-fit:contain;background:#ece5db;margin:26px -64px 26px !important}"
+  +   ".eb-fp-accord-img.eb-fp-accord-flacon{width:auto !important;max-width:100% !important;height:340px;object-fit:contain}"
   + "}";
 
   var overlay, closeBtn, cartBtn, backBtn, pile = [], courant = null, built = false, observer = null, slideTimer = null, choixManuel = false;

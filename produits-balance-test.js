@@ -27,7 +27,7 @@ var BALANCE = {
     inci: "calm-balance-jour",
     avis: "Balance Calm Jour",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-calm-balance-jour.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-calm-balance-jour.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-calm-balance-jour-1.png",
@@ -93,7 +93,7 @@ var BALANCE = {
     inci: "calm-balance-nuit",
     avis: "Balance Calm Nuit",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-calm-balance-nuit.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-calm-balance-nuit.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-calm-balance-nuit-1.png",
@@ -157,7 +157,7 @@ var BALANCE = {
     inci: "hydra-balance",
     avis: "Hydra Balance",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-hydra-balance.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-hydra-balance.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-hydra-balance-1.png",
@@ -222,7 +222,7 @@ var BALANCE = {
     inci: "fusion-balance",
     avis: "Fusion Balance",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-fusion-balance.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-fusion-balance.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-fusion-balance-1.png",
@@ -287,7 +287,7 @@ var BALANCE = {
     inci: "ceramide-night-restore",
     avis: "Ceramide Night Restore",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-ceramide-night-restore.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-ceramide-night-restore.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-ceramide-night-restore-1.png",
@@ -351,7 +351,7 @@ var BALANCE = {
     inci: "cellular-reveal",
     avis: "Cellular Reveal",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-cellular-reveal.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-cellular-reveal.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-cellular-reveal-1.png",
@@ -413,7 +413,7 @@ var BALANCE = {
     inci: "cellular-eye-restore",
     avis: "Cellular Eye Restore",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-cellular-eye-restore.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-cellular-eye-restore.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-cellular-eye-restore-1.png",
@@ -479,7 +479,7 @@ var BALANCE = {
     inci: "active-lift",
     avis: "Active Lift",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-active-lift.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-active-lift.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-active-lift-1.png",
@@ -544,7 +544,7 @@ var BALANCE = {
     inci: "age-lift",
     avis: "Age Lift",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-age-lift.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-age-lift.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-age-lift-1.png",
@@ -610,7 +610,7 @@ var BALANCE = {
     inci: "eye-lift",
     avis: "Eye Lift",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-eye-lift.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-eye-lift.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-eye-lift-1.png",
@@ -676,7 +676,7 @@ var BALANCE = {
     inci: "bakuchiol-elixir",
     avis: "Bakuchiol Elixir",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-bakuchiol-elixir.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-bakuchiol-elixir.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-bakuchiol-elixir-1.png",
@@ -742,7 +742,7 @@ var BALANCE = {
     inci: "bright-control",
     avis: "Bright Control",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-bright-control.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-bright-control.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-bright-control-1.png",
@@ -804,7 +804,7 @@ var BALANCE = {
     inci: "spot-control",
     avis: "Spot Control",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-spot-control.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-spot-control.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-spot-control-1.png",
@@ -866,7 +866,7 @@ var BALANCE = {
     inci: "glyco-balance",
     avis: "Glyco Balance",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-glyco-balance.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-glyco-balance.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-glyco-balance-1.png",
@@ -926,7 +926,7 @@ var BALANCE = {
     inci: "aha-balance-peel",
     avis: "AHA Balance Peel",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-aha-balance-peel.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-aha-balance-peel.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-aha-balance-peel-1.png",
@@ -987,7 +987,7 @@ var BALANCE = {
     inci: "cellular-renew",
     avis: "Cellular Renew",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-cellular-renew.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-cellular-renew.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-cellular-renew-1.png",
@@ -1054,7 +1054,7 @@ var BALANCE = {
     inci: "bha-balance",
     avis: "BHA Balance",
     media: {
-      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-bha-balance.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, fond sable
+      miniature: "https://elkhabskincare.github.io/elkhab-site/balance-mini-bha-balance.png",   // 📷 petite photo (routines, accord parfait) : flacon seul, sur le fond clair du site (comme Bloom)
       type: "diaporama",
       images: [
         "https://elkhabskincare.github.io/elkhab-site/balance-fiche-bha-balance-1.png",
@@ -1441,7 +1441,6 @@ var BALANCE = {
 for(var k in BALANCE){
   BALANCE[k].gamme = 'balance';
   // accord parfait : flacon bien cadré, bien visible (photo de la page des soins)
-  var mm = BALANCE[k].media; if(mm && mm.miniature) mm.accord = mm.miniature.replace('-miniature-', '-flacon-site-').replace(/\.jpg(?=\?|$)/, '.png');   // (marche aussi quand le lien finit par ?v=…)
   window.EB_PRODUITS[k] = BALANCE[k];
 }
 // PROMOTIONS DATÉES (ex. Black Week) : pendant les dates, le prix promo remplace le prix partout sur le site
