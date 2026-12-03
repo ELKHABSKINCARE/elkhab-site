@@ -1158,6 +1158,9 @@ function ebCartStylePhotos(){
     + '.eb-cart-thumb{flex:0 0 60px;width:60px;height:60px;border-radius:10px;background:#f5f4f0;overflow:hidden}'
     + '.eb-cart-thumb img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 50%;transform:scale(.88);color:transparent}'
     + '.eb-cart-thumb img[src*="bloom-panier-"]{transform:none}'   // photo panier déjà cadrée : pas de réduction
+    // photos Balance sur fond sable (miniatures, fiches) : le sable remplit toute la vignette jusqu'aux bords arrondis, soin un peu plus grand
+    + '.eb-cart-thumb:has(img[src*="balance-mini-"]),.eb-cart-thumb:has(img[src*="balance-fiche-"]){background:#ece5db}'
+    + '.eb-cart-thumb img[src*="balance-mini-"],.eb-cart-thumb img[src*="balance-fiche-"]{transform:scale(1.3)}'
     + '.eb-cart-info{flex:1;min-width:0}'
     + '.eb-cart-echantillon{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:12px 0;border-bottom:1px solid #EBE5DB;font-family:Montserrat,sans-serif;text-align:left}'
     + '.eb-ech-mini{flex:0 0 60px;width:60px;height:60px;border-radius:10px;background:#f5f4f0;overflow:hidden}.eb-ech-mini img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 50%;transform:scale(.88)}'
