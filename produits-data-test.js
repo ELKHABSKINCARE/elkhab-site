@@ -161,7 +161,7 @@ window.EB_PRODUITS = {
       images: [
         "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-luminescence-jour-1.png",
         "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-luminescence-jour-2.png",
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/TEXTURE_LUMI_JOUR.png?v=1792581371",
+        "https://elkhabskincare.github.io/elkhab-site/bloom-texture-luminescence-jour.png",   // texture crème (photo 3)
         "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Portrait_beaute_avec_soin_hydratant_ELKHA.B_1.png?v=1792580243"
       ]
     },
