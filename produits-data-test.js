@@ -65,7 +65,7 @@ window.EB_PRODUITS = {
       images: [
         "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-radiance-serum-1.png",
         "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-radiance-serum-2.png",
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Goutte_de_creme_jaune_brillante.png?v=1791129397"
+        "https://elkhabskincare.github.io/elkhab-site/bloom-page-tx-radiance-c-serum.png"
       ]
     },
 
@@ -430,11 +430,11 @@ window.EB_PRODUITS = {
     media: {
       miniature: "https://elkhabskincare.github.io/elkhab-site/bloom-mini-niacinamide-5.png",   // 📷 petite photo (routines, accord parfait) : flacon seul
       type: "diaporama",   // photos et vidéos de texture (.mp4), dans l'ordre du défilement
-      apercus: {"https://cdn.shopify.com/videos/c/o/v/2306ccc5a1554bcea8c47c32c12f29be.mp4": "https://elkhabskincare.github.io/elkhab-site/bloom-apercu-video-niacinamide-5.png"},   // image de la vidéo pour sa miniature
+      apercus: {"https://elkhabskincare.github.io/elkhab-site/bloom-video-niacinamide-5.mp4": "https://elkhabskincare.github.io/elkhab-site/bloom-apercu-video-niacinamide-5.png"},   // image de la vidéo pour sa miniature
       images: [
         "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-niacinamide-5-1.png",
         "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-niacinamide-5-2.png",
-        "https://cdn.shopify.com/videos/c/o/v/2306ccc5a1554bcea8c47c32c12f29be.mp4"
+        "https://elkhabskincare.github.io/elkhab-site/bloom-video-niacinamide-5.mp4"
       ]
     },
 
@@ -1328,8 +1328,7 @@ window.EB_PRODUITS = {
       images: [
         "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-radiance-eye-cream-1.png",
         "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-radiance-eye-cream-2.png",
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Votre_texte_de_paragraphe_2.jpg?v=1791055787",
-        "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Texture_creme.png?v=1791055980"
+        "https://elkhabskincare.github.io/elkhab-site/bloom-texture-radiance-eye-cream.png"
       ]
     },
     actifsCles: [
