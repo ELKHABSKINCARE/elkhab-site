@@ -275,6 +275,8 @@
   + ".ens-skb{display:inline-block;background:#111;color:#f5f4f0;font-size:10px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;padding:15px 26px;text-decoration:none;cursor:pointer;border:0;font-family:inherit}"
   + "@media(max-width:699px){.ens-rts{margin-top:60px}.ens-rtl{gap:12px}.ens-rph{max-width:230px}.ens-sk{margin-top:60px;padding:0 14px}}"
   + "@media(max-width:699px){.ens-cons{margin-top:60px;padding:34px 24px 36px}.ens-cons h3{font-size:17px !important}.ens-cons p:last-child{font-size:13.5px}.ens-jr{grid-template-columns:1fr;margin-top:30px}.ens-jph{min-height:200px}.ens-jg{padding:28px 24px 30px}.ens-jt{font-size:18px}}";
+  // vignettes des pages visage (même rendu que visage.elkhab.com), introduction, FAQ
+  CSS += ".eb-v a,.eb-v button{-webkit-tap-highlight-color:transparent}.eb-v{--sable:#ece5db;--fond:#f5f4f0;--ink:#2b1b17;--gris:#6b5a52;--or:#977140;--bx:#4d161d;color-scheme:light}.eb-v *{box-sizing:border-box;margin:0;min-width:0}.eb-v{font-family:Montserrat,system-ui,sans-serif;background:transparent;text-align:left;color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}.eb-v a{color:inherit;text-decoration:none}.eb-v img{display:block;max-width:100%}.eb-v button{font:inherit;color:inherit}.eb-v .vig{display:block;background:var(--sable);position:relative;overflow:hidden}.eb-v .top{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 16px;padding:14px 36px 0 16px;min-height:44px}.eb-v .kw{margin-left:auto;text-align:right}.eb-v .kw b{display:block;font-size:10.5px;font-weight:600;line-height:1.35}.eb-v .kw span{display:block;font-size:9.5px;color:var(--gris);margin-top:3px;line-height:1.35}.eb-v .ph{position:relative}.eb-v .ph img{width:100%}.eb-v .tx{position:relative;z-index:3;padding:4px 18px 18px}.eb-v .n{font-size:14px;font-weight:600}.eb-v .pv{font-weight:500;color:var(--gris);font-size:12.5px;white-space:nowrap}.eb-v .ac{font-size:9.5px;letter-spacing:1.4px;color:var(--or);margin-top:5px;line-height:1.5}.eb-v .hv,.eb-v .st{display:none}.eb-v .g3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.eb-v .g3 .c3{grid-column:1/-1}.eb-v .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.eb-v .ph img.det{position:absolute;right:6%;bottom:5%;width:30%;transform:rotate(-8deg);filter:drop-shadow(0 3px 5px rgba(80,50,30,.12))}@media (max-width:899px){.eb-v .g3 .vig:not(.c3) .top,.eb-v .g2 .vig .top{padding:10px 10px 0;min-height:0}.eb-v .g3 .vig.c2 .top,.eb-v .g2 .vig:nth-child(2n) .top{padding-right:24px}.eb-v .g3 .vig:not(.c3) .kw b,.eb-v .g2 .kw b{font-size:9px}.eb-v .g3 .vig:not(.c3) .kw span,.eb-v .g2 .kw span{font-size:8.5px}.eb-v .g3 .vig:not(.c3) .tx,.eb-v .g2 .tx{padding:2px 10px 14px}.eb-v .g3 .vig:not(.c3) .n,.eb-v .g2 .n{font-size:12.5px}.eb-v .g3 .vig:not(.c3) .pv,.eb-v .g2 .pv{display:block;font-size:11.5px;margin-top:2px}.eb-v .g3 .vig:not(.c3) .ac,.eb-v .g2 .ac{font-size:9px;letter-spacing:1.1px}}@media (min-width:900px){.eb-v .top{padding:18px 36px 0 24px;min-height:52px}.eb-v .kw b{font-size:12px}.eb-v .kw span{font-size:11px}.eb-v .tx{padding:4px 24px 26px}.eb-v .n{font-size:18px}.eb-v .pv{font-size:15px}.eb-v .ac{font-size:11.5px;letter-spacing:1.6px}.eb-v .g3{grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}.eb-v .g3 .c3{grid-column:auto}.eb-v .g2{gap:10px}}@media (min-width:900px) and (hover:hover){.eb-v .hov .hv{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease;z-index:2}.eb-v .hov .st{display:flex;position:absolute;top:20px;left:24px;gap:3px;z-index:4;opacity:0;transition:opacity .35s}.eb-v .st svg{width:14px;height:14px;fill:var(--ink)}.eb-v .hov:hover .hv{opacity:1}.eb-v .hov:hover .st{opacity:1}.eb-v .hov:hover .kw span,.eb-v .hov:hover .pv{color:#3e2a22}.eb-v .hov:hover .ac{color:var(--ink)}}.eb-v .dec{display:none}@media (max-width:899px){.eb-v .g3,.eb-v .g2{gap:4px}.eb-v .g3{margin-top:4px}.eb-v .g3 .vig:not(.c3) .top,.eb-v .g2 .vig .top{min-height:56px;align-content:flex-start}.eb-v .g3 .vig:not(.c3) .n,.eb-v .g2 .n{font-size:11.5px;line-height:1.35}.eb-v .g3 .vig:not(.c3) .pv,.eb-v .g2 .pv{display:inline;font-size:10.5px;margin:0}.eb-v .g3 .vig:not(.c3) .ac,.eb-v .g2 .ac{font-size:8.5px;letter-spacing:1px}.eb-v .g3 .vig:not(.c3),.eb-v .g2 .vig{display:flex;flex-direction:column}.eb-v .g3 .vig:not(.c3) .tx,.eb-v .g2 .tx{flex:1}.eb-v .st svg{width:12px;height:12px;fill:var(--ink)}}@media (min-width:900px){.eb-v .g3,.eb-v .g2{gap:4px}.eb-v .g3{margin-top:4px}.eb-v .n{font-size:15px}.eb-v .pv,.eb-v .g3 .vig .pv{font-size:12.5px}.eb-v .ac{font-size:10.5px;letter-spacing:1.5px}.eb-v .kw b{font-size:11px}.eb-v .kw span{font-size:10px}}@media (min-width:900px) and (hover:hover){.eb-v .hov .tx{position:relative}.eb-v .hov .dec{display:inline-block;position:absolute;left:24px;bottom:24px;font-size:12.5px;letter-spacing:.04em;font-weight:500;padding:10px 26px;background:transparent;border:1px solid var(--ink);color:var(--ink);opacity:0;transition:opacity .3s}.eb-v .hov:hover .tx{opacity:0}}.eb-v .vol{display:none}.eb-v .n .pr{display:none}@media (max-width:899px){.eb-v .sm .n .pv{display:none!important}.eb-v .sm .n .pr{display:inline;font-weight:500;color:var(--gris);font-size:10.5px;white-space:nowrap}.eb-v .sm .vol{display:block;font-size:10px;color:var(--gris);margin-top:2px}.eb-v .sm .vol .pr2{display:none}.eb-v .sm.wrap .n .pr{display:none}.eb-v .sm.wrap .vol .pr2{display:inline}}@media (prefers-reduced-motion:reduce){.eb-v *{transition:none!important}}@media (min-width:900px){.eb-v .n{font-size:14px}.eb-v .pv,.eb-v .g3 .vig .pv{font-size:11.5px}.eb-v .ac{font-size:10px}}.eb-v{--sable:#f5f4f0;--fond:#f5f4f0;--ink:#1f2a1b;--gris:#66705c;--or:#6f8240;--bx:#3a5634}.eb-v .vig.sab{background:#ece5db}.eb-v .swd{display:none}@media (max-width:899px){.eb-v .hov{position:relative;overflow:hidden;touch-action:pan-y}.eb-v .hov .hv{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease;z-index:2;pointer-events:none}.eb-v .hov.vt-on .hv{opacity:1}.eb-v .hov .top,.eb-v .hov .tx{position:relative;z-index:3}.eb-v .swd{display:flex;justify-content:center;gap:6px;position:absolute;left:0;right:0;bottom:7px;z-index:4;pointer-events:none}.eb-v .swd i{width:5px;height:5px;border-radius:50%;background:rgba(31,42,27,.22)}.eb-v .swd i.on{background:#1f2a1b}.eb-v .hov.vt-on .kw span,.eb-v .hov.vt-on .pv{color:#33402f}.eb-v .hov.vt-on .ac{color:var(--ink)}.eb-v .hov .st{display:flex;position:absolute;top:12px;left:12px;gap:2px;z-index:4;opacity:0;transition:opacity .35s}.eb-v .hov .st svg{width:11px;height:11px;fill:var(--ink)}.eb-v .hov.c3 .st{top:18px;left:16px}.eb-v .hov.c3 .st svg{width:13px;height:13px}.eb-v .hov.vt-on .st{opacity:1}.eb-v .hov .kw,.eb-v .hov .tx{transition:opacity .3s,transform .35s}.eb-v .hov.vt-on .tx{opacity:0}}.eb-v .st svg.vide{opacity:.25}.eb-v a.tx{display:block}.eb-v .st[hidden]{display:none!important}@media (min-width:900px){.eb-v .grille .g2{grid-template-columns:repeat(2,calc((100% - 8px)/3));justify-content:center;gap:4px;margin-top:4px}.eb-v .grille{max-width:1400px;margin:0 auto}}@media (max-width:899px){.eb-v .grille .g2{grid-template-columns:repeat(2,1fr)}}.eb-v .vig.off{display:none!important}.eb-v .vig[data-fiche^=\"bright-glow\"] .ph{width:82.9%;margin:0 auto}.ens-intro{max-width:760px;margin:6px auto 52px;text-align:center}#eb-ns .ens-intro h3{font-size:20px !important;font-weight:600 !important;letter-spacing:.02em !important;text-transform:none !important;line-height:1.35 !important;margin:0 0 14px !important;color:#000}.ens-intro p{font-size:14px;line-height:1.8;color:#1f1d1a;margin:0}.ens-faq{max-width:760px;margin:84px auto 0;padding:0 22px;text-align:left}#eb-ns .ens-faq h2{font-size:12px !important;letter-spacing:.22em !important;text-transform:uppercase !important;font-weight:600 !important;text-align:center;margin:0 0 26px !important;color:#1f1d1a}.ens-faq details{border-top:1px solid #e2dace}.ens-faq details:last-of-type{border-bottom:1px solid #e2dace}.ens-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:19px 2px;font-size:15px;font-weight:500;color:#000;text-align:left}.ens-faq summary::-webkit-details-marker{display:none}.ens-faq summary:after{content:'';flex:0 0 11px;height:11px;background:linear-gradient(#1f1d1a,#1f1d1a) center/11px 1px no-repeat,linear-gradient(#1f1d1a,#1f1d1a) center/1px 11px no-repeat}.ens-faq details[open] summary:after{background:linear-gradient(#1f1d1a,#1f1d1a) center/11px 1px no-repeat}.ens-faq .rep{padding:0 2px 20px;font-size:14px;line-height:1.8;color:#1f1d1a;max-width:680px;text-align:left}@media(max-width:699px){.ens-intro{margin:4px 8px 36px}#eb-ns .ens-intro h3{font-size:17px !important}.ens-intro p{font-size:13.5px}.ens-faq{margin-top:56px;padding:0 16px}.ens-faq summary{font-size:14.5px;padding:17px 2px}.ens-faq .rep{font-size:13.5px}}";
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
 
   var ban = root.querySelector('.ens-ban');
@@ -339,16 +341,16 @@
   // ── Barres de texture : sous chaque rangée, de plus en plus foncées ──
   function barres(){
     secs.forEach(function(s){
-      var grid = s.querySelector('.ens-grid'); if(!grid) return;
+      var grid = s.querySelector('.ens-grid,.eb-v'); if(!grid) return;
       grid.querySelectorAll('.ens-sep').forEach(function(x){ x.remove(); });
-      var cartes = [].filter.call(grid.querySelectorAll('.ens-c'), function(c){ return !c.classList.contains('off'); });
+      var cartes = [].filter.call(grid.querySelectorAll('.ens-c,.vig'), function(c){ return !c.classList.contains('off'); });
       s.setAttribute('data-n', cartes.length);
       var deb = s.getAttribute('data-debut'), fin = s.getAttribute('data-fin');
       if(REGLAGES.typesSansEchelle.indexOf(s.getAttribute('data-type')) > -1) deb = null;
       var phr = s.querySelector('.ens-phr'); if(phr) phr.style.display = (deb && cartes.length > 1) ? '' : 'none';
       // le filtre Bloom / Balance n'a de sens que si les deux gammes sont présentes dans ce type
-      var gammes = {}; grid.querySelectorAll('.ens-c').forEach(function(c){ gammes[c.getAttribute('data-gamme')] = 1; });
-      s.setAttribute('data-total', grid.querySelectorAll('.ens-c').length);
+      var gammes = {}; grid.querySelectorAll('.ens-c,.vig').forEach(function(c){ gammes[c.getAttribute('data-gamme')] = 1; });
+      s.setAttribute('data-total', grid.querySelectorAll('.ens-c,.vig').length);
       s.setAttribute('data-gammes', Object.keys(gammes).length);
     });
     var sOn = root.querySelector('.ens-s.on') || document.getElementById('ens-' + actuel);
@@ -394,17 +396,18 @@
   var navT = root.querySelector('.ens-tabs'); if(navT) navT.addEventListener('scroll', colorer, { passive: true });
   // le filtre Bloom / Balance revient sur « Tout voir » (tout montrer)
   function filtreTout(){
-    root.querySelectorAll('.ens-c.off').forEach(function(c){ c.classList.remove('off'); });
+    root.querySelectorAll('.ens-c.off,.vig.off').forEach(function(c){ c.classList.remove('off'); }); ranger();
     var bs = root.querySelectorAll('.ens-gm button');
     bs.forEach(function(x){ x.classList.toggle('on', !x.getAttribute('data-g')); });
   }
   function afficher(type, defiler){
     var s = document.getElementById('ens-' + type);
     // nouveau type, ou plus aucun soin avec le filtre choisi : on repart de « Tout voir » (jamais de saut vers un autre type)
-    if(s && (type !== actuel || s.getAttribute('data-n') === '0') && root.querySelector('.ens-c.off')){ filtreTout(); barres(); }
+    if(s && (type !== actuel || s.getAttribute('data-n') === '0') && root.querySelector('.ens-c.off,.vig.off')){ filtreTout(); barres(); }
     if(!s || s.getAttribute('data-total') === '0'){ s = secs.filter(function(x){ return x.getAttribute('data-n') !== '0'; })[0]; if(!s) return; type = s.getAttribute('data-type'); }
     actuel = type;
     secs.forEach(function(x){ x.classList.toggle('on', x === s); });
+    petites();
     root.querySelectorAll('.ens-tabs a').forEach(function(a){
       var on = a.getAttribute('data-type') === type; a.classList.toggle('on', on);
       if(on){ var t = a.parentNode; if(t.scrollWidth > t.clientWidth) t.scrollTo({ left: a.offsetLeft - t.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' }); }
@@ -438,12 +441,57 @@
     });
   });
 
+  // ── Vignettes (comme sur visage.elkhab.com) ──
+  // rangées de 3 ; s'il reste 2 soins : une rangée de 2 centrée ; s'il en reste 1 : les 4 derniers en 2 + 2
+  function ranger(){
+    root.querySelectorAll('.eb-v .grille').forEach(function(g){
+      if(!g._ordre) g._ordre = [].slice.call(g.querySelectorAll('.vig'));
+      var vis = g._ordre.filter(function(c){ return !c.classList.contains('off'); }), n = vis.length, tailles = [], i;
+      if(n % 3 === 1 && n >= 4){ for(i = 0; i < (n - 4) / 3; i++) tailles.push(3); tailles.push(2, 2); }
+      else { for(i = 0; i < Math.floor(n / 3); i++) tailles.push(3); if(n % 3) tailles.push(n % 3); }
+      var frag = document.createDocumentFragment(), k = 0;
+      tailles.forEach(function(t){
+        var r = document.createElement('div'); r.className = t === 3 ? 'g3' : 'g2';
+        var cl = t === 3 ? ['c3', 'c1', 'c2'] : ['c1', 'c2'];
+        for(var j = 0; j < t; j++){ var c = vis[k++]; c.classList.remove('c1', 'c2', 'c3'); c.classList.add(cl[j]); r.appendChild(c); }
+        frag.appendChild(r);
+      });
+      var cache = document.createElement('div'); cache.hidden = true;
+      g._ordre.forEach(function(c){ if(c.classList.contains('off')) cache.appendChild(c); });
+      g.innerHTML = ''; g.appendChild(frag); g.appendChild(cache);
+    });
+    petites();
+  }
+  function petites(){
+    var tel = !matchMedia('(min-width:900px)').matches;
+    root.querySelectorAll('.eb-v .vig').forEach(function(v){
+      var sm = tel && !v.classList.contains('c3') && !!v.closest('.g3');
+      v.classList.toggle('sm', sm); v.classList.remove('wrap'); if(!sm) return;
+      var n = v.querySelector('.n'), pr = n && n.querySelector('.pr'); if(!pr || !n.offsetParent) return;
+      var lh = parseFloat(getComputedStyle(n).lineHeight) || 16;
+      if(pr.offsetTop - n.offsetTop > lh * .6 || n.offsetHeight > lh * 2.2) v.classList.add('wrap');
+    });
+  }
+  var glisseFin = 0;
+  root.querySelectorAll('.eb-v .hov').forEach(function(v){
+    var d = v.querySelectorAll('.swd i'); if(!d.length) return; var x0 = 0, y0 = 0;
+    v.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    v.addEventListener('touchend', function(e){ var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if(Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.2){ var on = dx < 0; v.classList.toggle('vt-on', on); d[0].classList.toggle('on', !on); d[1].classList.toggle('on', on); glisseFin = Date.now(); } }, { passive: true });
+    v.addEventListener('click', function(e){ if(Date.now() - glisseFin < 450){ e.preventDefault(); e.stopPropagation(); } }, true);
+  });
+  if('IntersectionObserver' in window){
+    var ioV = new IntersectionObserver(function(es){ es.forEach(function(en){ var v = en.target; if(en.intersectionRatio >= .25 || !v.classList.contains('vt-on')) return; v.classList.remove('vt-on'); var d = v.querySelectorAll('.swd i'); if(d.length > 1){ d[0].classList.add('on'); d[1].classList.remove('on'); } }); }, { threshold: [0, .25] });
+    root.querySelectorAll('.eb-v .hov').forEach(function(v){ ioV.observe(v); });
+  }
+  petites(); addEventListener('resize', petites); addEventListener('load', petites); if(document.fonts && document.fonts.ready) document.fonts.ready.then(petites);
+
   // ── Filtre Tout voir / Bloom / Balance ──
   root.querySelectorAll('.ens-gm button').forEach(function(b){
     b.addEventListener('click', function(){
       var g = b.getAttribute('data-g');
       root.querySelectorAll('.ens-gm button').forEach(function(x){ x.classList.toggle('on', x === b); });
-      root.querySelectorAll('.ens-c').forEach(function(c){ c.classList.toggle('off', !!g && c.getAttribute('data-gamme') !== g); });
+      root.querySelectorAll('.ens-c,.vig').forEach(function(c){ c.classList.toggle('off', !!g && c.getAttribute('data-gamme') !== g); }); ranger();
       barres(); afficher(actuel, false);
     });
   });
@@ -550,7 +598,8 @@
 
   // ── Fiches : elles s'ouvrent ici même ──
   root.addEventListener('click', function(e){
-    var c = e.target.closest && e.target.closest('.ens-c,.ens-rc'); if(!c) return;
+    var c = e.target.closest && e.target.closest('.ens-c,.ens-rc,.vig'); if(!c) return;
+    if(Date.now() - glisseFin < 450) return;
     var id = c.getAttribute('data-fiche');
     if(typeof window.ebFicheOpen === 'function' && window.EB_PRODUITS && window.EB_PRODUITS[id]){ e.preventDefault(); window.ebFicheOpen(id); }
   });
@@ -568,14 +617,21 @@
 
   // ── Pour Google : la liste des soins (nom, photo, prix, marque) ──
   try {
-    var items = [].map.call(root.querySelectorAll('.ens-c'), function(c, i){
-      var im = c.querySelector('img'), sec = c.closest('.ens-s'), prixTxt = (c.querySelector('.ens-prix') || {}).textContent || '';
-      return { "@type": "ListItem", position: i + 1, item: { "@type": "Product", name: c.querySelector('h3').textContent, description: im ? im.alt : '', image: im ? brute(im) : '', category: sec ? sec.querySelector('h2').textContent : '', brand: { "@type": "Brand", name: "ELKHA.B" }, url: c.href,
+    var vus = {}, liste = [].filter.call(root.querySelectorAll('.ens-c,.vig'), function(c){ var f = c.getAttribute('data-fiche'); if(vus[f]) return false; vus[f] = 1; return true; });
+    var items = liste.map(function(c, i){
+      var im = c.querySelector('.ph img') || c.querySelector('img'), sec = c.closest('.ens-s'), prixTxt = (c.querySelector('.ens-prix,.pv') || {}).textContent || '';
+      prixTxt = (prixTxt.match(/[0-9]+,[0-9]+/) || [''])[0];
+      var nom = c.querySelector('h3') ? c.querySelector('h3').textContent : (c.querySelector('.n') ? c.querySelector('.n').firstChild.textContent.trim() : '');
+      return { "@type": "ListItem", position: i + 1, item: { "@type": "Product", name: nom, description: im ? im.alt : '', image: im ? brute(im) : '', category: sec ? sec.querySelector('h2').textContent : '', brand: { "@type": "Brand", name: "ELKHA.B" }, url: c.href,
         offers: { "@type": "Offer", price: prixTxt.replace(/[^0-9,]/g, '').replace(',', '.'), priceCurrency: "EUR", availability: "https://schema.org/InStock", url: c.href } } };
     });
     var ld = document.createElement('script'); ld.type = 'application/ld+json';
     ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: root.getAttribute("data-liste") || "Nos soins ELKHA.B", itemListElement: items });
     document.head.appendChild(ld);
+    var qs = [].map.call(root.querySelectorAll('.ens-faq details'), function(d){
+      return { "@type": "Question", name: d.querySelector('summary').textContent, acceptedAnswer: { "@type": "Answer", text: d.querySelector('.rep').textContent } };
+    });
+    if(qs.length){ var lq = document.createElement('script'); lq.type = 'application/ld+json'; lq.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qs }); document.head.appendChild(lq); }
   } catch(err){}
 
   // ── L'échelle de texture : suit la lecture, rangée par rangée, et emmène à la rangée choisie ──
