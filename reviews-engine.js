@@ -83,7 +83,8 @@
   // Avis Judge.me d'un produit : note moyenne, nombre total et avis publiés
   function avisJudgeme(idProduit){
     var url = JUDGEME + '?external_id=' + encodeURIComponent(idProduit) + '&api_token=' + encodeURIComponent(JUDGEME_TOKEN) + '&shop_domain=' + BOUTIQUE;
-    return fetch(url).then(function(r){
+    // réponse toujours fraîche : sinon le navigateur réutilise celle d'un autre site elkhab.com, que Judge.me refuse
+    return fetch(url, { cache: 'no-store' }).then(function(r){
       if(!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function(j){
