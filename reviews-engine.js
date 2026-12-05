@@ -28,6 +28,11 @@
     ".eb-review-ambassadrice{font-size:10.5px !important;font-weight:300 !important;font-style:italic;letter-spacing:.02em;opacity:.75;margin:6px 0 0}" +
     ".eb-review-ambassadrice a{color:inherit !important;text-decoration:underline;text-underline-offset:2px}" +
     ".eb-review-status{font-size:13px;color:#fff !important;opacity:.6;font-style:italic;padding:12px 0}" +
+    // étoiles + « N avis » sous le nom du soin dans la fiche
+    ".eb-fp-etoiles{display:flex !important;align-items:center;justify-content:center;gap:2px;margin:0 0 10px;text-decoration:none !important;color:#2b1b17 !important;cursor:pointer}" +
+    ".eb-fp-etoiles svg{width:13px;height:13px;fill:#2b1b17;display:block}" +
+    ".eb-fp-etoiles svg.vide{opacity:.25}" +
+    ".eb-fp-etoiles span{font-family:'Montserrat',sans-serif;font-size:10.5px;letter-spacing:.02em;margin-left:6px;text-decoration:underline;text-underline-offset:2px}" +
     // petite mention sous le bouton « Laisser un avis »
     ".eb-avis-mention{font-family:'Montserrat',sans-serif;font-size:10.5px;font-weight:300;font-style:italic;line-height:1.6;letter-spacing:.02em;color:#9a968f;text-align:center;margin:14px auto 0;max-width:320px}";
   document.head.appendChild(styleTag);
@@ -189,12 +194,33 @@
     try { return ld ? JSON.parse(ld.textContent).url : ''; } catch(e){ return ''; }
   }
 
+  // Sous le nom du soin dans la fiche : étoiles + « N avis » (dès le 1er avis) ; un clic descend aux avis
+  var ETOILE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z"/></svg>';
+  function noteFiche(container, res){
+    if(!res || !res.total || !(res.moyenne > 0)) return;
+    var wrap = container.closest ? container.closest('.eb-fp-wrap') : null; if(!wrap) return;
+    var head = wrap.querySelector('.eb-fp-head'); if(!head || head.querySelector('.eb-fp-etoiles')) return;
+    var plein = Math.round(res.moyenne), h = '';
+    for(var i = 0; i < 5; i++){ h += i < plein ? ETOILE : ETOILE.replace('<svg ', '<svg class="vide" '); }
+    var el = document.createElement('a');
+    el.className = 'eb-fp-etoiles'; el.href = '#';
+    el.setAttribute('aria-label', 'Note ' + res.moyenne.toFixed(1).replace('.', ',') + ' sur 5, ' + res.total + ' avis. Voir les avis');
+    el.innerHTML = h + '<span>' + res.total + ' avis</span>';
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      var cible = (container.parentNode && container.parentNode.querySelector('.eb-fp-h2')) || container;
+      cible.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    var d = head.querySelector('.eb-fp-details');
+    if(d) head.insertBefore(el, d); else head.appendChild(el);
+  }
+
   function ebRenderReviewsInto(container, nomAvis){
     ajouterMention(container);
     var adresse = adresseFiche();
     produitShopify(nomAvis).then(function(id){
       if(!id){ container.innerHTML = '<div class="eb-review-status">Aucun avis pour le moment.</div>'; return; }
-      return avisJudgeme(id).then(function(res){ container.innerHTML = rendu(res); if(adresse) etoilesGoogle(adresse, res); });
+      return avisJudgeme(id).then(function(res){ container.innerHTML = rendu(res); noteFiche(container, res); if(adresse) etoilesGoogle(adresse, res); });
     }).catch(function(e){
       container.innerHTML = '<div class="eb-review-status">Avis momentanément indisponibles.</div>';
       console.error('ELKHA.B avis — erreur de chargement', e);
