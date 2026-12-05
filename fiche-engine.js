@@ -91,12 +91,12 @@
   + ".eb-fp-clip-k{display:block;font-size:9px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#6b5a52;margin-bottom:7px}"
   + ".eb-fp-clip-p{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2b1b17;margin-bottom:6px}"
   + ".eb-fp-clip-v{font-size:12px;font-weight:400;text-decoration:underline;text-underline-offset:3px;color:#2b1b17}"
-  // Vidéo ouverte : fond blanc dépoli (comme le site), même bouton fermer que la fiche
-  + ".eb-fp-lb{position:fixed;inset:0;z-index:99996;display:none;flex-direction:column;align-items:center;justify-content:center;padding:110px 20px 40px;box-sizing:border-box;background:rgba(245,244,240,.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);font-family:'Montserrat',sans-serif}"
+  // Vidéo ouverte devant la fiche (sans fond), ombre douce, pseudo en blanc en bas de la vidéo ; même bouton fermer que la fiche, toucher à côté ferme aussi
+  + ".eb-fp-lb{position:fixed;inset:0;z-index:99996;display:none;align-items:center;justify-content:center;padding:90px 20px 40px;box-sizing:border-box;font-family:'Montserrat',sans-serif}"
   + ".eb-fp-lb.on{display:flex}"
-  + ".eb-fp-lb video{display:block;height:min(62vh,640px);max-width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#ece5db;box-shadow:0 10px 30px rgba(60,40,30,.12)}"
-  + ".eb-fp-lb-p{margin:18px 0 6px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#2b1b17}"
-  + ".eb-fp-lb-l{font-size:12.5px;color:#2b1b17;text-decoration:underline;text-underline-offset:3px}"
+  + ".eb-fp-lb-w{position:relative;border-radius:12px;box-shadow:0 14px 40px rgba(40,25,20,.28),0 2px 8px rgba(40,25,20,.12)}"
+  + ".eb-fp-lb video{display:block;height:min(62vh,640px);max-width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#ece5db}"
+  + ".eb-fp-lb-p{position:absolute;left:0;right:0;bottom:16px;margin:0;text-align:center;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45);pointer-events:none}"
   // Teintes posées sur la photo (Lumi-Veil) : colonne de textures à gauche de la photo, le nom de la teinte au-dessus du bouton
   + ".eb-fp-tcol{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3}"
   + ".eb-fp-tc{display:block;width:40px;height:40px;padding:0;border-radius:8px;background-size:cover;background-position:center;border:1.5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.12);cursor:pointer;transition:border-color .25s ease;-webkit-tap-highlight-color:transparent}"
@@ -882,7 +882,7 @@
 
   // Vidéos des collaboratrices (miniature sous le bouton panier, la vidéo s'ouvre en grand au clic)
   var CLIPS = {
-    'lumiveil-cc-cream': [{ video: BASE + 'clip-pauline-lumiveil.mp4', image: BASE + 'clip-pauline-lumiveil.png', pseudo: '@pauline.autrement', lien: 'https://vm.tiktok.com/ZGd4Avv34/', date: '2026-12-05' }]
+    'lumiveil-cc-cream': [{ video: BASE + 'clip-pauline-lumiveil.mp4', image: BASE + 'clip-pauline-lumiveil.png', pseudo: '@pauline.autrement', date: '2026-12-05' }]
   };
   function clipsHTML(id){
     var l = CLIPS[id]; if(!l || !l.length) return '';
@@ -904,7 +904,7 @@
     if(!clipLb){
       clipLb = document.createElement('div'); clipLb.className = 'eb-fp-lb';
       clipLb.innerHTML = '<button type="button" class="eb-fp-close visible" aria-label="Fermer la vidéo">&times;</button>'
-        + '<video muted loop playsinline preload="auto"></video><p class="eb-fp-lb-p"></p><a class="eb-fp-lb-l" target="_blank" rel="noopener">Voir sur TikTok</a>';
+        + '<div class="eb-fp-lb-w"><video muted loop playsinline preload="auto"></video><p class="eb-fp-lb-p"></p></div>';
       document.body.appendChild(clipLb);
       clipLb.addEventListener('click', function(e){
         if(e.target.closest('.eb-fp-close') || e.target === clipLb) clipFermer();
@@ -914,7 +914,6 @@
     var v = clipLb.querySelector('video');
     v.setAttribute('poster', c.image); v.src = c.video;
     clipLb.querySelector('.eb-fp-lb-p').textContent = c.pseudo;
-    clipLb.querySelector('.eb-fp-lb-l').href = c.lien;
     clipLb.classList.add('on');
     var jeu = v.play(); if(jeu && jeu.catch) jeu.catch(function(){});
   }
