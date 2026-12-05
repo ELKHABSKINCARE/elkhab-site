@@ -15,6 +15,8 @@
     dureePhoto: 5.5,         // secondes d'affichage de chaque photo de la bannière
     dureeEvenement: 3.5,     // secondes d'affichage d'une bannière d'événement (ex. le calendrier des fêtes)
     dureeFondu: 1.0,         // secondes du fondu entre deux photos
+    sortieTexte: 0.4,        // secondes pour effacer l'ancienne phrase de la bannière
+    entreeTexte: 0.7,        // secondes d'apparition de la nouvelle phrase, qui arrive une fois l'ancienne effacée
     versionPhotos: 1,        // +1 si une photo remplacée dans Shopify ne se met pas à jour
     fetes: true,             // section « Les coffrets des fêtes » sous la bannière (mettre false en janvier)
     photosAvecEvenement: [1, 2]   // photos habituelles (1 = texture crème, 2 = femme, 3 = gel) qui défilent APRÈS les bannières d'événement, avec leur texte habituel ; [] = aucune
@@ -79,8 +81,8 @@
   + ".eba-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity " + REGLAGES.dureeFondu + "s ease}"
   + ".eba-slides img.on{opacity:1}"
   // bannières d'événement : un texte par photo, en fondu avec elle ; le texte habituel (titre lu par Google) reste dans la page sans s'afficher
-  + ".eba-ev{opacity:0;visibility:hidden;transition:opacity " + REGLAGES.dureeFondu + "s ease,visibility 0s linear " + REGLAGES.dureeFondu + "s}"
-  + ".eba-ev.on{opacity:1;visibility:visible;transition:opacity " + REGLAGES.dureeFondu + "s ease}"
+  + ".eba-ev{opacity:0;visibility:hidden;transition:opacity " + REGLAGES.sortieTexte + "s ease,visibility 0s linear " + REGLAGES.sortieTexte + "s}"
+  + ".eba-ev.on{opacity:1;visibility:visible;transition:opacity " + REGLAGES.entreeTexte + "s ease " + (REGLAGES.sortieTexte + .05) + "s,visibility 0s linear " + (REGLAGES.sortieTexte + .05) + "s}"
   + "#eb-acc .eba-ev a.eba-btn{display:inline-block;color:" + F + "}"
   + ".eba-ban:after{transition:opacity " + REGLAGES.dureeFondu + "s ease}.eba-ban.eba-doux:after{opacity:.45}"
   + ".eba-ev .eba-tc{display:none}"
@@ -89,7 +91,7 @@
   + "@media (min-width:700px){.eba-ev.eba-adroite{left:auto;right:0;padding:" + REGLAGES.espaceMenu + "px 6% 0 4%}"
   + ".eba-ban:after{transition:opacity " + REGLAGES.dureeFondu + "s ease,left 0s,right 0s}.eba-ban.eba-droite:after{left:auto;right:0;background:linear-gradient(270deg,rgba(" + FR + ",.8) 0%,rgba(" + FR + ",.62) 40%,rgba(" + FR + ",.22) 74%,rgba(" + FR + ",0) 100%)}"
   + ".eba-ban.eba-droite .eba-pts{left:auto;right:0;padding-left:0;padding-right:2%}}"
-  + ".eba-hab{opacity:0;visibility:hidden;transition:opacity " + REGLAGES.dureeFondu + "s ease,visibility 0s linear " + REGLAGES.dureeFondu + "s}.eba-hab.on{opacity:1;visibility:visible;transition:opacity " + REGLAGES.dureeFondu + "s ease}"
+  + ".eba-hab{opacity:0;visibility:hidden;transition:opacity " + REGLAGES.sortieTexte + "s ease,visibility 0s linear " + REGLAGES.sortieTexte + "s}.eba-hab.on{opacity:1;visibility:visible;transition:opacity " + REGLAGES.entreeTexte + "s ease " + (REGLAGES.sortieTexte + .05) + "s,visibility 0s linear " + (REGLAGES.sortieTexte + .05) + "s}"
   + ".eba-cache{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}"
   + ".eba-ban:after{content:'';position:absolute;z-index:1;top:0;bottom:0;left:0;width:56%;background:linear-gradient(90deg,rgba(" + FR + ",.8) 0%,rgba(" + FR + ",.62) 40%,rgba(" + FR + ",.22) 74%,rgba(" + FR + ",0) 100%);pointer-events:none}"
   + ".eba-ban:before{content:'';position:absolute;z-index:1;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,rgba(" + FR + ",.4),rgba(" + FR + ",0));pointer-events:none}"
