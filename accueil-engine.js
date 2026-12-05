@@ -13,6 +13,7 @@
     espaceMenu: 64,          // hauteur du menu fixe
     fondSite: "#f5f4f0",     // couleur exacte du fond du site
     dureePhoto: 5.5,         // secondes d'affichage de chaque photo de la bannière
+    dureeEvenement: 3.5,     // secondes d'affichage d'une bannière d'événement (ex. le calendrier des fêtes)
     dureeFondu: 1.0,         // secondes du fondu entre deux photos
     versionPhotos: 1,        // +1 si une photo remplacée dans Shopify ne se met pas à jour
     fetes: true,             // section « Les coffrets des fêtes » sous la bannière (mettre false en janvier)
@@ -104,7 +105,7 @@
   + ".eba-pts{position:absolute;z-index:2;left:0;width:50%;bottom:34px;display:flex;gap:8px;justify-content:center;padding-left:2%}"
   + ".eba-pts i{display:block;width:26px;height:2px;background:rgba(17,17,17,.18);overflow:hidden;cursor:pointer;position:relative}"
   + ".eba-pts i:after{content:'';position:absolute;inset:0;background:#111;transform:scaleX(0);transform-origin:left}"
-  + ".eba-pts i.on:after{animation:ebaTrait " + REGLAGES.dureePhoto + "s linear forwards}"
+  + ".eba-pts i.on:after{animation:ebaTrait var(--eba-d," + REGLAGES.dureePhoto + "s) linear forwards}"
   + ".eba-pts i.vu:after{transform:scaleX(1)}"
   + "@keyframes ebaTrait{to{transform:scaleX(1)}}"
   // ── 2. Les deux univers
@@ -412,6 +413,8 @@
     // ── Bannière : une photo après l'autre, en fondu
     if(ban){
       var photos = [].slice.call(ban.querySelectorAll('.eba-slides img')), pts = ban.querySelector('.eba-pts'), i = 0, minut = null;
+      var nbEv = ban.querySelectorAll('.eba-ev').length;   // les bannières d'événement passent en premier
+      function duree(k){ return k < nbEv ? REGLAGES.dureeEvenement : REGLAGES.dureePhoto; }
       var traits = photos.map(function(p, k){ var t = document.createElement('i'); t.addEventListener('click', function(){ montrer(k); }); if(pts) pts.appendChild(t); return t; });
       function montrer(k){
         i = (k + photos.length) % photos.length;
@@ -420,8 +423,8 @@
         ban.classList.toggle('eba-doux', !!(textes.length && slidesDoux(i)));
         ban.classList.toggle('eba-droite', !!(textes.length && slidesDroite(i)));
         traits.forEach(function(t, n){ t.classList.remove('on'); t.classList.toggle('vu', n < i); void t.offsetWidth; });
-        traits[i].classList.add('on');
-        clearTimeout(minut); minut = setTimeout(function(){ montrer(i + 1); }, REGLAGES.dureePhoto * 1000);
+        traits[i].style.setProperty('--eba-d', duree(i) + 's'); traits[i].classList.add('on');
+        clearTimeout(minut); minut = setTimeout(function(){ montrer(i + 1); }, duree(i) * 1000);
       }
       if(photos.length > 1) montrer(0); else { if(pts) pts.style.display = 'none'; if(photos[0]) photos[0].classList.add('on'); if(textes[0]) textes[0].classList.add('on'); if(textes.length && slidesDoux(0)) ban.classList.add('eba-doux'); if(textes.length && slidesDroite(0)) ban.classList.add('eba-droite'); }
       // la bannière se met en pause quand on ne la voit plus
