@@ -479,3 +479,64 @@
     else { openFromMail(); }
   }
 })();
+
+// ==========================================================================
+// ELKHA.B — Pages visage (visage.elkhab.com) : étoiles + « N avis » sur la photo texture
+// des vignettes, dès le premier avis (même affichage que les pages Bloom et Balance)
+// ==========================================================================
+(function(){
+  if(location.hostname !== 'visage.elkhab.com') return;
+  var BOUTIQUE = 'fyjy1d-t8.myshopify.com', STOREFRONT = 'https://' + BOUTIQUE + '/api/2026-07/graphql.json', STOREFRONT_TOKEN = 'd7b9bf173e3b947dc2bb10f375e14185';
+  var JUDGEME_BADGE = 'https://judge.me/api/v1/widgets/preview_badge', JUDGEME_TOKEN = '-VkYlsX3rxyFcQpINRq-Lm_31J4';
+  function lire(m, k){ try { return JSON.parse(m.getItem(k)); } catch(e){ return null; } }
+  function garder(m, k, v){ try { m.setItem(k, JSON.stringify(v)); } catch(e){} }
+  function lancer(){
+    var cartes = [].slice.call(document.querySelectorAll('#eb-soins .vig[data-id]')).filter(function(c){ return c.querySelector('.st'); });
+    if(!cartes.length) return;
+    if(!document.getElementById('ebv-etoiles')){
+      var s = document.createElement('style'); s.id = 'ebv-etoiles';
+      s.textContent = '#eb-soins .st .avc{font-size:10.5px;color:var(--ink);letter-spacing:.02em;margin-left:5px;align-self:center;line-height:1}#eb-soins .vig.a-st .kw{transition:transform .35s}@media (min-width:900px) and (hover:hover){#eb-soins .vig.a-st:hover .kw{transform:translateY(22px)}}';
+      document.head.appendChild(s);
+    }
+    function afficher(notes){
+      cartes.forEach(function(c){
+        var n = notes[c.getAttribute('data-id')], st = c.querySelector('.st');
+        if(!n || !(n.total >= 1) || !(n.moyenne > 0)){ st.hidden = true; c.classList.remove('a-st'); return; }
+        var plein = Math.round(n.moyenne);
+        st.querySelectorAll('svg').forEach(function(x, i){ x.classList.toggle('vide', i >= plein); });
+        st.setAttribute('aria-label', 'Note ' + n.moyenne.toFixed(1).replace('.', ',') + ' sur 5, ' + n.total + ' avis');
+        var nb = st.querySelector('.avc'); if(!nb){ nb = document.createElement('span'); nb.className = 'avc'; st.appendChild(nb); }
+        nb.textContent = n.total + ' avis';
+        st.hidden = false; c.classList.add('a-st');
+      });
+    }
+    var deja = lire(sessionStorage, 'ebv-notes'); if(deja){ afficher(deja); return; }
+    var P = window.EB_PRODUITS || {}, ids = [], vus = {}, variantes = {};
+    cartes.forEach(function(c){ var id = c.getAttribute('data-id'); if(!vus[id]){ vus[id] = 1; ids.push(id); } });
+    ids.forEach(function(id){ var p = P[id]; var v = p && (p.variantId || (p.variantes && p.variantes[0] && p.variantes[0].variantId)); if(v) variantes[id] = String(v); });
+    var connus = lire(localStorage, 'ebs-produits') || {};
+    var manquants = ids.filter(function(id){ return variantes[id] && !connus[variantes[id]]; });
+    var etape1 = !manquants.length ? Promise.resolve() : fetch(STOREFRONT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': STOREFRONT_TOKEN },
+      body: JSON.stringify({ query: '{nodes(ids:[' + manquants.map(function(id){ return '"gid://shopify/ProductVariant/' + variantes[id] + '"'; }).join(',') + ']){... on ProductVariant{id product{id}}}}' })
+    }).then(function(r){ return r.json(); }).then(function(j){
+      ((j && j.data && j.data.nodes) || []).forEach(function(n){ if(n && n.product) connus[String(n.id).split('/').pop()] = String(n.product.id).split('/').pop(); });
+      garder(localStorage, 'ebs-produits', connus);
+    });
+    etape1.then(function(){
+      var notes = {};
+      return Promise.all(ids.map(function(id){
+        var pid = connus[variantes[id]]; if(!pid) return null;
+        return fetch(JUDGEME_BADGE + '?external_id=' + encodeURIComponent(pid) + '&api_token=' + encodeURIComponent(JUDGEME_TOKEN) + '&shop_domain=' + BOUTIQUE, { cache: 'no-store' })
+          .then(function(r){ return r.json(); }).then(function(j){
+            var d = new DOMParser().parseFromString((j && j.badge) || '', 'text/html').querySelector('[data-average-rating]');
+            if(d) notes[id] = { moyenne: parseFloat(d.getAttribute('data-average-rating')) || 0, total: parseInt(d.getAttribute('data-number-of-reviews'), 10) || 0 };
+          }).catch(function(){});
+      })).then(function(){ garder(sessionStorage, 'ebv-notes', notes); afficher(notes); });
+    }).catch(function(){});
+  }
+  // les fiches (produits-data-test.js, produits-balance-test.js) doivent être chargées : on attend la page complète
+  function plusTard(){ setTimeout(lancer, 800); }
+  if(document.readyState === 'complete') plusTard(); else window.addEventListener('load', plusTard);
+})();
