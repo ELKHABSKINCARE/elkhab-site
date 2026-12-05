@@ -510,7 +510,7 @@
         st.hidden = false; c.classList.add('a-st');
       });
     }
-    var deja = lire(sessionStorage, 'ebv-notes'); if(deja){ afficher(deja); return; }
+    var deja = lire(sessionStorage, 'ebv-notes' + location.pathname); if(deja){ afficher(deja); return; }
     var P = window.EB_PRODUITS || {}, ids = [], vus = {}, variantes = {};
     cartes.forEach(function(c){ var id = c.getAttribute('data-id'); if(!vus[id]){ vus[id] = 1; ids.push(id); } });
     ids.forEach(function(id){ var p = P[id]; var v = p && (p.variantId || (p.variantes && p.variantes[0] && p.variantes[0].variantId)); if(v) variantes[id] = String(v); });
@@ -533,7 +533,7 @@
             var d = new DOMParser().parseFromString((j && j.badge) || '', 'text/html').querySelector('[data-average-rating]');
             if(d) notes[id] = { moyenne: parseFloat(d.getAttribute('data-average-rating')) || 0, total: parseInt(d.getAttribute('data-number-of-reviews'), 10) || 0 };
           }).catch(function(){});
-      })).then(function(){ garder(sessionStorage, 'ebv-notes', notes); afficher(notes); });
+      })).then(function(){ garder(sessionStorage, 'ebv-notes' + location.pathname, notes); afficher(notes); });
     }).catch(function(){});
   }
   // les fiches (produits-data-test.js, produits-balance-test.js) doivent être chargées : on attend la page complète
