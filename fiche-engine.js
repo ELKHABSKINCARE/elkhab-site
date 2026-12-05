@@ -82,6 +82,21 @@
   + ".eb-fp-buy{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:320px;margin:0 auto;background:#000;color:#fff;border:none;border-radius:0;padding:17px 24px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:transform .2s ease;white-space:nowrap}"
   + ".eb-fp-buy:hover{transform:scale(1.03)}"
   + ".eb-fp-sel{width:100%;max-width:320px;margin:0 auto 26px}"
+  // Vidéos des collaboratrices sous le bouton panier : miniature (bords arrondis, lecture en haut à droite, comme « Leur expérience »)
+  + ".eb-fp-clips{width:100%;max-width:320px;margin:26px auto 0;display:flex;flex-direction:column;gap:14px}"
+  + ".eb-fp-clip{display:flex;align-items:center;gap:22px;width:100%;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;font-family:'Montserrat',sans-serif;color:#2b1b17;-webkit-tap-highlight-color:transparent}"
+  + ".eb-fp-clip-m{position:relative;flex:0 0 64px;width:64px;height:114px;border-radius:9px;background:#ece5db center/cover no-repeat;box-shadow:0 2px 8px rgba(60,40,30,.12)}"
+  + ".eb-fp-clip-m:before{content:'';position:absolute;right:5px;top:5px;width:20px;height:20px;border-radius:50%;background:rgba(245,244,240,.92)}"
+  + ".eb-fp-clip-m:after{content:'';position:absolute;right:11px;top:11px;border-style:solid;border-width:4px 0 4px 6px;border-color:transparent transparent transparent #000}"
+  + ".eb-fp-clip-k{display:block;font-size:9px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#6b5a52;margin-bottom:7px}"
+  + ".eb-fp-clip-p{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2b1b17;margin-bottom:6px}"
+  + ".eb-fp-clip-v{font-size:12px;font-weight:400;text-decoration:underline;text-underline-offset:3px;color:#2b1b17}"
+  // Vidéo ouverte : fond blanc dépoli (comme le site), même bouton fermer que la fiche
+  + ".eb-fp-lb{position:fixed;inset:0;z-index:99996;display:none;flex-direction:column;align-items:center;justify-content:center;padding:110px 20px 40px;box-sizing:border-box;background:rgba(245,244,240,.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);font-family:'Montserrat',sans-serif}"
+  + ".eb-fp-lb.on{display:flex}"
+  + ".eb-fp-lb video{display:block;height:min(62vh,640px);max-width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#ece5db;box-shadow:0 10px 30px rgba(60,40,30,.12)}"
+  + ".eb-fp-lb-p{margin:18px 0 6px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#2b1b17}"
+  + ".eb-fp-lb-l{font-size:12.5px;color:#2b1b17;text-decoration:underline;text-underline-offset:3px}"
   // Teintes posées sur la photo (Lumi-Veil) : colonne de textures à gauche de la photo, le nom de la teinte au-dessus du bouton
   + ".eb-fp-tcol{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3}"
   + ".eb-fp-tc{display:block;width:40px;height:40px;padding:0;border-radius:8px;background-size:cover;background-position:center;border:1.5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.12);cursor:pointer;transition:border-color .25s ease;-webkit-tap-highlight-color:transparent}"
@@ -242,7 +257,7 @@
   // Colonne texte : toute la largeur, avec des marges confortables
   +   ".eb-fp-content{padding:90px 64px 80px;max-width:none}"
   +   ".eb-fp-content > *:not(.eb-fp-exp){max-width:640px;margin-left:auto;margin-right:auto}"
-  +   ".eb-fp-content > .eb-fp-buy,.eb-fp-content > .eb-fp-sel,.eb-fp-content > .eb-fp-ship{max-width:320px}"
+  +   ".eb-fp-content > .eb-fp-buy,.eb-fp-content > .eb-fp-sel,.eb-fp-content > .eb-fp-ship,.eb-fp-content > .eb-fp-clips{max-width:320px}"
   +   ".eb-fp-title{font-size:24px}"
   // Vos expériences : bandeau noir d'un bord à l'autre de la colonne
   +   ".eb-fp-exp{margin:52px -64px 0;padding:52px 64px 56px}"
@@ -568,6 +583,9 @@
       if(data.variantId) produit.sku = String(data.variantId);
       if(prix) produit.offers = { '@type': 'Offer', price: Number(prix).toFixed(2), priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: s.adresse,
         seller: { '@type': 'Organization', name: 'ELKHA.B' } };
+      // vidéos des collaboratrices : décrites pour Google (VideoObject)
+      if(CLIPS[id]) produit.subjectOf = CLIPS[id].map(function(c){ return { '@type': 'VideoObject', name: (s.nomProduit || data.nom) + ' testé par ' + c.pseudo,
+        description: 'Vidéo de ' + c.pseudo + ' qui découvre ' + (s.nomProduit || data.nom) + ' d\'ELKHA.B.', thumbnailUrl: c.image, contentUrl: c.video, uploadDate: c.date }; });
       var ld = document.getElementById('eb-fiche-ld');
       if(!ld){ ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'eb-fiche-ld'; document.head.appendChild(ld); }
       ld.textContent = JSON.stringify(produit);
@@ -663,6 +681,8 @@
         return;
       }
       // Sélecteur : la version choisie part au panier, et le diaporama montre sa photo
+      var clipB = e.target.closest('.eb-fp-clip');
+      if(clipB && courant && CLIPS[courant.id]){ clipOuvrir(CLIPS[courant.id][parseInt(clipB.getAttribute('data-clip'), 10)]); return; }
       // Teinte choisie sur la photo : même effet qu'un clic sur la teinte correspondante du sélecteur
       var tc = e.target.closest('.eb-fp-tc');
       if(tc){
@@ -858,6 +878,45 @@
     if(!teintesSurPhoto(id, data) || !h) return h;
     var i = h.lastIndexOf('</div>');
     return h.slice(0, i) + colonneTeintes(data, k) + h.slice(i);
+  }
+
+  // Vidéos des collaboratrices (miniature sous le bouton panier, la vidéo s'ouvre en grand au clic)
+  var CLIPS = {
+    'lumiveil-cc-cream': [{ video: BASE + 'clip-pauline-lumiveil.mp4', image: BASE + 'clip-pauline-lumiveil.png', pseudo: '@pauline.autrement', lien: 'https://vm.tiktok.com/ZGd4Avv34/', date: '2026-12-05' }]
+  };
+  function clipsHTML(id){
+    var l = CLIPS[id]; if(!l || !l.length) return '';
+    var h = '<div class="eb-fp-clips">';
+    l.forEach(function(c, i){
+      h += '<button type="button" class="eb-fp-clip" data-clip="' + i + '" aria-label="Voir la vidéo de ' + esc(c.pseudo) + '">'
+        + '<span class="eb-fp-clip-m" style="background-image:url(\'' + esc(c.image) + '\')"></span>'
+        + '<span><span class="eb-fp-clip-k">Elle l\'a testé</span><span class="eb-fp-clip-p">' + esc(c.pseudo) + '</span><span class="eb-fp-clip-v">Voir la vidéo</span></span></button>';
+    });
+    return h + '</div>';
+  }
+  var clipLb = null;
+  function clipFermer(){
+    if(!clipLb || !clipLb.classList.contains('on')) return;
+    var v = clipLb.querySelector('video'); v.pause(); v.removeAttribute('src'); v.load();
+    clipLb.classList.remove('on');
+  }
+  function clipOuvrir(c){
+    if(!clipLb){
+      clipLb = document.createElement('div'); clipLb.className = 'eb-fp-lb';
+      clipLb.innerHTML = '<button type="button" class="eb-fp-close visible" aria-label="Fermer la vidéo">&times;</button>'
+        + '<video muted loop playsinline preload="auto"></video><p class="eb-fp-lb-p"></p><a class="eb-fp-lb-l" target="_blank" rel="noopener">Voir sur TikTok</a>';
+      document.body.appendChild(clipLb);
+      clipLb.addEventListener('click', function(e){
+        if(e.target.closest('.eb-fp-close') || e.target === clipLb) clipFermer();
+      });
+      document.addEventListener('keydown', function(e){ if(e.key === 'Escape') clipFermer(); });
+    }
+    var v = clipLb.querySelector('video');
+    v.setAttribute('poster', c.image); v.src = c.video;
+    clipLb.querySelector('.eb-fp-lb-p').textContent = c.pseudo;
+    clipLb.querySelector('.eb-fp-lb-l').href = c.lien;
+    clipLb.classList.add('on');
+    var jeu = v.play(); if(jeu && jeu.catch) jeu.catch(function(){});
   }
 
   function mediaHTML(m, nom){
@@ -1192,6 +1251,7 @@
         // (pendant une promotion datée, la phrase de la promo remplace « Au lieu de … achetés séparément » : un seul prix barré)
         var avantLivraison = data.prixAvant ? '<span class="eb-fp-eco eb-fp-bw">' + esc((data.promo && data.promo.texte) || '') + '</span>' : prixSepares(data);
         h += '<p class="eb-fp-ship">' + (variantes.length && variantes[dep].mention ? esc(variantes[dep].mention) : avantLivraison + 'Livraison offerte dès 65€ d\'achat') + '</p>';
+        h += clipsHTML(id);
       }
     }
 
@@ -1396,6 +1456,7 @@
   }
 
   function ebFicheClose(){
+    clipFermer();
     document.body.classList.remove('eb-act-ouvert');
     if(!overlay) return;
     pile = []; courant = null;
