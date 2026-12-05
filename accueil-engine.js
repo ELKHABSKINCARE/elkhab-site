@@ -108,7 +108,8 @@
   // ── 2. Les deux univers
   + ".eba-sec{padding:96px 22px 0;max-width:1180px;margin:0 auto}"
   + "#eb-acc .eba-k{font-size:10px;letter-spacing:.42em;font-weight:500;color:#2a2723;text-transform:uppercase;margin:0 0 14px;padding-left:.42em}"
-  + "#eb-acc .eba-t{font-size:30px;letter-spacing:.3em;font-weight:400;text-transform:uppercase;padding-left:.3em;line-height:1.25;color:#000}"
+  + "#eb-acc .eba-t{font-size:36px;letter-spacing:.6px;font-weight:800;text-transform:uppercase;padding-left:.6px;line-height:1.125;color:#000}"
+  + "#eb-acc #eba-univers .eba-t,#eb-acc #eba-besoins .eba-t,#eb-acc #eba-avis .eba-t,#eb-acc #eba-histoire .eba-t{font-size:32px;letter-spacing:2px;font-weight:600;line-height:1.15;color:#111}#eb-acc #eba-univers .eba-t,#eb-acc #eba-besoins .eba-t,#eb-acc #eba-avis .eba-t{padding-left:2px}"
   + ".eba-g{display:block;width:84px;height:2px;margin:18px auto 0;background:linear-gradient(90deg,#fbfaf7,#e9e3d9 55%,#8f8676)}"
   + ".eba-gam{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1000px;margin:40px auto 0}"
   + ".eba-gc{display:flex;flex-direction:column;cursor:pointer}"
@@ -203,7 +204,7 @@
   // ── 9. L'histoire
   + ".eba-hi{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;max-width:1080px;margin:0 auto;text-align:left}"
   + ".eba-hph{display:block;aspect-ratio:4 / 5;overflow:hidden}.eba-hph img{display:block;width:100%;height:100%;object-fit:cover}"
-  + "#eb-acc .eba-tg{font-size:24px;letter-spacing:.2em;padding:0}.eba-gg{margin:18px 0 0}"
+  + "#eb-acc .eba-tg{padding:0}.eba-gg{margin:18px 0 0}"
   + "#eb-acc .eba-htx .eba-k{padding:0}"
   + "#eb-acc .eba-hp{font-size:14px;font-weight:400;line-height:1.8;color:#2a2723;margin:20px 0 0;max-width:460px}"
   // ── 10. La philosophie
@@ -219,7 +220,7 @@
   + "#eb-acc .eba-jt{font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin:9px 0 6px;padding-right:44px}"
   + ".eba-jq{display:block;font-size:12.5px;font-weight:400;color:#2a2723;line-height:1.6}"
   + ".eba-mono{position:absolute;top:18px;right:18px;font-size:13px;font-weight:800;letter-spacing:.08em;color:transparent;background-image:linear-gradient(180deg,#fbf9f5,#e9dfd0 55%,#d9cbb6);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(1px 1px 0 rgba(110,85,60,.25)) drop-shadow(-1px -1px 0 rgba(255,255,255,.8))}"
-  + "@media (max-width:699px){.eba-ugc{grid-template-columns:1fr 1fr;gap:8px;margin-top:28px}.eba-hi{grid-template-columns:1fr;gap:28px;text-align:center}.eba-gg{margin:18px auto 0}#eb-acc .eba-hp{font-size:13.5px;margin:18px auto 0}#eb-acc .eba-tg{font-size:19px;letter-spacing:.16em}.eba-eng{font-size:9.5px;letter-spacing:.22em;gap:8px 14px}.eba-eng span+span:before{margin-right:14px}.eba-eng span:last-child{flex-basis:100%}.eba-eng span:last-child:before{display:none}.eba-jr{grid-auto-columns:76%}}"
+  + "@media (max-width:699px){.eba-ugc{grid-template-columns:1fr 1fr;gap:8px;margin-top:28px}.eba-hi{grid-template-columns:1fr;gap:28px;text-align:center}.eba-gg{margin:18px auto 0}#eb-acc .eba-hp{font-size:13.5px;margin:18px auto 0}.eba-eng{font-size:9.5px;letter-spacing:.22em;gap:8px 14px}.eba-eng span+span:before{margin-right:14px}.eba-eng span:last-child{flex-basis:100%}.eba-eng span:last-child:before{display:none}.eba-jr{grid-auto-columns:76%}}"
   // ── 4. Skin ID : la seule bande sombre de la page, avec la carte qui attend son code
   + ".eba-sid{position:relative;overflow:hidden;margin-top:110px;background:radial-gradient(700px 420px at 92% 10%,rgba(230,203,189,.18),rgba(230,203,189,0) 70%),radial-gradient(700px 420px at 30% 110%,rgba(195,204,143,.13),rgba(195,204,143,0) 70%),#1b1a17;color:" + F + "}"
   + ".eba-sin{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;max-width:1240px;margin:0 auto;padding:110px 6%;text-align:left}"
@@ -296,7 +297,7 @@
   +   ".eba-ev.eba-haut{top:var(--eba-sous,0px);bottom:auto;justify-content:flex-start;padding-top:0}"
   +   "#eb-acc .eba-ev.eba-haut .eba-bk{position:absolute;left:0;right:0;top:calc(" + (REGLAGES.espaceMenu + 22) + "px - var(--eba-sous,0px));margin:0;padding:0 16px 0 calc(16px + .32em)}"
   +   ".eba-sec{padding:72px 16px 0}"
-  +   "#eb-acc .eba-t{font-size:22px;letter-spacing:.26em;padding-left:.26em}"
+  +   "#eb-acc .eba-t{font-size:23.8px}#eb-acc #eba-univers .eba-t,#eb-acc #eba-besoins .eba-t,#eb-acc #eba-avis .eba-t,#eb-acc #eba-histoire .eba-t{font-size:21px;letter-spacing:1.5px}#eb-acc #eba-univers .eba-t,#eb-acc #eba-besoins .eba-t,#eb-acc #eba-avis .eba-t{padding-left:1.5px}"
   +   ".eba-gam{gap:10px;margin-top:30px}"
   +   ".eba-ph{aspect-ratio:3 / 4}"
   +   ".eba-bd{padding:20px 10px 22px}"
