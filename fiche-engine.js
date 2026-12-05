@@ -82,6 +82,14 @@
   + ".eb-fp-buy{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:320px;margin:0 auto;background:#000;color:#fff;border:none;border-radius:0;padding:17px 24px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:transform .2s ease;white-space:nowrap}"
   + ".eb-fp-buy:hover{transform:scale(1.03)}"
   + ".eb-fp-sel{width:100%;max-width:320px;margin:0 auto 26px}"
+  // Teintes posées sur la photo (Lumi-Veil) : colonne de textures à gauche de la photo, le nom de la teinte au-dessus du bouton
+  + ".eb-fp-tcol{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3}"
+  + ".eb-fp-tc{display:block;width:40px;height:40px;padding:0;border-radius:8px;background-size:cover;background-position:center;border:1.5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.12);cursor:pointer;transition:border-color .25s ease;-webkit-tap-highlight-color:transparent}"
+  + ".eb-fp-tc.on{border-color:#1a1a1a}"
+  + "@media (min-width:900px){.eb-fp-tcol{left:22px;gap:12px}.eb-fp-tc{width:48px;height:48px;border-radius:9px}}"
+  + ".eb-fp-sel.eb-fp-sel-photo{margin:34px auto 12px}"
+  + ".eb-fp-sel.eb-fp-sel-photo .eb-fp-sel-label,.eb-fp-sel.eb-fp-sel-photo .eb-fp-sel-options{display:none}"
+  + ".eb-fp-sel-teinte{font-size:10.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#3a3a3a;margin:0;text-align:center}"
   + ".eb-fp-sel-label{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px;text-align:left}"
   + ".eb-fp-sel-options{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}"
   + ".eb-fp-sel-options.eb-une-col{grid-template-columns:1fr}"
@@ -655,6 +663,15 @@
         return;
       }
       // Sélecteur : la version choisie part au panier, et le diaporama montre sa photo
+      // Teinte choisie sur la photo : même effet qu'un clic sur la teinte correspondante du sélecteur
+      var tc = e.target.closest('.eb-fp-tc');
+      if(tc){
+        var blocTc = overlay.querySelector('.eb-fp-sel[data-cible="main"]');
+        var optTc = blocTc && blocTc.querySelectorAll('.eb-fp-sel-opt')[parseInt(tc.getAttribute('data-k'), 10)];
+        choixManuel = true;
+        if(optTc && !optTc.classList.contains('active')) optTc.click();
+        return;
+      }
       var opt = e.target.closest('.eb-fp-sel-opt');
       if(opt && e.isTrusted !== false) choixManuel = true;
       if(opt){
@@ -662,6 +679,8 @@
         var cible = bloc.getAttribute('data-cible');
         bloc.querySelectorAll('.eb-fp-sel-opt').forEach(function(o){ o.classList.remove('active'); });
         opt.classList.add('active');
+        var nomTeinte = bloc.querySelector('.eb-fp-sel-teinte');
+        if(nomTeinte) nomTeinte.textContent = 'Teinte ' + opt.textContent;
         var bouton = overlay.querySelector(cible === 'accord' ? '.eb-fp-accord-buy' : '.eb-fp-main-buy');
         if(bouton) bouton.setAttribute('data-variant-id', opt.getAttribute('data-variant'));
         var mention = opt.getAttribute('data-mention'), ship = overlay.querySelector('.eb-fp-ship');
@@ -708,7 +727,7 @@
           var gauche = overlay.querySelector('.eb-fp-left');
           if(gauche){
             clearTimeout(slideTimer);
-            gauche.innerHTML = mediaHTML(mediaTeinte(ficheSel, kSel), ficheSel.nom);
+            gauche.innerHTML = (courant && ficheSel === (courant.data || window.EB_PRODUITS[courant.id])) ? mediaAvecTeintes(courant.id, ficheSel, kSel) : mediaHTML(mediaTeinte(ficheSel, kSel), ficheSel.nom);
             demarrerDiaporama(); clearTimeout(slideTimer);   // la cliente a choisi : pas de défilement automatique
             remplirSiFond();
           }
@@ -819,6 +838,27 @@
 
   // Zoom (ordinateur) : les photos sable (soin seul, soin + boîte, scènes des routines) s'agrandissent au clic
   function zoomClasse(src){ return /(bloom|balance)-fiche-(?!.*mannequin)/.test(src) && window.matchMedia('(hover:hover) and (pointer:fine)').matches ? ' class="eb-zoomable"' : ''; }
+
+  // Soins dont les teintes sont choisies directement sur la photo (colonne de textures à gauche)
+  var TEINTES_SUR_PHOTO = ['lumiveil-cc-cream'];
+  function teintesSurPhoto(id, data){
+    return TEINTES_SUR_PHOTO.indexOf(id) !== -1 && data && data.variantes && data.variantes.length > 1
+      && data.variantes.every(function(v){ return v.texture && v.photos; });
+  }
+  function colonneTeintes(data, k){
+    var h = '<div class="eb-fp-tcol">';
+    data.variantes.forEach(function(v, i){
+      h += '<button type="button" class="eb-fp-tc' + (i === k ? ' on' : '') + '" data-k="' + i + '" aria-label="Teinte ' + esc(v.label) + '" style="background-image:url(\'' + esc(v.texture) + '\')"></button>';
+    });
+    return h + '</div>';
+  }
+  // la colonne est posée dans le cadre de la photo (dernier </div> de .eb-fp-media)
+  function mediaAvecTeintes(id, data, k){
+    var h = mediaHTML(mediaTeinte(data, k), data.nom);
+    if(!teintesSurPhoto(id, data) || !h) return h;
+    var i = h.lastIndexOf('</div>');
+    return h.slice(0, i) + colonneTeintes(data, k) + h.slice(i);
+  }
 
   function mediaHTML(m, nom){
     if(!m) return '';
@@ -1018,12 +1058,12 @@
 
   // cible : "main" (bouton de la fiche) ou "accord" (bouton de l'accord parfait)
   // produit : fiche dont on reprend les photos pour la petite photo de rappel
-  function selecteurHTML(variantes, label, cible, produit, actif){
+  function selecteurHTML(variantes, label, cible, produit, actif, surPhoto){
     actif = actif || 0;
     var longues = variantes.some(function(v){ return String(v.label).length > 16; });
     // Teintes avec une photo de texture : petites cases de texture (comme sur la page Bloom) au lieu des boutons texte
     var textures = variantes.every(function(v){ return v.texture; });
-    var h = '<div class="eb-fp-sel' + (textures ? ' eb-fp-sel-tex' : '') + '" data-cible="' + cible + '" data-produit="' + esc(produit) + '">';
+    var h = '<div class="eb-fp-sel' + (textures ? ' eb-fp-sel-tex' : '') + (surPhoto ? ' eb-fp-sel-photo' : '') + '" data-cible="' + cible + '" data-produit="' + esc(produit) + '">';
     h += '<div class="eb-fp-sel-label">' + esc(label || 'Choisissez votre teinte') + '</div>';
     h += '<div class="eb-fp-sel-options' + (longues ? ' eb-une-col' : '') + '">';
     variantes.forEach(function(v, i){
@@ -1038,6 +1078,8 @@
         + '</button>';
     });
     h += '</div>';
+    // teintes choisies sur la photo : seul le nom de la teinte reste visible, juste au-dessus du bouton
+    if(surPhoto) h += '<p class="eb-fp-sel-teinte">Teinte ' + esc(variantes[actif].label) + '</p>';
     if(!textures && variantes.some(function(v){ return v.photo != null || v.image; })){
       h += '<div class="eb-fp-sel-preview"><img class="eb-fp-sel-thumb" alt=""><div class="eb-fp-sel-caption">Votre choix<strong></strong></div></div>';
     }
@@ -1118,7 +1160,7 @@
     if(ctx.teinte && data.variantes){   // teinte déjà choisie par la cliente (ex. sur la page Bloom)
       data.variantes.forEach(function(v, k){ if(v.label === ctx.teinte) dep = k; });
     }
-    var h = '<div class="eb-fp-wrap' + (window.EB_MEDIA_PLEIN ? ' eb-fp-plein' : '') + '"><div class="eb-fp-left">' + mediaHTML(mediaTeinte(data, dep), data.nom) + '</div><div class="eb-fp-right"><div class="eb-fp-content">';
+    var h = '<div class="eb-fp-wrap' + (window.EB_MEDIA_PLEIN ? ' eb-fp-plein' : '') + '"><div class="eb-fp-left">' + (routineParente ? mediaHTML(mediaTeinte(data, dep), data.nom) : mediaAvecTeintes(id, data, dep)) + '</div><div class="eb-fp-right"><div class="eb-fp-content">';
 
     // En-tête : titre, actifs, détails, petite note
     h += '<div class="eb-fp-head">';
@@ -1141,7 +1183,7 @@
       h += '<p class="eb-fp-inclus">Inclus dans votre ' + esc(routineParente.nom) + '</p>';
     } else {
       // Sélecteur de variantes (teintes, formules…)
-      if(variantes.length) h += selecteurHTML(variantes, data.choixLabel, 'main', data.photosTeintes || id, dep);
+      if(variantes.length) h += selecteurHTML(variantes, data.choixLabel, 'main', data.photosTeintes || id, dep, teintesSurPhoto(id, data));
       // Achat
       var idAchat = variantes.length ? variantes[dep].variantId : data.variantId;
       if(idAchat){
