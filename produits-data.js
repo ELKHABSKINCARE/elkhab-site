@@ -500,7 +500,7 @@ window.EB_PRODUITS = {
     details: ["Jour & Nuit", "2 × 50 ml", "Vegan"],
     note: "une pression suffit",
     prix: "67,90€",
-    variantId: "59358612750681",
+    variantId: "60945532780889",
     inci: "rituel-luminescence",
     avis: "Rituel Luminescence",
 
@@ -676,10 +676,10 @@ window.EB_PRODUITS = {
     choixLabel: "Choisissez votre teinte",
     photosTeintes: "lumiveil-cc-cream",
     variantes: [
-      { label: "N°B1 CLAIR", variantId: "59324360720729", photo: 1 },
-      { label: "N°B2 MOYEN", variantId: "59358027972953", photo: 2 },
-      { label: "N°B3 HÂLÉ",  variantId: "59358028005721", photo: 3 },
-      { label: "N°B4 FONCÉ", variantId: "59358028038489", photo: 4 }
+      { label: "N°B1 CLAIR", variantId: "60945533010265", photo: 1 },
+      { label: "N°B2 MOYEN", variantId: "60945533043033", photo: 2 },
+      { label: "N°B3 HÂLÉ",  variantId: "60945533075801", photo: 3 },
+      { label: "N°B4 FONCÉ", variantId: "60945533108569", photo: 4 }
     ],
 
     // ┌─────────────────────────────────────────────────────────────────┐
@@ -1026,7 +1026,7 @@ window.EB_PRODUITS = {
     details: ["2 soins", "Vegan"],
     note: "",
     prix: "63€",
-    variantId: "59358151344473",
+    variantId: "60945499586905",
     avis: "Routine hydratation",
 
     // ┌─────────────────────────────────────────────────────────────────┐
@@ -1072,8 +1072,8 @@ window.EB_PRODUITS = {
     choixLabel: "Choisissez votre protection",
     photosTeintes: "radiance-protect",   // petites photos de rappel reprises de cette fiche
     variantes: [
-      { label: "SANS TEINTE", variantId: "59547258618201", photo: 1 },
-      { label: "TEINTÉ",      variantId: "59547258650969", photo: 2 }
+      { label: "SANS TEINTE", variantId: "60945532813657", photo: 1 },
+      { label: "TEINTÉ",      variantId: "60945532846425", photo: 2 }
     ],
 
     // ┌─────────────────────────────────────────────────────────────────┐
@@ -1119,10 +1119,10 @@ window.EB_PRODUITS = {
     choixLabel: "Choisissez votre teinte",
     photosTeintes: "lumiveil-cc-cream",   // petites photos de rappel reprises de cette fiche
     variantes: [
-      { label: "N°B1 CLAIR", variantId: "59358176477529", photo: 1 },
-      { label: "N°B2 MOYEN", variantId: "59358197186905", photo: 2 },
-      { label: "N°B3 HÂLÉ",  variantId: "59358197219673", photo: 3 },
-      { label: "N°B4 FONCÉ", variantId: "59358197252441", photo: 4 }
+      { label: "N°B1 CLAIR", variantId: "60945533141337", photo: 1 },
+      { label: "N°B2 MOYEN", variantId: "60945533174105", photo: 2 },
+      { label: "N°B3 HÂLÉ",  variantId: "60945533206873", photo: 3 },
+      { label: "N°B4 FONCÉ", variantId: "60945533239641", photo: 4 }
     ],
 
     // ┌─────────────────────────────────────────────────────────────────┐
@@ -1168,10 +1168,10 @@ window.EB_PRODUITS = {
     choixLabel: "Choisissez votre teinte",
     photosTeintes: "lumiveil-cc-cream",   // petites photos de rappel reprises de cette fiche
     variantes: [
-      { label: "N°B1 CLAIR", variantId: "59358330847577", photo: 1 },
-      { label: "N°B2 MOYEN", variantId: "59358346903897", photo: 2 },
-      { label: "N°B3 HÂLÉ",  variantId: "59358346936665", photo: 3 },
-      { label: "N°B4 FONCÉ", variantId: "59358346969433", photo: 4 }
+      { label: "N°B1 CLAIR", variantId: "60945532879193", photo: 1 },
+      { label: "N°B2 MOYEN", variantId: "60945532911961", photo: 2 },
+      { label: "N°B3 HÂLÉ",  variantId: "60945532944729", photo: 3 },
+      { label: "N°B4 FONCÉ", variantId: "60945532977497", photo: 4 }
     ],
 
     // ┌─────────────────────────────────────────────────────────────────┐
@@ -1216,9 +1216,9 @@ window.EB_PRODUITS = {
 
     choixLabel: "Choisissez votre formule",
     variantes: [
-      { label: "CAFÉINE + VITAMINE C",             variantId: "59358402216281", fiche: "bright-glow-decongestionnant", image: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Lumi-Eyes_Cafeine_Vitamine_C_1.png?v=1791272825" },
-      { label: "ANTIOXYDANTS + PROVITAMINE B5",    variantId: "59358466703705", fiche: "bright-glow-anti-fatigue",     image: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Lumi-Eyes_Antioxidants_B5.png?v=1791272825" },
-      { label: "NIACINAMIDE + ACIDE HYALURONIQUE", variantId: "59358466736473", fiche: "bright-glow-patch",            image: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Lumi-Niacinamide_AH.png?v=1791272824" }
+      { label: "CAFÉINE + VITAMINE C",             variantId: "60945533305177", fiche: "bright-glow-decongestionnant", image: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Lumi-Eyes_Cafeine_Vitamine_C_1.png?v=1791272825" },
+      { label: "ANTIOXYDANTS + PROVITAMINE B5",    variantId: "60945533337945", fiche: "bright-glow-anti-fatigue",     image: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Lumi-Eyes_Antioxidants_B5.png?v=1791272825" },
+      { label: "NIACINAMIDE + ACIDE HYALURONIQUE", variantId: "60945533370713", fiche: "bright-glow-patch",            image: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Lumi-Niacinamide_AH.png?v=1791272824" }
     ],
 
     // ┌─────────────────────────────────────────────────────────────────┐

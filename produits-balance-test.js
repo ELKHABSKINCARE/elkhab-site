@@ -1110,7 +1110,7 @@ var BALANCE = {
     details: ["3 soins", "Vegan"],
     note: "",
     prix: "95€",
-    variantId: "60321991131481",
+    variantId: "60945533403481",
     avis: "Routine anti-âge",
     media: {
       miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-routine-anti-age-v10.png",   // 📷 petite photo (carte, recherche, panier) : inchangée
@@ -1144,7 +1144,7 @@ var BALANCE = {
     details: ["3 soins", "Vegan"],
     note: "",
     prix: "99€",
-    variantId: "60321834402137",
+    variantId: "60945533436249",
     avis: "Routine essentielle",
     media: {
       miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-routine-essentielle-v8.png",   // 📷 petite photo (carte, recherche, panier) : inchangée
@@ -1178,7 +1178,7 @@ var BALANCE = {
     details: ["3 soins", "Vegan"],
     note: "",
     prix: "91€",
-    variantId: "60322009776473",
+    variantId: "60945533501785",
     avis: "Routine anti-taches",
     media: {
       miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-routine-anti-taches-v9.png",   // 📷 petite photo (carte, recherche, panier) : inchangée
@@ -1211,7 +1211,7 @@ var BALANCE = {
     details: ["3 soins", "Vegan"],
     note: "",
     prix: "95€",
-    variantId: "60322013479257",
+    variantId: "60945533469017",
     avis: "Routine apaisante",
     media: {
       miniature: "https://elkhabskincare.github.io/elkhab-site/balance-routine-apaisante.png",   // 📷 petite photo (carte, recherche, panier) : inchangée
@@ -1245,7 +1245,7 @@ var BALANCE = {
     details: ["2 soins", "Vegan"],
     note: "",
     prix: "73€",
-    variantId: "60322017608025",
+    variantId: "60945533567321",
     avis: "Routine renouvellement",
     media: {
       miniature: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/balance-routine-renouvellement-v8.png",   // 📷 petite photo (carte, recherche, panier) : inchangée

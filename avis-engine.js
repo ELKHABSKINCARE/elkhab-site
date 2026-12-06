@@ -13,7 +13,7 @@
   var BOUTIQUE = 'fyjy1d-t8.myshopify.com';
   // Judge.me range les avis par produit Shopify : la variante de la fiche donne le numéro du produit
   var STOREFRONT = 'https://' + BOUTIQUE + '/api/2026-07/graphql.json';
-  var STOREFRONT_TOKEN = 'd7b9bf173e3b947dc2bb10f375e14185';
+  var STOREFRONT_TOKEN = '78021f0e69392d2d49e8daf26f8730af';
   var FICHES = ['https://elkhabskincare.github.io/elkhab-site/produits-data-test.js', 'https://elkhabskincare.github.io/elkhab-site/produits-balance-test.js'];
   // Soins proposés dans la liste « Choisissez le soin » (même nom que le champ « avis » des fiches)
   var PRODUITS = [
@@ -486,7 +486,7 @@
 // ==========================================================================
 (function(){
   if(location.hostname !== 'visage.elkhab.com') return;
-  var BOUTIQUE = 'fyjy1d-t8.myshopify.com', STOREFRONT = 'https://' + BOUTIQUE + '/api/2026-07/graphql.json', STOREFRONT_TOKEN = 'd7b9bf173e3b947dc2bb10f375e14185';
+  var BOUTIQUE = 'fyjy1d-t8.myshopify.com', STOREFRONT = 'https://' + BOUTIQUE + '/api/2026-07/graphql.json', STOREFRONT_TOKEN = '78021f0e69392d2d49e8daf26f8730af';
   var JUDGEME_BADGE = 'https://judge.me/api/v1/widgets/preview_badge', JUDGEME_TOKEN = '-VkYlsX3rxyFcQpINRq-Lm_31J4';
   function lire(m, k){ try { return JSON.parse(m.getItem(k)); } catch(e){ return null; } }
   function garder(m, k, v){ try { m.setItem(k, JSON.stringify(v)); } catch(e){} }

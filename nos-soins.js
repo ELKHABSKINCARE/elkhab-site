@@ -628,7 +628,7 @@
 
   // ── Notes des clientes (Judge.me) : étoiles + « N avis » sur la photo texture des vignettes, dès le premier avis ──
   function chargerNotes(){
-    var BOUTIQUE = 'fyjy1d-t8.myshopify.com', STOREFRONT = 'https://' + BOUTIQUE + '/api/2026-07/graphql.json', STOREFRONT_TOKEN = 'd7b9bf173e3b947dc2bb10f375e14185';
+    var BOUTIQUE = 'fyjy1d-t8.myshopify.com', STOREFRONT = 'https://' + BOUTIQUE + '/api/2026-07/graphql.json', STOREFRONT_TOKEN = '78021f0e69392d2d49e8daf26f8730af';
     var JUDGEME_BADGE = 'https://judge.me/api/v1/widgets/preview_badge', JUDGEME_TOKEN = '-VkYlsX3rxyFcQpINRq-Lm_31J4';
     var ETOILE = '<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z"/></svg>';
     var cartes = [].slice.call(root.querySelectorAll('.eb-v .vig.hov[data-fiche]')); if(!cartes.length) return;

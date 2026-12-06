@@ -23,7 +23,7 @@
 })();
 
 const SHOPIFY_DOMAIN = 'fyjy1d-t8.myshopify.com';
-const STOREFRONT_TOKEN = 'd7b9bf173e3b947dc2bb10f375e14185';
+const STOREFRONT_TOKEN = '78021f0e69392d2d49e8daf26f8730af';
 const API_VERSION = '2026-07';
 const ENDPOINT = 'https://' + SHOPIFY_DOMAIN + '/api/' + API_VERSION + '/graphql.json';
 

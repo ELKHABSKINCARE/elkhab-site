@@ -1218,13 +1218,13 @@ body{background:#141414;color:#f6f4f0}
     aha:{nom:'AHA Balance Peel',g:'Balance',N:5,et:'01 · Préparer',d:'Concentré exfoliant à l’acide lactique',p:32.9,m:'soir',exfo:true,h:11}
   };
   var ROUTINES=[
-    {nom:'Routine Éclat',prix:94,soins:['cleanser','serum','jour'],v:'60085332509017'},{nom:'Routine Éclat',prix:94,soins:['milky','serum','jour'],v:'60085379694937'},
-    {nom:'Routine Hydratation',prix:63,soins:['gelee','jour'],v:'59358151344473'},{nom:'Rituel Luminescence',prix:67.9,soins:['jour','nuit'],v:'59358612750681'},
-    {nom:'Routine Fermeté',prix:93,soins:['jour','protect','nuit'],v:'59547258618201'},
-    {nom:'Routine Regard',prix:57,soins:['eyecream','patchsCafe'],v:'59358402216281'},{nom:'Routine Regard',prix:57,soins:['eyecream','patchsB5'],v:'59358466703705'},{nom:'Routine Regard',prix:57,soins:['eyecream','patchsNiac'],v:'59358466736473'},
-    {nom:'Routine Essentielle',prix:99,soins:['reveal','renew','eyerest'],v:'60321834402137'},{nom:'Routine Anti-âge',prix:95,soins:['activelift','agelift','eyelift'],v:'60321991131481'},
-    {nom:'Routine Anti-taches',prix:91,soins:['spot','bright','aha'],v:'60322009776473'},{nom:'Routine Apaisante',prix:95,soins:['hydra','calmj','calmn'],v:'60322013479257'},
-    {nom:'Routine Renouvellement',prix:73,soins:['bakuchiol','ceramide'],v:'60322017608025'}];
+    {nom:'Routine Éclat',prix:94,soins:['cleanser','serum','jour'],v:'60945533272409'},{nom:'Routine Éclat',prix:94,soins:['milky','serum','jour'],v:'60945533534553'},
+    {nom:'Routine Hydratation',prix:63,soins:['gelee','jour'],v:'60945499586905'},{nom:'Rituel Luminescence',prix:67.9,soins:['jour','nuit'],v:'60945532780889'},
+    {nom:'Routine Fermeté',prix:93,soins:['jour','protect','nuit'],v:'60945532813657'},
+    {nom:'Routine Regard',prix:57,soins:['eyecream','patchsCafe'],v:'60945533305177'},{nom:'Routine Regard',prix:57,soins:['eyecream','patchsB5'],v:'60945533337945'},{nom:'Routine Regard',prix:57,soins:['eyecream','patchsNiac'],v:'60945533370713'},
+    {nom:'Routine Essentielle',prix:99,soins:['reveal','renew','eyerest'],v:'60945533436249'},{nom:'Routine Anti-âge',prix:95,soins:['activelift','agelift','eyelift'],v:'60945533403481'},
+    {nom:'Routine Anti-taches',prix:91,soins:['spot','bright','aha'],v:'60945533501785'},{nom:'Routine Apaisante',prix:95,soins:['hydra','calmj','calmn'],v:'60945533469017'},
+    {nom:'Routine Renouvellement',prix:73,soins:['bakuchiol','ceramide'],v:'60945533567321'}];
   function prix(n){if(n==null)return 'Prix à venir'; return n.toFixed(2).replace('.',',').replace(',00','')+' €';}
   function zonesDe(id){var q=Q.filter(function(x){return x.id===id;})[0],a=rep[id]||[]; if(!q||!a.length)return ''; var L=a.map(function(n){return q.zones[n][0].toLowerCase();});
     return L.length>1?L.slice(0,-1).join(', ')+' et '+L[L.length-1]:L[0];}
@@ -2037,7 +2037,7 @@ body{background:#141414;color:#f6f4f0}
       if(id==='lumiveil'){if(bt&&bt.dataset.teinte!=null)L.push(b.vs[+bt.dataset.teinte]); return;}
       if(id==='protect'&&R&&R.spfTeinte){L.push(b.vt);return;}
       if(b.v)L.push(b.v);}); return L;}
-  function variantesRituel(R){if(!R)return []; if(R.routine&&R.routine.v)return [R.routine.nom==='Routine Fermeté'&&R.spfTeinte?'59547258650969':R.routine.v]; return variantesDe(R.tout.map(function(x){return x[0];}));}
+  function variantesRituel(R){if(!R)return []; if(R.routine&&R.routine.v)return [R.routine.nom==='Routine Fermeté'&&R.spfTeinte?'60945532846425':R.routine.v]; return variantesDe(R.tout.map(function(x){return x[0];}));}
   var attente={}, nAtt=0;
   function auPanier(L,b,ok,voir){if(!SITE){b.textContent='Ajouté (page de test)';return;} if(!L.length)return; var id=++nAtt; attente[id]={b:b,t:b.textContent,ok:ok,voir:voir}; b.disabled=true; b.textContent='Un instant…'; versSite({type:'panier',id:id,variantes:L});
     setTimeout(function(){var a=attente[id]; if(a){a.b.disabled=false; a.b.textContent=a.t; delete attente[id];}},15000);}

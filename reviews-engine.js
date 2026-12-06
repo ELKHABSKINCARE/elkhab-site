@@ -11,7 +11,7 @@
   var BOUTIQUE = 'fyjy1d-t8.myshopify.com';
   // Pour retrouver le produit Shopify d'une fiche (Judge.me range les avis par produit Shopify)
   var STOREFRONT = 'https://' + BOUTIQUE + '/api/2026-07/graphql.json';
-  var STOREFRONT_TOKEN = 'd7b9bf173e3b947dc2bb10f375e14185';
+  var STOREFRONT_TOKEN = '78021f0e69392d2d49e8daf26f8730af';
   var MENTION = 'Avis collectés et vérifiés par Judge.me après chaque commande';
 
   var styleTag = document.createElement('style');
