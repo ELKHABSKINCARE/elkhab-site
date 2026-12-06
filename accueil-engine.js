@@ -24,11 +24,9 @@
   // ── Les coffrets des fêtes (section affichée juste sous la bannière tant que fetes: true)
   var FETES = {
     surtitre: "Édition limitée · Coffrets cadeaux",
-    surtitreFin: "Édition limitée · Jusqu'au 31 décembre",   // affiché à partir de « derniersJours »
-    derniersJours: "2026-12-26T00:00:00+01:00",
     fin: "2027-01-01T00:00:00+01:00",   // heure de Paris : la section disparaît toute seule
     titre: "Les coffrets des fêtes",
-    texte: "Nos rituels de soin visage réunis dans un écrin à offrir ou à s'offrir, en quantité limitée, jusqu'au 31 décembre.",
+    texte: "Nos rituels dans un écrin à offrir, jusqu'au 31\u00a0décembre.",
     photo: "https://elkhabskincare.github.io/elkhab-site/accueil-coffrets-fetes-5.webp",
     photoTel: "https://elkhabskincare.github.io/elkhab-site/accueil-coffrets-fetes-5-900.webp",
     lien: "https://routines.elkhab.com/",
@@ -342,7 +340,7 @@
       var e = function(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
       // prix promo pendant ses dates (ex. Black Week), prix normal le reste du temps
       var prixDuJour = function(c){ var p = c.promo, t = Date.now(); return p && t >= Date.parse(p.debut) && t < Date.parse(p.fin) ? p.prix : c.prix; };
-      var hf = '<section class="eba-sec eba-fetes" id="eba-fetes"><p class="eba-k">' + e(Date.now() >= Date.parse(FETES.derniersJours) ? FETES.surtitreFin : FETES.surtitre) + '</p><h2 class="eba-t">' + e(FETES.titre) + '</h2><i class="eba-g"></i>'
+      var hf = '<section class="eba-sec eba-fetes" id="eba-fetes"><p class="eba-k">' + e(FETES.surtitre) + '</p><h2 class="eba-t">' + e(FETES.titre) + '</h2><i class="eba-g"></i>'
         + '<p class="eba-st2">' + e(FETES.texte) + '</p>'
         + '<a class="eba-fph" href="' + e(FETES.lien) + '"><picture><source media="(max-width:699px)" srcset="' + e(FETES.photoTel) + '"><img src="' + e(FETES.photo) + '" alt="Coffrets cadeaux soin visage ELKHA.B, édition des fêtes : ' + e(FETES.coffrets.map(function(c){ return c.nom; }).join(', ')) + '" loading="lazy" decoding="async"></picture></a>'
         + '<div class="eba-f4" style="--eba-n:' + FETES.coffrets.length + '">' + FETES.coffrets.map(function(c){ return '<a href="' + e(FETES.lien + '?fiche=' + c.fiche) + '"><h3>' + e(c.nom) + '</h3><span>' + e(c.sous) + '</span><b>' + e(prixDuJour(c)) + '</b>' + (prixDuJour(c) !== c.prix ? '<em class="eba-bw">Privilège Black\u00A0Week<br>jusqu\'au 30\u00A0novembre</em>' : '') + '</a>'; }).join('') + '</div>'
