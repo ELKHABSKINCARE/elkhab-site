@@ -670,7 +670,7 @@
       var pc = produits[actif];
       h += '<div class="mf-k">L’ÉDITION DES FÊTES</div>'
         + '<div class="mf-vgs mf-4">' + produits.map(function(p, i){ return '<div class="mf-vg' + (i === actif ? ' on' : '') + '" data-vg="' + i + '" role="button" tabindex="0" aria-label="' + esc(p.d.nom) + '"><div class="mf-vph"><img src="' + photoCoffret(p) + '" alt="Coffret ' + esc(p.d.nom) + ' ELKHA.B"></div></div>'; }).join('') + '</div>'
-        + '<div class="mf-off mf-off2">Édition limitée · ' + (nb(pc.d.prix) >= SEUIL_LIVRAISON ? '<b>livraison offerte</b> · <b>un échantillon offert</b>' : '<b>un échantillon offert</b> · livraison offerte dès ' + SEUIL_LIVRAISON + '\u00a0€') + '</div>'
+        + '<div class="mf-off mf-off2">Édition limitée · ' + (nb(pc.d.prix) >= SEUIL_LIVRAISON ? '<b>livraison offerte</b>' : 'livraison offerte dès ' + SEUIL_LIVRAISON + '\u00a0€') + '</div>'
         + blocCoffret(pc);
       panneau.innerHTML = h;
       return;
@@ -679,7 +679,7 @@
       var cmMax = 0; produits.forEach(function(p){ if(p.m && p.m.cm > cmMax) cmMax = p.m.cm; });
       var n = NOMBRES[produits.length];
       h += '<div class="mf-k">LES ' + produits.length + ' SOINS DE LA VIDÉO</div>'
-        + '<div class="mf-off">Avec les ' + n + ' soins : ' + (total >= SEUIL_LIVRAISON ? '<b>livraison offerte</b> et <b>un échantillon offert</b>' : '<b>un échantillon offert</b>') + '</div>'
+        + '<div class="mf-off">' + (total >= SEUIL_LIVRAISON ? 'Avec les ' + n + ' soins : <b>livraison offerte</b>' : 'Livraison offerte dès ' + SEUIL_LIVRAISON + '\u00a0€') + '</div>'
         + '<div class="mf-vgs mf-duo">' + produits.map(function(p, i){
             var k = (p.m.cm && cmMax) ? p.m.cm / cmMax : 1;   // le plus grand soin remplit la vignette, l'autre à sa vraie taille à côté
             var img = p.m.cadrer ? '<img src="' + photoDe(p) + '" data-cadrer="1" data-frac="' + (.86 * k) + '" alt="' + esc(p.d.nom) + ' ELKHA.B">'
