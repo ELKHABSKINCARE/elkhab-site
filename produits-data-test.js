@@ -1938,7 +1938,7 @@ window.EB_PRODUITS = {
     sousTitre: "Sérum booster\nSpicules · Centella asiatica tri-moléculaire",
     details: ["30 ml", "PDRN vegan", "Sans parfum"],
     note: "s'applique par tapotements",
-    prix: "36,90€",
+    prix: "38,90€",
     variantId: "60687982068057",
     inci: "lumi-glow-pdrn",
     avis: "Lumi-Glow PDRN",
