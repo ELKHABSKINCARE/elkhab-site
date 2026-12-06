@@ -18,14 +18,17 @@
     sortieTexte: 0.4,        // secondes pour effacer l'ancienne phrase de la bannière
     entreeTexte: 0.7,        // secondes d'apparition de la nouvelle phrase, qui arrive une fois l'ancienne effacée
     versionPhotos: 1,        // +1 si une photo remplacée dans Shopify ne se met pas à jour
-    fetes: true,             // section « Les coffrets des fêtes » sous la bannière (mettre false en janvier)
+    fetes: true,             // section « Les coffrets des fêtes » sous la bannière (disparaît toute seule à FETES.fin)
     photosAvecEvenement: [1, 2]   // photos habituelles (1 = texture crème, 2 = femme, 3 = gel) qui défilent APRÈS les bannières d'événement, avec leur texte habituel ; [] = aucune
   };
   // ── Les coffrets des fêtes (section affichée juste sous la bannière tant que fetes: true)
   var FETES = {
     surtitre: "Édition limitée · Coffrets cadeaux",
+    surtitreFin: "Édition limitée · Jusqu'au 31 décembre",   // affiché à partir de « derniersJours »
+    derniersJours: "2026-12-26T00:00:00+01:00",
+    fin: "2027-01-01T00:00:00+01:00",   // heure de Paris : la section disparaît toute seule
     titre: "Les coffrets des fêtes",
-    texte: "Nos rituels de soin visage réunis dans un écrin à offrir ou à s'offrir, en quantité limitée, jusqu'à début janvier.",
+    texte: "Nos rituels de soin visage réunis dans un écrin à offrir ou à s'offrir, en quantité limitée, jusqu'au 31 décembre.",
     photo: "https://elkhabskincare.github.io/elkhab-site/accueil-coffrets-fetes-5.webp",
     photoTel: "https://elkhabskincare.github.io/elkhab-site/accueil-coffrets-fetes-5-900.webp",
     lien: "https://routines.elkhab.com/",
@@ -114,7 +117,7 @@
   + ".eba-sec{padding:96px 22px 0;max-width:1180px;margin:0 auto}"
   + "#eb-acc .eba-k{font-size:10px;letter-spacing:.42em;font-weight:500;color:#2a2723;text-transform:uppercase;margin:0 0 14px;padding-left:.42em}"
   + "#eb-acc .eba-t{font-size:36px;letter-spacing:.6px;font-weight:800;text-transform:uppercase;padding-left:.6px;line-height:1.125;color:#000}"
-  + "#eb-acc #eba-univers .eba-t,#eb-acc #eba-besoins .eba-t,#eb-acc #eba-avis .eba-t,#eb-acc #eba-histoire .eba-t{font-size:32px;letter-spacing:2px;font-weight:600;line-height:1.15;color:#111}#eb-acc #eba-univers .eba-t,#eb-acc #eba-besoins .eba-t,#eb-acc #eba-avis .eba-t{padding-left:2px}"
+  + "#eb-acc.eba-avec-fetes #eba-univers .eba-t,#eb-acc #eba-besoins .eba-t,#eb-acc #eba-avis .eba-t,#eb-acc #eba-histoire .eba-t{font-size:32px;letter-spacing:2px;font-weight:600;line-height:1.15;color:#111}#eb-acc.eba-avec-fetes #eba-univers .eba-t,#eb-acc #eba-besoins .eba-t,#eb-acc #eba-avis .eba-t{padding-left:2px}"
   + ".eba-g{display:block;width:84px;height:2px;margin:18px auto 0;background:linear-gradient(90deg,#fbfaf7,#e9e3d9 55%,#8f8676)}"
   + ".eba-gam{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1000px;margin:40px auto 0}"
   + ".eba-gc{display:flex;flex-direction:column;cursor:pointer}"
@@ -302,7 +305,7 @@
   +   ".eba-ev.eba-haut{top:var(--eba-sous,0px);bottom:auto;justify-content:flex-start;padding-top:0}"
   +   "#eb-acc .eba-ev.eba-haut .eba-bk{position:absolute;left:0;right:0;top:calc(" + (REGLAGES.espaceMenu + 22) + "px - var(--eba-sous,0px));margin:0;padding:0 16px 0 calc(16px + .32em)}"
   +   ".eba-sec{padding:72px 16px 0}"
-  +   "#eb-acc .eba-t{font-size:23.8px}#eb-acc #eba-univers .eba-t,#eb-acc #eba-besoins .eba-t,#eb-acc #eba-avis .eba-t,#eb-acc #eba-histoire .eba-t{font-size:21px;letter-spacing:1.5px}#eb-acc #eba-univers .eba-t,#eb-acc #eba-besoins .eba-t,#eb-acc #eba-avis .eba-t{padding-left:1.5px}"
+  +   "#eb-acc .eba-t{font-size:23.8px}#eb-acc.eba-avec-fetes #eba-univers .eba-t,#eb-acc #eba-besoins .eba-t,#eb-acc #eba-avis .eba-t,#eb-acc #eba-histoire .eba-t{font-size:21px;letter-spacing:1.5px}#eb-acc.eba-avec-fetes #eba-univers .eba-t,#eb-acc #eba-besoins .eba-t,#eb-acc #eba-avis .eba-t{padding-left:1.5px}"
   +   ".eba-gam{gap:10px;margin-top:30px}"
   +   ".eba-ph{aspect-ratio:3 / 4}"
   +   ".eba-bd{padding:20px 10px 22px}"
@@ -334,11 +337,12 @@
     var tel = window.matchMedia('(max-width:699px)');
     var ban = root.querySelector('.eba-ban');
     // les coffrets des fêtes, juste sous la bannière
-    if(REGLAGES.fetes && ban && !root.querySelector('.eba-fetes')){
+    if(REGLAGES.fetes && Date.now() < Date.parse(FETES.fin) && ban && !root.querySelector('.eba-fetes')){
+      root.classList.add('eba-avec-fetes');   // titre « Deux univers » allégé seulement quand les coffrets sont au-dessus
       var e = function(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
       // prix promo pendant ses dates (ex. Black Week), prix normal le reste du temps
       var prixDuJour = function(c){ var p = c.promo, t = Date.now(); return p && t >= Date.parse(p.debut) && t < Date.parse(p.fin) ? p.prix : c.prix; };
-      var hf = '<section class="eba-sec eba-fetes" id="eba-fetes"><p class="eba-k">' + e(FETES.surtitre) + '</p><h2 class="eba-t">' + e(FETES.titre) + '</h2><i class="eba-g"></i>'
+      var hf = '<section class="eba-sec eba-fetes" id="eba-fetes"><p class="eba-k">' + e(Date.now() >= Date.parse(FETES.derniersJours) ? FETES.surtitreFin : FETES.surtitre) + '</p><h2 class="eba-t">' + e(FETES.titre) + '</h2><i class="eba-g"></i>'
         + '<p class="eba-st2">' + e(FETES.texte) + '</p>'
         + '<a class="eba-fph" href="' + e(FETES.lien) + '"><picture><source media="(max-width:699px)" srcset="' + e(FETES.photoTel) + '"><img src="' + e(FETES.photo) + '" alt="Coffrets cadeaux soin visage ELKHA.B, édition des fêtes : ' + e(FETES.coffrets.map(function(c){ return c.nom; }).join(', ')) + '" loading="lazy" decoding="async"></picture></a>'
         + '<div class="eba-f4" style="--eba-n:' + FETES.coffrets.length + '">' + FETES.coffrets.map(function(c){ return '<a href="' + e(FETES.lien + '?fiche=' + c.fiche) + '"><h3>' + e(c.nom) + '</h3><span>' + e(c.sous) + '</span><b>' + e(prixDuJour(c)) + '</b>' + (prixDuJour(c) !== c.prix ? '<em class="eba-bw">Privilège Black\u00A0Week<br>jusqu\'au 30\u00A0novembre</em>' : '') + '</a>'; }).join('') + '</div>'
