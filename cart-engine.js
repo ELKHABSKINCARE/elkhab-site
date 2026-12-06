@@ -593,6 +593,9 @@ const EB_ECHANTILLONS = {
   'active-lift':            { nom: 'Active Lift',            variant: '60394293625177' },
   'ceramide-night-restore': { nom: 'Ceramide Night Restore', variant: '60394236084569' }
 };
+// ✏️ Interrupteur des échantillons offerts : false = aucun échantillon (rien d'affiché, rien d'ajouté,
+//    ceux déjà présents dans un panier sont retirés). Mettre true pour les réactiver (offre spéciale).
+const EB_ECH_ACTIF = false;
 // Quel échantillon pour quel soin : le soin principal (le plus cher) décide ; jamais un soin déjà dans la commande
 const EB_ECH_REGLES = [
   ['velours d', 'age-lift'], ['lumiere d', 'milky-bloom'], ['temps suspendu', 'ceramide-night-restore'], ['rituel de minuit', 'age-lift'], ['nouvelle aube', 'ceramide-night-restore'],
@@ -717,7 +720,7 @@ function ebCartEchantillonZone(cart){
   const avant = document.getElementById('ebCartPromo') || footer.querySelector('.eb-cart-total');
   if(zone.parentNode !== footer || zone.nextSibling !== avant) footer.insertBefore(zone, avant || null);
   const e = ebEchantillonEtat(cart);
-  if(!e.nb || !e.cle){ zone.style.display = 'none'; return; }
+  if(!EB_ECH_ACTIF || !e.nb || !e.cle){ zone.style.display = 'none'; return; }
   zone.style.display = 'flex';
   const nom = EB_ECHANTILLONS[e.cle].nom, offert = e.nb >= 2;
   zone.classList.toggle('eb-ech-attente', !offert);
@@ -735,7 +738,7 @@ function ebEchantillonSync(cart){
 async function ebEchantillonSyncDirect(cart){
   if(ebEchEnCours || !cart) return;
   const e = ebEchantillonEtat(cart);
-  const voulu = e.nb >= 2 && e.cle && EB_ECHANTILLONS[e.cle].variant ? EB_ECHANTILLONS[e.cle].variant : '';
+  const voulu = EB_ECH_ACTIF && e.nb >= 2 && e.cle && EB_ECHANTILLONS[e.cle].variant ? EB_ECHANTILLONS[e.cle].variant : '';
   const presents = e.lignes.filter(function(l){ return ebEchEstEchantillon(l.merchandise); });
   const bon = presents.filter(function(l){ return voulu && String(l.merchandise.id).split('/').pop() === voulu; });
   const aRetirer = presents.filter(function(l){ return bon.indexOf(l) < 0; });
