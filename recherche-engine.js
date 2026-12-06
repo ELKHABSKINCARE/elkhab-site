@@ -77,13 +77,18 @@
     {id:"article-routine-matin", name:"Routine du matin", hint:"Dans quel ordre appliquer ses soins ?", keywords:["routine","matin","ordre","application","etapes"]}
   ];
 
+  /* ✏️ COFFRETS DES FÊTES : visibles dans la recherche jusqu'à cette date (heure de Paris), puis ils disparaissent tout seuls */
+  var FETES_FIN = "2027-01-01T00:00:00+01:00";
+  var FETES = Date.now() < Date.parse(FETES_FIN);
+
   /* ✏️ PAGES, SERVICES ET INFORMATIONS */
   var PAGES = [
     {groupe:"Services", name:"Skin ID", hint:"Quelques questions, et nous composons votre rituel", action:"skinid",
      keywords:["skin id","diagnostic","test","quiz","type de peau","quelle routine","conseil","quel soin","rituel"]},
     {groupe:"Services", name:"Nos soins", hint:"Tous les soins, rangés par type", lien:"soins", keywords:["soins","catalogue","tous les soins","boutique","produits","nos soins"]},
     {groupe:"Services", name:"Vos besoins", hint:"Les soins, rangés par besoin de la peau", lien:"besoins", keywords:["besoins","besoin","probleme de peau","peau"]},
-    {groupe:"Services", name:"Routines et coffrets", hint:"Les routines et les coffrets des fêtes", lien:"routines", keywords:["routines","routine","coffrets","coffret","cadeau","noel","fetes"]},
+    FETES ? {groupe:"Services", name:"Routines et coffrets", hint:"Les routines et les coffrets des fêtes", lien:"routines", keywords:["routines","routine","coffrets","coffret","cadeau","noel","fetes"]}
+          : {groupe:"Services", name:"Routines", hint:"Nos soins réunis en routines complètes", lien:"routines", keywords:["routines","routine","rituel","cadeau","coffret","coffrets"]},
     {groupe:"Leur expérience", name:"Leur expérience", hint:"Les vidéos et retours de nos ambassadrices", lien:"experience",
      keywords:["experience","avis","temoignage","temoignages","video","videos","retours","ambassadrice","resultats","avant apres"]},
     {groupe:"Leur expérience", name:"Devenir ambassadrice", hint:"Collaborations et espace ambassadrice", action:"collaboration",
@@ -118,7 +123,7 @@
     ["hydratante","hydratation"], ["hydratant","hydratation"], ["hydrater","hydratation"]
   ];
 
-  var SUGGESTIONS = ["Taches", "Rides", "Contour des yeux", "Peau sensible", "Coffrets", "Livraison"];
+  var SUGGESTIONS = ["Taches", "Rides", "Contour des yeux", "Peau sensible", FETES ? "Coffrets" : "Routines", "Livraison"];
 
   /* ⛔ NE RIEN MODIFIER EN DESSOUS ─────────────────────────────────────── */
 
@@ -206,6 +211,7 @@
     Object.keys(cat).forEach(function(id){
       var p = cat[id] || {}; if(!p.nom) return;
       var type = id.indexOf('coffret-') === 0 ? 'coffret' : (id.indexOf('routine-') === 0 || id === 'rituel-luminescence' ? 'routine' : 'soin');
+      if(type === 'coffret' && !FETES) return;   // après les fêtes : plus aucun coffret dans les résultats
       var gamme = BALANCE.indexOf(id) >= 0 ? 'ba' : 'bl';
       var vu = norm(p.nom + ' ' + (p.sousTitre || '') + ' ' + (p.actifs || '')).replace(/vitamines (\w) et (\w)/g, 'vitamine $1 vitamine $2');
       var mots = (MOTS[id] || []).filter(function(m){ return type !== 'soin' || ACTIFS.indexOf(m) < 0 || vu.indexOf(norm(m)) >= 0; });
@@ -258,7 +264,7 @@
     var S = soins();
     var groupes = [
       { label: 'Soins', items: S.filter(function(s){ return s.type === 'soin'; }), type: 'fiche' },
-      { label: 'Coffrets & routines', items: S.filter(function(s){ return s.type !== 'soin'; }), type: 'fiche' },
+      { label: FETES ? 'Coffrets & routines' : 'Routines', items: S.filter(function(s){ return s.type !== 'soin'; }), type: 'fiche' },
       { label: 'Le Journal', items: ARTICLES, type: 'article' }
     ];
     var parG = {};
