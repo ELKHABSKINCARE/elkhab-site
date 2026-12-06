@@ -536,6 +536,11 @@
       adresse: 'https://routines.elkhab.com/?fiche=routine-renouvellement'
     }
   };
+  // ✏️ Coffrets des fêtes : à partir de cette date (heure de Paris), leurs fiches ne s'ouvrent plus.
+  // Une cliente qui arrive par un ancien lien (Google, TikTok…) tombe sur la page Routines, et Google les oublie peu à peu.
+  var FETES_FIN = '2027-01-01T00:00:00+01:00';
+  function coffretTermine(id){ return String(id || '').indexOf('coffret-') === 0 && Date.now() >= Date.parse(FETES_FIN); }
+  Object.keys(SEO).forEach(function(k){ if(coffretTermine(k)) delete SEO[k]; });
   var seoOrigine = null;
   function seoBalise(sel, creer){
     var el = document.head.querySelector(sel);
@@ -1203,6 +1208,7 @@
 
   // ctx.routine : identifiant de la routine depuis laquelle le soin est consulté
   function ebFicheOpen(id, ctx){
+    if(coffretTermine(id)) return;
     document.body.classList.remove('eb-act-ouvert');
     var data = window.EB_PRODUITS && window.EB_PRODUITS[id];
     if(!data){ console.error('ELKHA.B fiche — produit inconnu :', id); return; }
