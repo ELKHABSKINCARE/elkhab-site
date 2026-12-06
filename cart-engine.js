@@ -632,12 +632,12 @@ function ebPhotoSiteBrute(gid){
   const principale = function(k, p){
     const md = p.media || {}, imgs = md.images || [];
     if(k.indexOf('coffret-') === 0) return ok(md.vignette) || ok(imgs[0]) || ok(md.miniature) || ok(imgs.filter(ok)[0]) || '';
-    return ok(md.miniature) || ok(imgs[0]) || ok(md.image) || ok(imgs.filter(ok)[0]) || '';
+    return ok(p.panier) || ok(md.miniature) || ok(imgs[0]) || ok(md.image) || ok(imgs.filter(ok)[0]) || '';   // panier = petite photo carrée prévue pour le panier
   };
   for(const k in P){
     const p = P[k]; if(!p) continue;
     if(Array.isArray(p.variantes)){
-      for(const x of p.variantes){ if(x && String(x.variantId) === v) return ok(x.image) || principale(k, p); }
+      for(const x of p.variantes){ if(x && String(x.variantId) === v) return ok(x.panier) || ok(x.image) || principale(k, p); }   // panier = petite photo propre à la version choisie (ex. Routine Éclat peau sèche → Milky Bloom)
     }
     if(String(p.variantId || '') === v) return principale(k, p);
   }

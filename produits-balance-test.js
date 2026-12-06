@@ -1105,6 +1105,7 @@ var BALANCE = {
   // ROUTINE ANTI-ÂGE (Balance) — identifiant à part : « routine-anti-age » est la Routine Fermeté de Bloom
   // =====================================================================
   "routine-anti-age-balance": {
+    panier: "https://elkhabskincare.github.io/elkhab-site/balance-routine-anti-age-balance-panier.png",   // petite photo carrée du panier (routine complète)
     nom: "Routine Anti-âge",
     sousTitre: "Active Lift · Age Lift · Eye Lift",
     details: ["3 soins", "Vegan"],
@@ -1139,6 +1140,7 @@ var BALANCE = {
   // ROUTINE ESSENTIELLE (Balance)
   // =====================================================================
   "routine-essentielle": {
+    panier: "https://elkhabskincare.github.io/elkhab-site/balance-routine-essentielle-panier.png",   // petite photo carrée du panier (routine complète)
     nom: "Routine Essentielle",
     sousTitre: "Cellular Reveal · Cellular Renew · Cellular Eye Restore",
     details: ["3 soins", "Vegan"],
@@ -1173,6 +1175,7 @@ var BALANCE = {
   // ROUTINE ANTI-TACHES (Balance)
   // =====================================================================
   "routine-anti-taches": {
+    panier: "https://elkhabskincare.github.io/elkhab-site/balance-routine-anti-taches-panier.png",   // petite photo carrée du panier (routine complète)
     nom: "Routine Anti-taches",
     sousTitre: "AHA Balance Peel · Bright Control · Spot Control",
     details: ["3 soins", "Vegan"],
@@ -1206,6 +1209,7 @@ var BALANCE = {
   // ROUTINE APAISANTE (Balance)
   // =====================================================================
   "routine-apaisante": {
+    panier: "https://elkhabskincare.github.io/elkhab-site/balance-routine-apaisante-panier.png",   // petite photo carrée du panier (routine complète)
     nom: "Routine Apaisante",
     sousTitre: "Hydra Balance · Balance Calm Jour · Balance Calm Nuit",
     details: ["3 soins", "Vegan"],
@@ -1240,6 +1244,7 @@ var BALANCE = {
   // ROUTINE RENOUVELLEMENT (Balance)
   // =====================================================================
   "routine-renouvellement": {
+    panier: "https://elkhabskincare.github.io/elkhab-site/balance-routine-renouvellement-panier.png",   // petite photo carrée du panier (routine complète)
     nom: "Routine Renouvellement",
     sousTitre: "Bakuchiol Elixir · Ceramide Night Restore",
     details: ["2 soins", "Vegan"],
