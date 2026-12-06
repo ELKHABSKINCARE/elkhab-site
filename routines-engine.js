@@ -32,8 +32,8 @@
     { id: "routine-hydratation",      pour: "Pour une peau désaltérée et confortable",                besoins: ["hydratation"] },
     { id: "routine-anti-taches",      pour: "Pour unifier le teint et atténuer les taches",           besoins: ["taches"] },
     { id: "routine-teint-protection", pour: "Pour un teint unifié, protégé chaque jour",              besoins: ["eclat"] },
-    // masquée pendant les fêtes (mêmes soins que le coffret Le Temps Suspendu) : enlever les deux barres // en janvier
-    // { id: "routine-anti-age-balance", pour: "Rides, ridules et fermeté, regard compris",              besoins: ["fermete", "regard"] },
+    // apresFetes : masquée tant que les coffrets sont en ligne (mêmes soins que Le Temps Suspendu), revient seule à EDITION.fin
+    { id: "routine-anti-age-balance", pour: "Rides, ridules et fermeté, regard compris",              besoins: ["fermete", "regard"], apresFetes: true },
     { id: "routine-anti-age",         pour: "Pour une peau plus ferme, protégée le jour",             besoins: ["fermete"] },
     { id: "routine-renouvellement",   pour: "Pour les rides installées et le grain de peau",          besoins: ["fermete"] },
     { id: "routine-equilibre",        pour: "Pour les peaux mixtes et les imperfections",             besoins: ["imperfections"] },
@@ -49,8 +49,9 @@
   ];
   var EDITION = {
     surtitre: "Édition limitée",
+    fin: "2027-01-01T00:00:00+01:00",   // heure de Paris : les coffrets disparaissent tout seuls
     titre: "Les coffrets des fêtes",
-    texte: "Nos rituels réunis dans un écrin à offrir, en quantité limitée."
+    texte: "Nos rituels dans un écrin à offrir, jusqu'au 31\u00a0décembre."
   };
   var REGLAGES = {
     // le rappel du Skin ID se place après cette carte (0 = pas de rappel)
@@ -287,8 +288,9 @@
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
 
     var titre = root.querySelector('.ebr-h'), intro = root.querySelector('.ebr-intro');
-    var liste = ROUTINES.filter(function(x){ return P[x.id]; });
-    var coffrets = COFFRETS.filter(function(x){ return P[x.id]; });
+    var fetes = Date.now() < Date.parse(EDITION.fin);
+    var liste = ROUTINES.filter(function(x){ return P[x.id] && !(x.apresFetes && fetes); });
+    var coffrets = fetes ? COFFRETS.filter(function(x){ return P[x.id]; }) : [];
     var ed = '';
     if(coffrets.length){
       ed = '<section class="ebr-ed" aria-label="' + esc(EDITION.titre) + '"><div class="ebr-ed-h"><p class="ebr-ed-k">' + esc(EDITION.surtitre) + '</p><h2>' + esc(EDITION.titre) + '</h2><i></i>' + (EDITION.texte ? '<p>' + esc(EDITION.texte) + '</p>' : '') + '</div>'
