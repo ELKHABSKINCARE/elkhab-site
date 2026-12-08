@@ -77,6 +77,7 @@ var EB_MOTS_SOINS = {
    └─────────────────────────────────────────────────────────────────────┘ */
 var EB_ARTICLES = [
   {id:"article-peau-deshydratee", name:"Peau sèche ou déshydratée", hint:"Comment faire la différence ?", keywords:["peau seche","deshydratee","hydratation","tiraille","difference","besoins de la peau"]},
+  {id:"article-pdrn-vegan", name:"PDRN vegan", hint:"Quand la science réinvente le soin anti-âge", keywords:["pdrn","pdrn vegan","adn de saumon","saumon","glass skin","anti-age","regeneration","lumi-glow","actif","actifs"]},
   {id:"article-vitaminec", name:"Vitamine C", hint:"Pourquoi est-elle devenue incontournable en skincare ?", keywords:["vitamine c","eclat","antioxydant","teint","actif","actifs"]},
   {id:"article-niacinamide", name:"Niacinamide", hint:"Pourquoi tout le monde en parle ?", keywords:["niacinamide","sebum","pores","imperfections","actif","actifs"]},
   {id:"article-acide-hyaluronique", name:"Acide hyaluronique", hint:"Hydrate-t-il vraiment ?", keywords:["acide hyaluronique","hyaluronique","hydratation","repulpant","actif","actifs"]},

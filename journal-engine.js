@@ -36,7 +36,7 @@ function direAuPanneau(type){ if(EN_CADRE){ try { window.parent.postMessage({ eb
 
 // ★ ARTICLE À LA UNE : mets ici l'identifiant de l'article (voir la liste ci-dessous)
 //   Sa photo est celle que tu as mise pour cet article dans la liste ARTICLES.
-var A_LA_UNE = "article-peau-deshydratee";
+var A_LA_UNE = "article-pdrn-vegan";
 
 
 // SECTIONS DU JOURNAL, dans l'ordre d'affichage
@@ -80,11 +80,13 @@ var ARTICLES = [
     photo: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Lumi_Eyes_gris_6.png?v=1791356237" },
   { id: "produits-routine",            section: "routine", titre: "Moins, mais mieux",          question: "Faut-il vraiment autant de produits dans sa routine ?",
     photo: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Lumi_Eyes_gris_8.png?v=1791356236" },
-  // Article seulement à la une pour l'instant (pas de carte) : étiquette « Besoins de la peau »
-  { id: "article-peau-deshydratee",    section: "",        etiquette: "Besoins de la peau",
+  { id: "article-peau-deshydratee",    section: "besoins",
     titre: "Peau sèche ou déshydratée", question: "Comment faire la différence ?",
     diagnostic: "Peau sèche, déshydratée… ou les deux ?",
-    photo: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Lumi_Eyes_gris_1.png?v=1791354936" }
+    photo: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Lumi_Eyes_gris_1.png?v=1791354936" },
+  { id: "article-pdrn-vegan",          section: "",        etiquette: "Actifs", gamme: "bloom", titre: "PDRN vegan",                 question: "Quand la science réinvente le soin anti-âge",
+    intro: "Longtemps associé à la médecine esthétique, le PDRN trouve aujourd'hui sa place dans nos routines. Star de la skincare coréenne, il est devenu l'un des actifs phares de la tendance « glass skin ».",
+    photo: "https://elkhabskincare.github.io/elkhab-site/journal-pdrn-vegan-lumi-glow.png" }
 ];
 
 /* ┌─────────────────────────────────────────────────────────────────────┐
