@@ -131,6 +131,8 @@
   + ".eb-fp-ship .eb-fp-bw{color:#9A7B4F;font-weight:400}"
   + ".eb-fp-ship{font-size:12px;line-height:1.6;text-align:center;color:#2e2e2e;margin:12px auto 0;max-width:320px;opacity:0;transform:translateY(10px) scale(.88);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}"
   + ".eb-fp-ship.eb-in{opacity:1;transform:scale(1)}"
+  // petite ligne de réassurance sous la livraison (même ligne sur toutes les fiches)
+  + ".eb-fp-rass{font-size:10px;line-height:1.8;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:#3a3a3a;margin:8px auto 0;max-width:320px}"
   + ".eb-fp-ship .eb-fp-eco{display:block;text-wrap:balance;margin-bottom:2px}.eb-fp-ship .eb-fp-barre{opacity:.6}"
   // Accordéon
   + ".eb-fp-acc{border-top:1px solid rgba(0,0,0,.15);margin-top:40px}"
@@ -221,6 +223,9 @@
   + ".eb-fp-exp.eb-fp-doux .eb-review-text{order:2;font-size:13px !important;line-height:1.75 !important;font-weight:400;margin-top:8px}"
   + ".eb-fp-exp.eb-fp-doux .eb-review-ambassadrice{order:4;margin:4px 0 0 !important}"
   + ".eb-fp-exp.eb-fp-doux .eb-review-status{font-style:normal !important;font-weight:400;color:#4a4a4a !important;opacity:1 !important;padding:0 0 4px !important}"
+  // fiche encore sans avis : phrase d'invitation + avis d'autres soins, avec le nom du soin en tête de carte
+  + ".eb-fp-exp.eb-fp-doux .eb-review-maison{font-style:normal !important;font-size:13px;line-height:1.7;color:#4a4a4a !important;opacity:1 !important;padding:0 0 16px !important}"
+  + ".eb-fp-exp.eb-fp-doux .eb-review-soin{font-size:9.5px !important;font-weight:600 !important;letter-spacing:.2em !important;color:#3a3a3a !important;opacity:1 !important;margin:0 0 8px !important;padding-right:40px}"
   + ".eb-fp-exp.eb-fp-doux .eb-fp-avis{background:#111;color:#fff;margin-top:22px}"
   + ".eb-fp-exp.eb-fp-doux.eb-fp-balance{--h1:rgba(195,204,143,.30);--h1z:rgba(195,204,143,0);--h2:rgba(180,192,159,.24);--h2z:rgba(180,192,159,0);--etoile:#7d8f66;--filet:linear-gradient(90deg,#ebecdb,#c3cc8f,#85a33a,#2b3826)}"
   + ".eb-fp-exp.eb-fp-doux.eb-fp-bloomv{--h1:rgba(230,203,189,.42);--h1z:rgba(230,203,189,0);--h2:rgba(211,155,130,.20);--h2z:rgba(211,155,130,0);--etoile:#c58b74;--filet:linear-gradient(90deg,#efe5da,#e6cbbd,#d39b82,#eb895e,#6d222a)}"
@@ -241,6 +246,16 @@
   + ".eb-fp-pill:hover{transform:scale(1.05)}"
   + ".eb-fp-center{text-align:center}"
   + ".eb-fp-accord-buy{margin-top:22px !important}"
+  // Téléphone : barre « Ajouter au panier » qui suit la cliente une fois le vrai bouton dépassé (jamais en même temps qu'un autre bouton d'achat)
+  + ".eb-fp-suit{position:fixed;left:0;right:0;bottom:0;z-index:99991;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#f6f4f0;border-top:1px solid #e4e1d8;transform:translateY(105%);transition:transform .4s cubic-bezier(.4,0,.2,1);box-sizing:border-box}"
+  + ".eb-fp-suit.on{transform:none}"
+  + ".eb-fp-suit{display:flex;align-items:center;gap:14px;font-family:'Montserrat',sans-serif}"
+  + ".eb-fp-suit-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}"
+  + ".eb-fp-suit-nom{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+  + ".eb-fp-suit-prix{font-size:12px;color:#3a3a3a}.eb-fp-suit-prix s{opacity:.55;margin-right:4px}"
+  + ".eb-fp-suit-b{flex:none;height:46px;padding:0 20px;border:0;border-radius:0;background:#000;color:#fff;font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}"
+  + "@media (min-width:900px){.eb-fp-suit{display:none}}"
+  + "@media (max-width:899px){.eb-fp-overlay .eb-fp-wrap{padding-bottom:76px}}"   // la fin de la fiche reste lisible au-dessus de la barre
   // Ordinateur : deux colonnes, média fixe à gauche
   + "@media (min-width:900px){"
   // Colonne photo plus étroite (environ 42 %), photo ou vidéo d'un bord à l'autre
@@ -1298,6 +1313,40 @@
       + 'Ajouter au panier' + (prix ? ' <span class="eb-produit-add-price">— ' + (prixAvant ? '<s class="eb-fp-avant">' + esc(prixAvant) + '</s> ' : '') + esc(prix) + '</span>' : '') + '</button>';
   }
 
+  // Barre « Ajouter au panier » du téléphone : nom du soin + prix à gauche, bouton à droite ;
+  // elle reste en bas de l'écran jusqu'à la fin de la fiche (accord parfait compris), et ne se cache que lorsque le vrai bouton est visible.
+  // Un toucher ajoute la version choisie (teinte comprise), comme le vrai bouton.
+  var suit = null, suitRaf = 0;
+  function majSuit(){
+    suitRaf = 0;
+    if(!suit) return;
+    var main = overlay && overlay.classList.contains('open') && overlay.querySelector('.eb-fp-main-buy');
+    var montrer = false;
+    if(main && courant && window.innerWidth < 900){
+      var r = main.getBoundingClientRect();
+      montrer = r.bottom < 0 || r.top > window.innerHeight;
+      if(montrer){
+        var d = window.EB_PRODUITS[courant.id] || {};
+        var prix = main.querySelector('.eb-produit-add-price');
+        suit.querySelector('.eb-fp-suit-nom').textContent = d.nom || '';
+        suit.querySelector('.eb-fp-suit-prix').innerHTML = prix ? prix.innerHTML.replace(/^\s*—\s*/, '') : '';
+      }
+    }
+    suit.classList.toggle('on', montrer);
+  }
+  function barreSuivante(){
+    if(!suit){
+      suit = document.createElement('div');
+      suit.className = 'eb-fp-suit';
+      suit.innerHTML = '<div class="eb-fp-suit-t"><span class="eb-fp-suit-nom"></span><span class="eb-fp-suit-prix"></span></div><button type="button" class="eb-fp-suit-b">Ajouter au panier</button>';
+      suit.querySelector('button').addEventListener('click', function(){ var main = overlay.querySelector('.eb-fp-main-buy'); if(main) main.click(); });
+      document.body.appendChild(suit);
+      overlay.addEventListener('scroll', function(){ if(!suitRaf) suitRaf = requestAnimationFrame(majSuit); }, { passive: true });
+      window.addEventListener('resize', function(){ if(!suitRaf) suitRaf = requestAnimationFrame(majSuit); });
+    }
+    majSuit();
+  }
+
   // ctx.routine : identifiant de la routine depuis laquelle le soin est consulté
   function ebFicheOpen(id, ctx){
     if(coffretTermine(id)) return;
@@ -1355,6 +1404,7 @@
         // (pendant une promotion datée, la phrase de la promo remplace « Au lieu de … achetés séparément » : un seul prix barré)
         var avantLivraison = data.prixAvant ? '<span class="eb-fp-eco eb-fp-bw">' + esc((data.promo && data.promo.texte) || '') + '</span>' : prixSepares(data);
         h += '<p class="eb-fp-ship">' + (variantes.length && variantes[dep].mention ? esc(variantes[dep].mention) : avantLivraison + 'Livraison offerte dès 65€ d\'achat') + '</p>';
+        h += '<p class="eb-fp-rass">Expédié sous 48 h · Paiement sécurisé</p>';
         h += clipsHTML(id);
       }
     }
@@ -1451,7 +1501,7 @@
       h += '<div class="eb-fp-exp' + (avisDoux ? ' eb-fp-degrade eb-fp-doux ' + (avisBalance ? 'eb-fp-balance' : 'eb-fp-bloomv') : '') + '">'
         + (avisDoux ? '<div class="eb-sceau"><svg class="eb-griffe" viewBox="18 7 72 90" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"><rect x="48" y="10" width="7" height="84"/><rect x="21" y="10" width="27" height="2.4"/><rect x="28" y="49.12" width="20" height="2.4"/><rect x="21" y="91.60" width="27" height="2.4"/><path d="M55 10H65A16.5 20.16 0 0 1 65 50.32H55ZM55 12.4H64.5A10.8 18.36 0 0 1 64.5 49.12H55Z"/><path d="M55 50.32H68A19 21.84 0 0 1 68 94H55ZM55 51.52H67.5A12.6 20.04 0 0 1 67.5 91.60H55Z"/></g></svg></div><p class="eb-fp-exp-k">La parole aux B.</p>' : '')
         + '<h2 class="eb-fp-h2">Vos expériences</h2>' + (avisDoux ? '<div class="eb-fp-exp-filet"></div>' : '');
-      h += '<div class="eb-reviews" data-produit="' + esc(data.avis) + '"><div class="eb-review-status">Aucun avis pour le moment.</div></div>';
+      h += '<div class="eb-reviews" data-produit="' + esc(data.avis) + '"><div class="eb-review-status">Chargement des avis…</div></div>';
       h += '<button type="button" class="eb-fp-avis" data-avis="' + esc(data.avis) + '">Laisser un avis</button></div>';
     }
 
@@ -1477,7 +1527,7 @@
       var ids = a.soins.map(function(id){ var f = window.EB_PRODUITS[id]; return f && f.variantId; }).filter(Boolean);
       if(ids.length === a.soins.length){
         h += '<button type="button" class="eb-fp-buy eb-fp-accord-buy eb-fp-duo-buy" data-variant-ids="' + esc(ids.join(',')) + '">Ajouter les deux au panier' + (a.prix ? ' <span class="eb-produit-add-price">— ' + esc(a.prix) + '</span>' : '') + '</button>';
-        h += '<p class="eb-fp-ship">Complétez votre rituel Bloom et profitez de la livraison offerte dès 65 € d\'achat</p>';
+        h += '<p class="eb-fp-ship">Complétez votre rituel ' + (data.gamme === 'balance' ? 'Balance' : 'Bloom') + ' et profitez de la livraison offerte dès 65 € d\'achat</p>';
       }
     } else if(a){
       h += '<hr class="eb-fp-sep">';
@@ -1516,7 +1566,7 @@
       var idAccord = variantesAccord.length ? variantesAccord[0].variantId : a.variantId;
       if(idAccord){
         h += boutonAchat(idAccord, a.prix || (ficheAccord && ficheAccord.prix), 'eb-fp-accord-buy');
-        h += '<p class="eb-fp-ship">Complétez votre rituel Bloom et profitez de la livraison offerte dès 65 € d\'achat</p>';
+        h += '<p class="eb-fp-ship">Complétez votre rituel ' + (data.gamme === 'balance' ? 'Balance' : 'Bloom') + ' et profitez de la livraison offerte dès 65 € d\'achat</p>';
       }
     }
 
@@ -1538,6 +1588,7 @@
     demarrerDiaporama();
     remplirSiFond();
     prechargerTeintes(data);
+    barreSuivante();
     animerPhrases();
 
     requestAnimationFrame(function(){ overlay.classList.add('open'); });
@@ -1571,6 +1622,7 @@
     closeBtn.classList.remove('visible');
     cartBtn.classList.remove('visible');
     document.documentElement.style.overflow = '';
+    if(suit) suit.classList.remove('on');
     clearTimeout(slideTimer);
     overlay.querySelectorAll('video').forEach(function(v){ v.pause(); });
   }

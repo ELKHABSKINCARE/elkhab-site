@@ -27,6 +27,8 @@
     // ambassadrices : « Ambassadrice ELKHA.B · soin offert · @pseudo »
     ".eb-review-ambassadrice{font-size:10.5px !important;font-weight:300 !important;font-style:italic;letter-spacing:.02em;opacity:.75;margin:6px 0 0}" +
     ".eb-review-ambassadrice a{color:inherit !important;text-decoration:underline;text-underline-offset:2px}" +
+    ".eb-review-maison{font-size:13px;line-height:1.7;color:#fff !important;opacity:.85;font-style:italic;padding:12px 0 4px}" +
+    ".eb-review-soin{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff !important;opacity:.7;margin-bottom:6px}" +
     ".eb-review-status{font-size:13px;color:#fff !important;opacity:.6;font-style:italic;padding:12px 0}" +
     // étoiles + « N avis » sous le nom du soin dans la fiche
     ".eb-fp-etoiles{display:flex !important;align-items:center;justify-content:center;gap:2px;margin:0 0 10px;text-decoration:none !important;color:#2b1b17 !important;cursor:pointer}" +
@@ -115,6 +117,46 @@
     });
   }
 
+  // Avis de toute la maison (tous les soins), lus une seule fois par visite :
+  // ils remplacent « Aucun avis pour le moment » sur une fiche qui n'a pas encore d'avis
+  var JUDGEME_TOUS = 'https://judge.me/api/v1/widgets/all_reviews_page';
+  var avisMaisonEnCours = null;
+  function avisMaison(){
+    if(avisMaisonEnCours) return avisMaisonEnCours;
+    var url = JUDGEME_TOUS + '?api_token=' + encodeURIComponent(JUDGEME_TOKEN) + '&shop_domain=' + BOUTIQUE + '&per_page=20';
+    avisMaisonEnCours = fetch(url, { cache: 'no-store' }).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(j){
+      var doc = new DOMParser().parseFromString(j.all_reviews || '', 'text/html');
+      return [].map.call(doc.querySelectorAll('.jdgm-rev'), function(el){
+        var q = function(s){ return el.querySelector(s); };
+        var t = function(s){ var e = q(s); return e ? e.textContent.trim() : ''; };
+        return {
+          note: (q('.jdgm-rev__rating') || { getAttribute: function(){ return 0; } }).getAttribute('data-score'),
+          auteur: t('.jdgm-rev__author'),
+          titre: t('.jdgm-rev__title'),
+          texte: t('.jdgm-rev__body'),
+          date: (q('.jdgm-rev__timestamp') || { getAttribute: function(){ return ''; } }).getAttribute('data-content'),
+          verifie: el.getAttribute('data-verified-buyer') === 'true',
+          soin: t('.jdgm-rev__prod-link').split(' – ')[0].trim()
+        };
+      }).filter(function(a){ return a.texte && parseFloat(a.note) >= 4; });
+    }).catch(function(e){ avisMaisonEnCours = null; throw e; });
+    return avisMaisonEnCours;
+  }
+  // Gamme d'un soin d'après son nom (pour montrer d'abord les avis de la même gamme)
+  function gammeDuNom(nom){
+    var P = window.EB_PRODUITS || {}, n = String(nom || '').toLowerCase();
+    for(var k in P){ if(P[k] && P[k].nom && String(P[k].nom).toLowerCase() === n) return P[k].gamme || 'bloom'; }
+    return '';
+  }
+  function gammeDeLaFiche(nomAvis){
+    var P = window.EB_PRODUITS || {};
+    for(var k in P){ if(P[k] && P[k].avis === nomAvis) return P[k].gamme || 'bloom'; }
+    return '';
+  }
+
   // Le titre de l'avis, en morceaux séparés par « · » :
   // « 38 ans · Peau sensible » (formulaire du site) → signature ;
   // « Soin offert » et « @pseudo » (ajoutés par ELKHA.B dans Judge.me pour une ambassadrice) → mention ambassadrice ;
@@ -136,27 +178,45 @@
     return '<a href="https://www.tiktok.com/@' + encodeURIComponent(pseudo) + '" target="_blank" rel="noopener nofollow">@' + escapeHTML(pseudo) + '</a>';
   }
 
+  function carteAvis(a, soin){
+    var t = lireTitre(a.titre);
+    var profil = [t.age, t.peau].filter(Boolean).join(' — ');
+    var date = formatDate(a.date);
+    var signature = [escapeHTML(a.auteur) + (profil ? ', ' + escapeHTML(profil) : ''), date ? '<span style="white-space:nowrap">' + date + '</span>' : '', a.verifie ? 'Achat vérifié' : '']
+      .filter(Boolean).join(' · ');
+    var ambassadrice = t.offert ? 'Ambassadrice ELKHA.B · soin offert' + (t.pseudo ? ' · ' + lienTikTok(t.pseudo) : '')
+      : (t.pseudo ? lienTikTok(t.pseudo) : '');
+    return '<div class="eb-review">'
+      + (soin ? '<div class="eb-review-soin">' + escapeHTML(soin) + '</div>' : '')
+      + '<div class="eb-review-stars">' + starsHTML(a.note) + '</div>'
+      + '<div class="eb-review-text">' + (t.libre.length ? '<b>' + escapeHTML(t.libre.join(' · ')) + '</b><br>' : '') + escapeHTML(a.texte) + '</div>'
+      + '<div class="eb-review-meta">' + signature + '</div>'
+      + (ambassadrice ? '<div class="eb-review-ambassadrice">' + ambassadrice + '</div>' : '')
+      + '</div>';
+  }
+
+  // Fiche sans avis : une phrase d'invitation, puis 3 avis d'autres soins (même gamme d'abord, les plus récents)
+  function renduMaison(container, nomAvis){
+    var vide = '<div class="eb-review-status">Aucun avis pour le moment.</div>';
+    return avisMaison().then(function(tous){
+      var g = gammeDeLaFiche(nomAvis);
+      var liste = tous.filter(function(a){ return a.soin && a.soin.toLowerCase() !== String(nomAvis || '').toLowerCase(); })
+        .map(function(a, i){ return { a: a, meme: g && gammeDuNom(a.soin) === g ? 0 : 1, i: i }; })
+        .sort(function(x, y){ return x.meme - y.meme || x.i - y.i; })
+        .slice(0, 3);
+      if(!liste.length){ container.innerHTML = vide; return; }
+      container.innerHTML = '<div class="eb-review-maison">Ce soin attend encore son premier avis. Voici ce que nos clientes disent de nos autres soins.</div>'
+        + liste.map(function(x){ return carteAvis(x.a, x.a.soin); }).join('');
+    }).catch(function(){ container.innerHTML = vide; });
+  }
+
   function rendu(res){
     if(!res.avis.length) return '<div class="eb-review-status">Aucun avis pour le moment.</div>';
     var verifies = res.avis.filter(function(a){ return a.verifie; }).length;
     var html = '<div class="eb-review-resume"><b>' + res.moyenne.toFixed(1).replace('.', ',') + '</b>'
       + '<span class="eb-review-stars">' + starsHTML(res.moyenne) + '</span>'
       + '<span>' + res.total + ' avis' + (verifies ? ' · ' + verifies + (verifies > 1 ? ' achats vérifiés' : ' achat vérifié') : '') + '</span></div>';
-    res.avis.forEach(function(a){
-      var t = lireTitre(a.titre);
-      var profil = [t.age, t.peau].filter(Boolean).join(' — ');
-      var date = formatDate(a.date);
-      var signature = [escapeHTML(a.auteur) + (profil ? ', ' + escapeHTML(profil) : ''), date ? '<span style="white-space:nowrap">' + date + '</span>' : '', a.verifie ? 'Achat vérifié' : '']
-        .filter(Boolean).join(' · ');
-      var ambassadrice = t.offert ? 'Ambassadrice ELKHA.B · soin offert' + (t.pseudo ? ' · ' + lienTikTok(t.pseudo) : '')
-        : (t.pseudo ? lienTikTok(t.pseudo) : '');
-      html += '<div class="eb-review">'
-        + '<div class="eb-review-stars">' + starsHTML(a.note) + '</div>'
-        + '<div class="eb-review-text">' + (t.libre.length ? '<b>' + escapeHTML(t.libre.join(' · ')) + '</b><br>' : '') + escapeHTML(a.texte) + '</div>'
-        + '<div class="eb-review-meta">' + signature + '</div>'
-        + (ambassadrice ? '<div class="eb-review-ambassadrice">' + ambassadrice + '</div>' : '')
-        + '</div>';
-    });
+    res.avis.forEach(function(a){ html += carteAvis(a); });
     return html;
   }
 
@@ -219,8 +279,11 @@
     ajouterMention(container);
     var adresse = adresseFiche();
     produitShopify(nomAvis).then(function(id){
-      if(!id){ container.innerHTML = '<div class="eb-review-status">Aucun avis pour le moment.</div>'; return; }
-      return avisJudgeme(id).then(function(res){ container.innerHTML = rendu(res); noteFiche(container, res); if(adresse) etoilesGoogle(adresse, res); });
+      if(!id) return renduMaison(container, nomAvis);
+      return avisJudgeme(id).then(function(res){
+        if(!res.avis.length) return renduMaison(container, nomAvis);   // pas d'étoiles ni de note Google : ces avis-là ne sont pas ceux du soin
+        container.innerHTML = rendu(res); noteFiche(container, res); if(adresse) etoilesGoogle(adresse, res);
+      });
     }).catch(function(e){
       container.innerHTML = '<div class="eb-review-status">Avis momentanément indisponibles.</div>';
       console.error('ELKHA.B avis — erreur de chargement', e);
