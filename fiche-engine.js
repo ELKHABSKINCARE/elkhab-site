@@ -110,6 +110,8 @@
   + ".eb-fp-sel-options.eb-une-col{grid-template-columns:1fr}"
   + ".eb-fp-sel-opt{background:#fff;color:#000;border:1px solid #cfcfcf;border-radius:0;padding:11px 6px;font-family:'Montserrat',sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.02em;cursor:pointer;white-space:nowrap;transition:background .2s ease,color .2s ease,border-color .2s ease}"
   + ".eb-fp-sel-opt.active{background:#000;color:#fff;border-color:#000}"
+  + ".eb-fp-sel-soin{margin-bottom:20px}.eb-fp-soinx{background:#fff;color:#000;border:1px solid #cfcfcf;border-radius:0;padding:10px 8px;font-family:'Montserrat',sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.02em;line-height:1.35;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}"
+  + ".eb-fp-soinx.active{background:#000;color:#fff;border-color:#000}"
   // Aperçu de la teinte choisie : petite photo qui apparaît sous les options
   + ".eb-fp-sel-tex .eb-fp-sel-options{display:flex;justify-content:space-between;gap:6px}"
   + ".eb-fp-sel-tex .eb-fp-sel-opt{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:9px;background:none;border:0;padding:0;color:#6a5a52;font-size:9.5px;font-weight:500;letter-spacing:.06em;white-space:normal;line-height:1.35;text-align:center}"
@@ -420,6 +422,11 @@
       description: 'Radiance C Serum et Lumi-Veil CC Cream SPF 30 : un teint lumineux, unifié et protégé des UV au quotidien. Vegan.',
       adresse: 'https://routines.elkhab.com/?fiche=routine-teint-protection'
     },
+    'routine-regeneration': {
+      titre: 'Routine Régénération, sérum PDRN vegan et protection solaire SPF',
+      description: 'Lumi-Glow PDRN, sérum au PDRN vegan, spicules et centella asiatica, avec Lumi-Veil CC Cream SPF 30 ou Radiance Protect SPF 50 : une peau régénérée la nuit et protégée le jour. Vegan.',
+      adresse: 'https://routines.elkhab.com/?fiche=routine-regeneration'
+    },
     'routine-regard': {
       titre: 'Routine Regard, crème contour des yeux et patchs hydrogel',
       description: 'Pour un contour de l\u2019œil déshydraté qui tiraille : Radiance Eye Cream et les patchs Lumi-Eyes Bright & Glow l\u2019hydratent intensément et atténuent visiblement cernes et poches. Vegan.',
@@ -697,6 +704,23 @@
         if(optTc && !optTc.classList.contains('active')) optTc.click();
         return;
       }
+      var sx = e.target.closest('.eb-fp-soinx');
+      if(sx && courant){
+        var dS = window.EB_PRODUITS[courant.id], nS = parseInt(sx.getAttribute('data-soin'), 10);
+        if(!dS || !dS.soinsChoix || dS.soinChoisi === nS) return;
+        choixManuel = true;
+        dS.soinChoisi = nS;
+        sx.parentNode.querySelectorAll('.eb-fp-soinx').forEach(function(b){ b.classList.toggle('active', b === sx); });
+        var soS = dS.soinsChoix[nS], kS = soS.teinteDepart || 0;
+        dS.variantes = soS.variantes;
+        var selT = overlay.querySelector('.eb-fp-sel[data-cible="main"]');
+        if(selT){
+          selT.outerHTML = selecteurHTML(soS.variantes, dS.choixLabel, 'main', dS.photosTeintes || courant.id, kS, false);
+          var nouv = overlay.querySelector('.eb-fp-sel[data-cible="main"]').querySelectorAll('.eb-fp-sel-opt')[kS];
+          if(nouv){ nouv.classList.remove('active'); nouv.click(); }
+        }
+        return;
+      }
       var opt = e.target.closest('.eb-fp-sel-opt');
       if(opt && e.isTrusted !== false) choixManuel = true;
       if(opt){
@@ -855,7 +879,7 @@
   }
 
   // Miniatures des photos sable : [largeur de la photo en %, centre du soin en % (horizontal, vertical)], mesuré sur chaque photo
-  var CADRES_MINI = {"lumi-glow-pdrn-1":[126.5,50.0,55.9],"lumi-glow-pdrn-2":[132.2,50.0,56.3],"arbutin-1":[128.3,50.0,56.7],"arbutin-2":[155.0,49.9,59.7],"gelee-lumibloom-1":[128.3,50.1,56.7],"gelee-lumibloom-2":[155.8,50.0,59.7],"lumi-pure-1":[185.8,49.9,63.3],"lumi-pure-2":[185.8,49.9,63.3],"luminescence-boost-1":[128.3,50.0,56.7],"luminescence-boost-2":[155.0,50.0,59.7],"luminescence-jour-1":[100.2,49.9,49.5],"luminescence-jour-2":[107.9,50.0,50.7],"luminescence-nuit-1":[100.2,49.9,49.5],"luminescence-nuit-2":[107.9,50.0,50.7],"lumiveil-b1-clair-1":[138.2,50.0,51.8],"lumiveil-b1-clair-2":[162.0,50.0,55.0],"lumiveil-b2-moyen-1":[138.2,50.1,51.8],"lumiveil-b2-moyen-2":[162.0,50.0,55.0],"lumiveil-b3-hale-1":[138.2,50.1,51.8],"lumiveil-b3-hale-2":[161.8,50.0,54.9],"lumiveil-b4-fonce-1":[138.3,50.1,51.8],"lumiveil-b4-fonce-2":[161.8,50.0,54.9],"milky-bloom-1":[100.0,50.0,45.5],"milky-bloom-2":[100.0,50.0,45.6],"niacinamide-5-1":[100.2,49.9,49.5],"niacinamide-5-2":[107.9,50.0,50.7],"patchs-antioxydants-b5":[127.9,50.8,50.2],"patchs-cafeine-vitamine-c":[127.9,50.8,50.2],"patchs-niacinamide":[127.9,50.8,50.2],"radiance-cleanser-1":[100.0,50.0,45.9],"radiance-cleanser-2":[100.0,50.0,45.8],"radiance-eye-cream-1":[148.3,49.2,60.3],"radiance-eye-cream-2":[181.1,49.9,62.7],"radiance-protect-sans-teinte-1":[138.2,50.0,51.8],"radiance-protect-sans-teinte-2":[162.9,50.0,55.1],"radiance-protect-teinte-1":[138.2,50.1,51.8],"radiance-protect-teinte-2":[162.0,50.0,55.0],"radiance-serum-1":[131.0,50.3,56.4],"radiance-serum-2":[147.1,49.9,58.5],"rituel-luminescence-1":[100.0,50.0,49.0],"rituel-luminescence-2":[101.6,49.9,54.6],"routine-eclat-peau-mixte":[108.3,50.0,50.0],"routine-eclat-peau-sensible":[107.8,50.0,50.0],"routine-equilibre-b1":[125.4,50.0,50.0],"routine-equilibre-b3":[125.4,50.0,50.0],"routine-equilibre-b4":[125.4,50.0,50.0],"routine-equilibre":[125.4,50.0,50.0],"routine-fermete-sans-teinte":[125.3,50.0,50.0],"routine-fermete":[125.3,50.0,50.0],"routine-hydratation":[125.4,50.0,50.0],"routine-regard":[135.1,49.9,50.0],"routine-teint-protection-b1":[170.6,50.0,50.0],"routine-teint-protection-b3":[170.6,50.0,50.0],"routine-teint-protection-b4":[170.6,50.0,50.0],"routine-teint-protection":[170.6,50.0,50.0],"balance:active-lift-1":[129.5,50.0,57.1],"balance:active-lift-2":[157.3,50.0,60.1],"balance:age-lift-1":[100,50.0,49.6],"balance:age-lift-2":[107.5,50.0,50.6],"balance:aha-balance-peel-1":[134.4,50.0,53.0],"balance:aha-balance-peel-2":[156.6,50.0,55.0],"balance:bakuchiol-elixir-1":[134.4,50.0,53.0],"balance:bakuchiol-elixir-2":[158.1,50.0,55.0],"balance:bha-balance-1":[100,50.0,47.0],"balance:bha-balance-2":[100,50.0,47.1],"balance:bright-control-1":[102.7,50.0,50.2],"balance:bright-control-2":[106.8,50.0,50.2],"balance:calm-balance-jour-1":[100,50.0,49.6],"balance:calm-balance-jour-2":[107.5,50.0,50.6],"balance:calm-balance-nuit-1":[102.7,50.0,50.2],"balance:calm-balance-nuit-2":[106.8,50.0,50.2],"balance:cellular-eye-restore-1":[157.3,50.0,61.3],"balance:cellular-eye-restore-2":[199.1,50.0,64.3],"balance:cellular-renew-1":[102.7,50.0,50.2],"balance:cellular-renew-2":[106.8,50.0,50.2],"balance:cellular-reveal-1":[124.5,50.0,55.7],"balance:cellular-reveal-2":[133.8,50.0,56.3],"balance:ceramide-night-restore-1":[100,50.0,49.6],"balance:ceramide-night-restore-2":[107.5,50.0,50.6],"balance:eye-lift-1":[147.9,50.0,60.2],"balance:eye-lift-2":[181.2,50.0,62.7],"balance:fusion-balance-1":[119.9,50.0,57.7],"balance:fusion-balance-2":[128.5,50.0,55.7],"balance:glyco-balance-1":[118.1,50.0,53.3],"balance:glyco-balance-2":[118.1,50.0,53.3],"balance:hydra-balance-1":[129.5,50.0,57.1],"balance:hydra-balance-2":[156.6,50.0,60.2],"balance:routine-anti-age-balance":[126.0,50.0,50.0],"balance:routine-anti-taches":[125.0,50.0,50.0],"balance:routine-apaisante":[125.0,50.0,50.0],"balance:routine-essentielle":[125.0,50.0,50.0],"balance:routine-renouvellement":[126.0,50.0,50.0],"balance:spot-control-1":[157.3,50.0,61.3],"balance:spot-control-2":[199.1,50.0,64.3]};
+  var CADRES_MINI = {"lumi-glow-pdrn-1":[126.5,50.0,55.9],"lumi-glow-pdrn-2":[132.2,50.0,56.3],"arbutin-1":[128.3,50.0,56.7],"arbutin-2":[155.0,49.9,59.7],"gelee-lumibloom-1":[128.3,50.1,56.7],"gelee-lumibloom-2":[155.8,50.0,59.7],"lumi-pure-1":[185.8,49.9,63.3],"lumi-pure-2":[185.8,49.9,63.3],"luminescence-boost-1":[128.3,50.0,56.7],"luminescence-boost-2":[155.0,50.0,59.7],"luminescence-jour-1":[100.2,49.9,49.5],"luminescence-jour-2":[107.9,50.0,50.7],"luminescence-nuit-1":[100.2,49.9,49.5],"luminescence-nuit-2":[107.9,50.0,50.7],"lumiveil-b1-clair-1":[138.2,50.0,51.8],"lumiveil-b1-clair-2":[162.0,50.0,55.0],"lumiveil-b2-moyen-1":[138.2,50.1,51.8],"lumiveil-b2-moyen-2":[162.0,50.0,55.0],"lumiveil-b3-hale-1":[138.2,50.1,51.8],"lumiveil-b3-hale-2":[161.8,50.0,54.9],"lumiveil-b4-fonce-1":[138.3,50.1,51.8],"lumiveil-b4-fonce-2":[161.8,50.0,54.9],"milky-bloom-1":[100.0,50.0,45.5],"milky-bloom-2":[100.0,50.0,45.6],"niacinamide-5-1":[100.2,49.9,49.5],"niacinamide-5-2":[107.9,50.0,50.7],"patchs-antioxydants-b5":[127.9,50.8,50.2],"patchs-cafeine-vitamine-c":[127.9,50.8,50.2],"patchs-niacinamide":[127.9,50.8,50.2],"radiance-cleanser-1":[100.0,50.0,45.9],"radiance-cleanser-2":[100.0,50.0,45.8],"radiance-eye-cream-1":[148.3,49.2,60.3],"radiance-eye-cream-2":[181.1,49.9,62.7],"radiance-protect-sans-teinte-1":[138.2,50.0,51.8],"radiance-protect-sans-teinte-2":[162.9,50.0,55.1],"radiance-protect-teinte-1":[138.2,50.1,51.8],"radiance-protect-teinte-2":[162.0,50.0,55.0],"radiance-serum-1":[131.0,50.3,56.4],"radiance-serum-2":[147.1,49.9,58.5],"rituel-luminescence-1":[100.0,50.0,49.0],"rituel-luminescence-2":[101.6,49.9,54.6],"routine-eclat-peau-mixte":[108.3,50.0,50.0],"routine-eclat-peau-sensible":[107.8,50.0,50.0],"routine-equilibre-b1":[125.4,50.0,50.0],"routine-equilibre-b3":[125.4,50.0,50.0],"routine-equilibre-b4":[125.4,50.0,50.0],"routine-equilibre":[125.4,50.0,50.0],"routine-fermete-sans-teinte":[125.3,50.0,50.0],"routine-fermete":[125.3,50.0,50.0],"routine-hydratation":[125.4,50.0,50.0],"routine-regard":[135.1,49.9,50.0],"routine-teint-protection-b1":[170.6,50.0,50.0],"routine-teint-protection-b3":[170.6,50.0,50.0],"routine-teint-protection-b4":[170.6,50.0,50.0],"routine-teint-protection":[170.6,50.0,50.0],"routine-regeneration-lumiveil-b1":[125.4,50.0,50.0],"routine-regeneration-lumiveil-b2":[125.4,50.0,50.0],"routine-regeneration-lumiveil-b3":[125.4,50.0,50.0],"routine-regeneration-lumiveil-b4":[125.4,50.0,50.0],"routine-regeneration-radiance-sans-teinte":[125.4,50.0,50.0],"routine-regeneration-radiance-teinte":[125.4,50.0,50.0],"balance:active-lift-1":[129.5,50.0,57.1],"balance:active-lift-2":[157.3,50.0,60.1],"balance:age-lift-1":[100,50.0,49.6],"balance:age-lift-2":[107.5,50.0,50.6],"balance:aha-balance-peel-1":[134.4,50.0,53.0],"balance:aha-balance-peel-2":[156.6,50.0,55.0],"balance:bakuchiol-elixir-1":[134.4,50.0,53.0],"balance:bakuchiol-elixir-2":[158.1,50.0,55.0],"balance:bha-balance-1":[100,50.0,47.0],"balance:bha-balance-2":[100,50.0,47.1],"balance:bright-control-1":[102.7,50.0,50.2],"balance:bright-control-2":[106.8,50.0,50.2],"balance:calm-balance-jour-1":[100,50.0,49.6],"balance:calm-balance-jour-2":[107.5,50.0,50.6],"balance:calm-balance-nuit-1":[102.7,50.0,50.2],"balance:calm-balance-nuit-2":[106.8,50.0,50.2],"balance:cellular-eye-restore-1":[157.3,50.0,61.3],"balance:cellular-eye-restore-2":[199.1,50.0,64.3],"balance:cellular-renew-1":[102.7,50.0,50.2],"balance:cellular-renew-2":[106.8,50.0,50.2],"balance:cellular-reveal-1":[124.5,50.0,55.7],"balance:cellular-reveal-2":[133.8,50.0,56.3],"balance:ceramide-night-restore-1":[100,50.0,49.6],"balance:ceramide-night-restore-2":[107.5,50.0,50.6],"balance:eye-lift-1":[147.9,50.0,60.2],"balance:eye-lift-2":[181.2,50.0,62.7],"balance:fusion-balance-1":[119.9,50.0,57.7],"balance:fusion-balance-2":[128.5,50.0,55.7],"balance:glyco-balance-1":[118.1,50.0,53.3],"balance:glyco-balance-2":[118.1,50.0,53.3],"balance:hydra-balance-1":[129.5,50.0,57.1],"balance:hydra-balance-2":[156.6,50.0,60.2],"balance:routine-anti-age-balance":[126.0,50.0,50.0],"balance:routine-anti-taches":[125.0,50.0,50.0],"balance:routine-apaisante":[125.0,50.0,50.0],"balance:routine-essentielle":[125.0,50.0,50.0],"balance:routine-renouvellement":[126.0,50.0,50.0],"balance:spot-control-1":[157.3,50.0,61.3],"balance:spot-control-2":[199.1,50.0,64.3]};
   function cadreMini(src){
     var m = /(bloom|balance)-fiche-([a-z0-9-]+)\.png/.exec(src), c = m && CADRES_MINI[(m[1] == 'balance' ? 'balance:' : '') + m[2]];
     return c ? ' class="eb-fp-mini-cadre" style="width:' + c[0] + '%;transform:translate(-' + c[1] + '%,-' + c[2] + '%)"' : '';
@@ -1119,6 +1143,14 @@
   }
   window.addEventListener('resize', ajusterHauteurMedia);
 
+  // Routine à deux choix : boutons du soin (ex. Lumi-Veil CC Cream ou Radiance Protect), au-dessus des teintes
+  function selecteurSoinHTML(data){
+    var h = '<div class="eb-fp-sel eb-fp-sel-soin"><div class="eb-fp-sel-label">' + esc(data.choixSoinLabel || 'Votre soin') + '</div><div class="eb-fp-sel-options">';
+    data.soinsChoix.forEach(function(so, i){
+      h += '<button type="button" class="eb-fp-soinx' + (i === (data.soinChoisi || 0) ? ' active' : '') + '" data-soin="' + i + '">' + esc(so.label).replace(/\n/g, '<br>') + '</button>';
+    });
+    return h + '</div></div>';
+  }
   // cible : "main" (bouton de la fiche) ou "accord" (bouton de l'accord parfait)
   // produit : fiche dont on reprend les photos pour la petite photo de rappel
   function selecteurHTML(variantes, label, cible, produit, actif, surPhoto){
@@ -1220,6 +1252,12 @@
     charger(REVIEWS_ENGINE, function(){ return typeof window.ebRenderReviews === 'function'; });
     if(data.inci) charger(INCI_DATA, function(){ return typeof INCI_DETAILS !== 'undefined'; });
 
+    // Routine à deux choix (soin, puis teinte) : la liste des teintes est celle du soin choisi (le 1er à l'ouverture)
+    if(data.soinsChoix && data.soinsChoix.length){
+      data.soinChoisi = 0;
+      data.variantes = data.soinsChoix[0].variantes;
+      data.teinteDepart = data.soinsChoix[0].teinteDepart || 0;
+    }
     var dep = (data.variantes && data.variantes[data.teinteDepart]) ? data.teinteDepart : 0;   // teinte affichée à l'ouverture
     if(ctx.teinte && data.variantes){   // teinte déjà choisie par la cliente (ex. sur la page Bloom)
       data.variantes.forEach(function(v, k){ if(v.label === ctx.teinte) dep = k; });
@@ -1247,6 +1285,7 @@
       h += '<p class="eb-fp-inclus">Inclus dans votre ' + esc(routineParente.nom) + '</p>';
     } else {
       // Sélecteur de variantes (teintes, formules…)
+      if(data.soinsChoix && data.soinsChoix.length) h += selecteurSoinHTML(data);
       if(variantes.length) h += selecteurHTML(variantes, data.choixLabel, 'main', data.photosTeintes || id, dep, teintesSurPhoto(id, data));
       // Achat
       var idAchat = variantes.length ? variantes[dep].variantId : data.variantId;

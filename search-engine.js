@@ -68,7 +68,8 @@ var EB_MOTS_SOINS = {
   "routine-anti-age": ["routine","anti-age","fermete","rides","collagene"],
   "routine-equilibre": ["routine","equilibre","sebum","pores","peau mixte","peau grasse"],
   "routine-teint-protection": ["routine","teint","protection solaire","spf"],
-  "routine-regard": ["routine","regard","contour des yeux","cernes","poches","patchs"]
+  "routine-regard": ["routine","regard","contour des yeux","cernes","poches","patchs"],
+  "routine-regeneration": ["routine","regeneration","pdrn","spicules","serum","fermete","grain de peau","eclat","anti-age","protection solaire","spf","spf 30","spf 50","cc creme","stick","duo"]
 };
 
 /* ┌─────────────────────────────────────────────────────────────────────┐
@@ -127,7 +128,7 @@ var EB_SOINS_SECOURS = {
   "rituel-luminescence":"Rituel Luminescence Jour & Nuit","radiance-protect":"Radiance Protect SPF 50","radiance-eye-cream":"Radiance Eye Cream",
   "bright-glow-patch":"Lumi Eyes Bright & Glow","bright-glow-decongestionnant":"Lumi Eyes Bright & Glow Décongestionnant",
   "bright-glow-anti-fatigue":"Lumi Eyes Bright & Glow Anti-fatigue","routine-eclat":"Routine Éclat","routine-hydratation":"Routine Hydratation",
-  "routine-anti-age":"Routine Fermeté","routine-equilibre":"Routine Équilibre","routine-teint-protection":"Routine Teint & Protection","routine-regard":"Routine Regard"
+  "routine-anti-age":"Routine Fermeté","routine-equilibre":"Routine Équilibre","routine-teint-protection":"Routine Teint & Protection","routine-regard":"Routine Regard","routine-regeneration":"Routine Régénération"
 };
 
 function ebSearchNormalize(str){

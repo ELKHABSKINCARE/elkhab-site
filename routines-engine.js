@@ -26,6 +26,7 @@
     { id: "regard",        nom: "Regard" }
   ];
   var ROUTINES = [
+    { id: "routine-regeneration",     pour: "Régénérer la nuit, protéger le jour",                     besoins: ["fermete", "eclat"] },
     { id: "routine-apaisante",        pour: "Pour les peaux sensibles qui rougissent et tiraillent",  besoins: ["apaisement", "hydratation"] },
     { id: "routine-eclat",            pour: "Pour un teint lumineux, dès le nettoyage",               besoins: ["eclat"] },
     { id: "routine-essentielle",      pour: "Les premiers signes de l'âge, en quelques gestes",       besoins: ["fermete"] },
@@ -122,6 +123,8 @@
   + ".ebr-mo h4{font-family:'Montserrat',sans-serif;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;margin:16px 0 8px;font-weight:600;color:#6b655c}"
   + ".ebr-mo ol{margin:0;padding:0;list-style:none;counter-reset:e}"
   + ".ebr-mo li{counter-increment:e;font-size:12.5px;line-height:1.5;padding:5px 0 5px 26px;position:relative;border-top:1px solid rgba(0,0,0,.08)}"
+  // « ou » seul sur sa ligne entre deux soins au choix (ex. Routine Régénération)
+  + ".ebr-mo .ebr-ou{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#8a8478;margin:5px 0}"
   + ".ebr-mo li:before{content:counter(e,decimal-leading-zero);position:absolute;left:0;top:6px;font-size:9.5px;color:#8a8478}"
   + ".ebr-achat{margin-top:auto;padding-top:20px}"
   + ".ebr-btn span:last-child{white-space:nowrap}"
@@ -224,7 +227,8 @@
     (ro.soins || []).forEach(function(s){ inclus[s] = 1; });
     (ro.etapes || []).forEach(function(e){
       var nom = '';
-      if(e.selonChoix && r.variantes){ nom = r.variantes.map(function(v){ return v.fiche && P[v.fiche] ? P[v.fiche].nom : ''; }).filter(Boolean).join(' ou '); }
+      if(e.selonChoix && r.soinsChoix){ nom = r.soinsChoix.map(function(c){ var v = (c.variantes || [])[0]; return v && v.fiche && P[v.fiche] ? P[v.fiche].nom : ''; }).filter(Boolean).join('\u0001'); }
+      else if(e.selonChoix && r.variantes){ nom = r.variantes.map(function(v){ return v.fiche && P[v.fiche] ? P[v.fiche].nom : ''; }).filter(Boolean).join(' ou '); }
       else if(e.soin){ if(!inclus[e.soin] || !P[e.soin]) return; nom = P[e.soin].nom; }
       else if(e.titre){ nom = e.titre; }
       if(!nom) return;
@@ -234,7 +238,7 @@
     });
     function rang(m){ m = m.toLowerCase(); return /matin|quotidien/.test(m) ? 0 : /^le soir$/.test(m) ? 1 : 2; }
     ordre.sort(function(a, b){ return rang(a) - rang(b); });
-    return ordre.map(function(m){ return '<div class="ebr-mo"><h4>' + esc(m) + '</h4><ol>' + groupes[m].map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ol></div>'; }).join('');
+    return ordre.map(function(m){ return '<div class="ebr-mo"><h4>' + esc(m) + '</h4><ol>' + groupes[m].map(function(n){ return '<li>' + esc(n).split('\u0001').join('<span class="ebr-ou">ou</span>') + '</li>'; }).join('') + '</ol></div>'; }).join('');
   }
 
   function carte(P, cfg, n){
@@ -249,7 +253,7 @@
     var gamme = r.gammeLabel || (g === 'bloom' ? 'Bloom' : 'Balance');
     var achat = r.variantId
       ? '<button type="button" class="ebr-btn eb-cart-add-btn" data-variant-id="' + esc(r.variantId) + '"><span>' + (r.coffret ? 'Ajouter le coffret' : 'Ajouter la routine') + '</span><span>' + euros(prix) + '</span></button>'
-      : '<button type="button" class="ebr-btn" data-fiche="' + esc(cfg.id) + '"><span>' + esc(r.choixLabel ? 'Choisir ' + r.choixLabel.replace(/^Choisissez\s+/i, '').replace(/^Votre\s+/i, 'votre ') : 'Choisir ma version') + '</span><span>' + euros(prix) + '</span></button>';
+      : '<button type="button" class="ebr-btn" data-fiche="' + esc(cfg.id) + '"><span>' + esc(r.choixSoinLabel ? 'Choisir votre soin' : r.choixLabel ? 'Choisir ' + r.choixLabel.replace(/^Choisissez\s+/i, '').replace(/^Votre\s+/i, 'votre ') : 'Choisir ma version') + '</span><span>' + euros(prix) + '</span></button>';
     return '<article class="ebr-c ' + g + '" data-b="' + esc(cfg.besoins.join(' ')) + '" data-id="' + esc(cfg.id) + '"><div class="ebr-in">'
       + '<div class="ebr-fa ebr-rec" role="button" tabindex="0" aria-label="Retourner la carte ' + esc(r.nom) + ' pour découvrir son rituel">'
       +   '<div class="ebr-top"><span class="ebr-code">' + code + '</span>' + MONO + '</div>'

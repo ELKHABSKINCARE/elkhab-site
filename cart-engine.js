@@ -636,9 +636,8 @@ function ebPhotoSiteBrute(gid){
   };
   for(const k in P){
     const p = P[k]; if(!p) continue;
-    if(Array.isArray(p.variantes)){
-      for(const x of p.variantes){ if(x && String(x.variantId) === v) return ok(x.panier) || ok(x.image) || principale(k, p); }   // panier = petite photo propre à la version choisie (ex. Routine Éclat peau sèche → Milky Bloom)
-    }
+    const versions = (p.variantes || []).concat.apply((p.variantes || []).slice(), (p.soinsChoix || []).map(function(so){ return so.variantes || []; }));   // routine à deux choix (soin, puis teinte) : toutes ses teintes
+    for(const x of versions){ if(x && String(x.variantId) === v) return ok(x.panier) || ok(x.image) || principale(k, p); }   // panier = petite photo propre à la version choisie (ex. Routine Éclat peau sèche → Milky Bloom)
     if(String(p.variantId || '') === v) return principale(k, p);
   }
   return '';

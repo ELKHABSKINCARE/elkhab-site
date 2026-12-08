@@ -1307,6 +1307,66 @@ window.EB_PRODUITS = {
   },
 
   // =====================================================================
+  // ROUTINE RÉGÉNÉRATION (Lumi-Glow PDRN + soin protecteur au choix) — TEST
+  // =====================================================================
+  "routine-regeneration": {
+    nom: "Routine Régénération",
+    sousTitre: "Lumi-Glow PDRN · Lumi-Veil CC Cream SPF 30",   // remplacé selon le soin protecteur choisi
+    details: ["2 soins", "Vegan"],
+    note: "",
+    prix: "65€",
+    avis: "Routine régénération",
+
+    // Deux choix : d'abord le soin protecteur (deux lots Shopify, même prix), puis sa teinte.
+    // Le 1er choix remplace la liste des teintes ; chaque teinte garde sa photo, sa vignette et son lot Shopify.
+    choixSoinLabel: "Votre soin protecteur",
+    choixLabel: "Choisissez votre teinte",
+    soinsChoix: [
+      { label: "Lumi-Veil CC Cream\nSPF 30", teinteDepart: 1, variantes: [
+      { label: "N°B1 CLAIR", variantId: "60933941854553", panier: "https://elkhabskincare.github.io/elkhab-site/bloom-routine-regeneration-lumiveil-b1.png", texture: "https://elkhabskincare.github.io/elkhab-site/bloom-texture-lumiveil-b1.png", photos: ["https://elkhabskincare.github.io/elkhab-site/bloom-fiche-routine-regeneration-lumiveil-b1.png", "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-lumi-glow-pdrn-1.png", "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-lumiveil-b1-clair-1.png"], image: "https://elkhabskincare.github.io/elkhab-site/bloom-mini-lumiveil-b1-clair.png", fiche: "lumiveil-cc-cream", mention: "Livraison offerte",
+        sousTitre: "Lumi-Glow PDRN · Lumi-Veil CC Cream SPF 30", etape: "Appliquez Lumi-Veil CC Cream localement pour estomper les petites imperfections, ou sur l'ensemble du visage pour unifier le teint. Son SPF 30 protège une peau en plein renouvellement." },
+      { label: "N°B2 MOYEN", variantId: "60933941887321", panier: "https://elkhabskincare.github.io/elkhab-site/bloom-routine-regeneration-lumiveil-b2.png", texture: "https://elkhabskincare.github.io/elkhab-site/bloom-texture-lumiveil-b2.png", photos: ["https://elkhabskincare.github.io/elkhab-site/bloom-fiche-routine-regeneration-lumiveil-b2.png", "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-lumi-glow-pdrn-1.png", "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-lumiveil-b2-moyen-1.png"], image: "https://elkhabskincare.github.io/elkhab-site/bloom-mini-lumiveil-b2-moyen.png", fiche: "lumiveil-cc-cream", mention: "Livraison offerte",
+        sousTitre: "Lumi-Glow PDRN · Lumi-Veil CC Cream SPF 30", etape: "Appliquez Lumi-Veil CC Cream localement pour estomper les petites imperfections, ou sur l'ensemble du visage pour unifier le teint. Son SPF 30 protège une peau en plein renouvellement." },
+      { label: "N°B3 HÂLÉ", variantId: "60933941920089", panier: "https://elkhabskincare.github.io/elkhab-site/bloom-routine-regeneration-lumiveil-b3.png", texture: "https://elkhabskincare.github.io/elkhab-site/bloom-texture-lumiveil-b3.png", photos: ["https://elkhabskincare.github.io/elkhab-site/bloom-fiche-routine-regeneration-lumiveil-b3.png", "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-lumi-glow-pdrn-1.png", "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-lumiveil-b3-hale-1.png"], image: "https://elkhabskincare.github.io/elkhab-site/bloom-mini-lumiveil-b3-hale.png", fiche: "lumiveil-cc-cream", mention: "Livraison offerte",
+        sousTitre: "Lumi-Glow PDRN · Lumi-Veil CC Cream SPF 30", etape: "Appliquez Lumi-Veil CC Cream localement pour estomper les petites imperfections, ou sur l'ensemble du visage pour unifier le teint. Son SPF 30 protège une peau en plein renouvellement." },
+      { label: "N°B4 FONCÉ", variantId: "60933941952857", panier: "https://elkhabskincare.github.io/elkhab-site/bloom-routine-regeneration-lumiveil-b4.png", texture: "https://elkhabskincare.github.io/elkhab-site/bloom-texture-lumiveil-b4.png", photos: ["https://elkhabskincare.github.io/elkhab-site/bloom-fiche-routine-regeneration-lumiveil-b4.png", "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-lumi-glow-pdrn-1.png", "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-lumiveil-b4-fonce-1.png"], image: "https://elkhabskincare.github.io/elkhab-site/bloom-mini-lumiveil-b4-fonce.png", fiche: "lumiveil-cc-cream", mention: "Livraison offerte",
+        sousTitre: "Lumi-Glow PDRN · Lumi-Veil CC Cream SPF 30", etape: "Appliquez Lumi-Veil CC Cream localement pour estomper les petites imperfections, ou sur l'ensemble du visage pour unifier le teint. Son SPF 30 protège une peau en plein renouvellement." }
+      ] },
+      { label: "Radiance Protect\nSPF 50", teinteDepart: 1, variantes: [
+      { label: "SANS TEINTE", variantId: "60982435742041", panier: "https://elkhabskincare.github.io/elkhab-site/bloom-routine-regeneration-radiance-sans-teinte.png", texture: "https://elkhabskincare.github.io/elkhab-site/bloom-texture-radiance-protect-sans-teinte.png", photos: ["https://elkhabskincare.github.io/elkhab-site/bloom-fiche-routine-regeneration-radiance-sans-teinte.png", "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-lumi-glow-pdrn-1.png", "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-radiance-protect-sans-teinte-1.png"], image: "https://elkhabskincare.github.io/elkhab-site/bloom-mini-radiance-protect-sans-teinte.png", fiche: "radiance-protect", mention: "Livraison offerte",
+        sousTitre: "Lumi-Glow PDRN · Radiance Protect SPF 50", etape: "Appliquez Radiance Protect en dernière étape, sur l'ensemble du visage. Son filtre minéral SPF 50 offre une haute protection à une peau en plein renouvellement." },
+      { label: "TEINTÉ", variantId: "60982435709273", panier: "https://elkhabskincare.github.io/elkhab-site/bloom-routine-regeneration-radiance-teinte.png", texture: "https://elkhabskincare.github.io/elkhab-site/bloom-texture-radiance-protect-teinte.png", photos: ["https://elkhabskincare.github.io/elkhab-site/bloom-fiche-routine-regeneration-radiance-teinte.png", "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-lumi-glow-pdrn-1.png", "https://elkhabskincare.github.io/elkhab-site/bloom-fiche-radiance-protect-teinte-1.png"], image: "https://elkhabskincare.github.io/elkhab-site/bloom-mini-radiance-protect-teinte.png", fiche: "radiance-protect", mention: "Livraison offerte",
+        sousTitre: "Lumi-Glow PDRN · Radiance Protect SPF 50", etape: "Appliquez Radiance Protect en dernière étape, sur l'ensemble du visage. Son filtre minéral SPF 50 offre une haute protection à une peau en plein renouvellement." }
+      ] }
+    ],
+
+    // ┌─────────────────────────────────────────────────────────────────┐
+    // │ 📷  DIAPORAMA DE LA FICHE — Routine Régénération                │
+    // └─────────────────────────────────────────────────────────────────┘
+    carte: { position: "50% 50%", zoom: 1 },
+    media: {
+      miniature: "https://elkhabskincare.github.io/elkhab-site/bloom-routine-regeneration-lumiveil-b2.png",
+      type: "diaporama",
+      images: ["https://elkhabskincare.github.io/elkhab-site/bloom-fiche-routine-regeneration-lumiveil-b2.png"],
+      communes: []   // seules les photos du soin et de la teinte choisis
+    },
+
+    // ┌─────────────────────────────────────────────────────────────────┐
+    // │ 🌿  CONTENU DE LA ROUTINE                                       │
+    // └─────────────────────────────────────────────────────────────────┘
+    routine: {
+      intro: "Deux soins complémentaires pour régénérer la peau la nuit et la protéger le jour.\nLe soir, Lumi-Glow PDRN associe le PDRN vegan aux spicules, qui favorisent la pénétration des actifs, et à la centella asiatica, qui apaise et préserve la barrière cutanée. La peau soutient ainsi son renouvellement naturel, pour un grain affiné, plus d'éclat et plus de rebond.\nLe matin, votre soin protecteur prend le relais. Une peau en plein renouvellement a besoin d'être protégée des UV pour garder tout le bénéfice de la nuit. Lumi-Veil CC Cream SPF 30 unifie le teint en même temps, tandis que Radiance Protect SPF 50 offre une haute protection minérale, teintée ou sans teinte.",
+      soins: ["lumi-glow-pdrn", "lumiveil-cc-cream"],
+      soinSelonChoix: 1,   // la 2e vignette suit le soin protecteur choisi
+      etapes: [
+        { moment: "Le soir", soin: "lumi-glow-pdrn", texte: "Sur peau propre et sèche, appliquez Lumi-Glow PDRN par légers tapotements. Laissez le léger picotement s'estomper, puis poursuivez avec votre crème de nuit." },
+        { moment: "Le matin", selonChoix: true, texte: "" }   // le soin protecteur choisi (nom + texte « etape » de la teinte)
+      ],
+      conclusion: "Régénérer la nuit, protéger le jour.\nDeux gestes complémentaires pour une peau plus lisse, plus ferme et lumineuse."
+    }
+  },
+
+  // =====================================================================
   // RADIANCE EYE CREAM
   // =====================================================================
   "radiance-eye-cream": {
