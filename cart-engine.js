@@ -1186,7 +1186,15 @@ function ebCartStylePhotos(){
     // calendrier des fêtes
     + '.eb-cal-promo{font-size:12px;margin:0 0 10px;color:#1d1b18}.eb-cal-promo strong{font-weight:600}'
     + '.eb-cart-promo-err.doux{color:#4a453e}'
-    + '.eb-cart-item-variant.eb-cal-offert{color:#8a1226;font-weight:500}';
+    + '.eb-cart-item-variant.eb-cal-offert{color:#8a1226;font-weight:500}'
+    // case quantité discrète : − [1] +, petite case gris clair aux coins arrondis, juste avant le prix
+    // (zone de toucher des − et + agrandie sans changer leur taille à l'écran)
+    + '.eb-cart-qp{display:flex;align-items:center;min-width:0}'
+    + '.eb-cart-qty{display:inline-flex;align-items:center;gap:2px;margin-right:10px;font-family:Montserrat,sans-serif}'
+    + '.eb-cart-qty button{position:relative;border:0;background:none;padding:0;width:18px;height:22px;font-size:14px;font-weight:400;line-height:1;color:#000;cursor:pointer;font-family:Montserrat,sans-serif;-webkit-tap-highlight-color:transparent}'
+    + '.eb-cart-qty button::after{content:"";position:absolute;inset:-10px -6px}'
+    + '.eb-cart-qty button[disabled]{opacity:.25;cursor:default}'
+    + '.eb-cart-qty span{min-width:22px;height:22px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,.22);border-radius:4px;font-size:11.5px;font-weight:600;background:rgba(255,255,255,.35)}';
   document.head.appendChild(st);
 }
 
@@ -1247,16 +1255,28 @@ function ebRenderCart(cart, attemptsLeft){
     const offre = ebCalEstOffert(line) ? null : ebRemiseAuto(line);
     if(offre && offre.montant > 0 && offre.titre) html += '<div class="eb-cart-item-variant eb-cart-offre">' + offre.titre + '</div>';
     html += '<div class="eb-cart-item-bottom">';
+    // Quantité : case avec − et + (pas pour les cadeaux, offerts en un seul exemplaire)
+    const cadeau = ebCalEstOffert(line) || ebCalEstBoule(m);
+    const qte = cadeau ? 'Qté ' + line.quantity + ' — ' : '';
+    html += '<div class="eb-cart-qp">';   // case quantité + prix, côte à côte ; la poubelle reste à droite
+    if(!cadeau){
+      html += '<div class="eb-cart-qty" role="group" aria-label="Quantité">'
+        + '<button type="button" onclick="ebCartQty(\'' + line.id + '\', ' + (line.quantity - 1) + ')" aria-label="Retirer un"' + (line.quantity <= 1 ? ' disabled' : '') + '>−</button>'
+        + '<span>' + line.quantity + '</span>'
+        + '<button type="button" onclick="ebCartQty(\'' + line.id + '\', ' + (line.quantity + 1) + ')" aria-label="Ajouter un"' + (line.quantity >= 10 ? ' disabled' : '') + '>+</button>'
+        + '</div>';
+    }
     const separes = ebPrixSepares(m.id);
     if(ebCalEstOffert(line) && ebCalCodeEnPlace(cart)){
-      html += '<span class="eb-cart-item-price">Qté ' + line.quantity + ' — <s class="eb-cart-barre">' + ebFormatPrice(m.price.amount * line.quantity) + '</s> Offert</span>';
+      html += '<span class="eb-cart-item-price">' + qte + '<s class="eb-cart-barre">' + ebFormatPrice(m.price.amount * line.quantity) + '</s> Offert</span>';
     } else if(ebRemiseAuto(line).montant > 0){
       // Réduction automatique Shopify sur ce soin (ex. Black Week) : prix normal barré, prix réduit, et le nom de l'offre dessous
       const ra = ebRemiseAuto(line), brutLigne = m.price.amount * line.quantity;
-      html += '<span class="eb-cart-item-price">Qté ' + line.quantity + ' — <s class="eb-cart-barre">' + ebFormatPrice(brutLigne) + '</s> ' + ebFormatPrice(Math.max(0, brutLigne - ra.montant)) + '</span>';
+      html += '<span class="eb-cart-item-price">' + qte + '<s class="eb-cart-barre">' + ebFormatPrice(brutLigne) + '</s> ' + ebFormatPrice(Math.max(0, brutLigne - ra.montant)) + '</span>';
     } else
-    html += '<span class="eb-cart-item-price">Qté ' + line.quantity + ' — ' + (separes ? '<s class="eb-cart-barre">' + ebFormatPrice(separes * line.quantity) + '</s> ' : '') + ebFormatPrice(m.price.amount * line.quantity) + '</span>';
-    html += '<button class="eb-cart-remove" onclick="ebCartRemoveClick(\'' + line.id + '\', ' + line.quantity + (ebCalEstOffert(line) ? ', 1' : '') + ')" aria-label="Retirer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M6 7l1 13h10l1-13"></path></svg></button>';
+    html += '<span class="eb-cart-item-price">' + qte + '' + (separes ? '<s class="eb-cart-barre">' + ebFormatPrice(separes * line.quantity) + '</s> ' : '') + ebFormatPrice(m.price.amount * line.quantity) + '</span>';
+    html += '</div>';
+    html += '<button class="eb-cart-remove" onclick="ebCartRemoveClick(\'' + line.id + '\', 1' + (ebCalEstOffert(line) ? ', 1' : '') + ')" aria-label="Supprimer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M6 7l1 13h10l1-13"></path></svg></button>';
     html += '</div></div></div>';
   });
   itemsEl.innerHTML = html;
@@ -1286,6 +1306,15 @@ window.ebCartRemoveClick = function(lineId, currentQuantity, surprise){
     const cart = currentQuantity > 1
       ? await ebCartUpdateLineQuantity(lineId, currentQuantity - 1)
       : await ebCartRemoveLine(lineId);
+    if(cart){ ebRenderCart(cart); }
+  });
+};
+
+// Case quantité du panier : − / + (0 = retirer la ligne)
+window.ebCartQty = function(lineId, quantite){
+  quantite = Math.max(0, Math.min(10, parseInt(quantite, 10) || 0));
+  return ebEnFile(async function(){
+    const cart = quantite > 0 ? await ebCartUpdateLineQuantity(lineId, quantite) : await ebCartRemoveLine(lineId);
     if(cart){ ebRenderCart(cart); }
   });
 };

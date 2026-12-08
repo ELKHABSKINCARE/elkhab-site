@@ -1316,13 +1316,13 @@
   // Barre « Ajouter au panier » du téléphone : nom du soin + prix à gauche, bouton à droite ;
   // elle reste en bas de l'écran jusqu'à la fin de la fiche (accord parfait compris), et ne se cache que lorsque le vrai bouton est visible.
   // Un toucher ajoute la version choisie (teinte comprise), comme le vrai bouton.
-  var suit = null, suitRaf = 0;
+  var suit = null, suitRaf = 0, suitFini = false;   // suitFini : soin ajouté avec la barre → elle ne revient plus sur cette fiche
   function majSuit(){
     suitRaf = 0;
     if(!suit) return;
     var main = overlay && overlay.classList.contains('open') && overlay.querySelector('.eb-fp-main-buy');
     var montrer = false;
-    if(main && courant && window.innerWidth < 900){
+    if(main && courant && !suitFini && window.innerWidth < 900){
       var r = main.getBoundingClientRect();
       montrer = r.bottom < 0 || r.top > window.innerHeight;
       if(montrer){
@@ -1339,11 +1339,12 @@
       suit = document.createElement('div');
       suit.className = 'eb-fp-suit';
       suit.innerHTML = '<div class="eb-fp-suit-t"><span class="eb-fp-suit-nom"></span><span class="eb-fp-suit-prix"></span></div><button type="button" class="eb-fp-suit-b">Ajouter au panier</button>';
-      suit.querySelector('button').addEventListener('click', function(){ var main = overlay.querySelector('.eb-fp-main-buy'); if(main) main.click(); });
+      suit.querySelector('button').addEventListener('click', function(){ var main = overlay.querySelector('.eb-fp-main-buy'); if(main){ main.click(); suitFini = true; majSuit(); } });
       document.body.appendChild(suit);
       overlay.addEventListener('scroll', function(){ if(!suitRaf) suitRaf = requestAnimationFrame(majSuit); }, { passive: true });
       window.addEventListener('resize', function(){ if(!suitRaf) suitRaf = requestAnimationFrame(majSuit); });
     }
+    suitFini = false;   // nouvelle fiche ouverte : la barre peut revenir
     majSuit();
   }
 
