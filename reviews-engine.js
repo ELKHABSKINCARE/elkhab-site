@@ -27,6 +27,15 @@
     // ambassadrices : « Ambassadrice ELKHA.B · soin offert · @pseudo »
     ".eb-review-ambassadrice{font-size:10.5px !important;font-weight:300 !important;font-style:italic;letter-spacing:.02em;opacity:.75;margin:6px 0 0}" +
     ".eb-review-ambassadrice a{color:inherit !important;text-decoration:underline;text-underline-offset:2px}" +
+    ".eb-review-sep{border:0;border-top:1px solid rgba(255,255,255,.3);width:56px;margin:14px 0 18px}" +
+    ".eb-review-autres-k{font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#fff !important;margin:0 0 6px}" +
+    "a.eb-review-soin{display:inline-block;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer}" +
+    ".eb-review-bascule{display:block;margin:14px 0 0;padding:0;border:0;background:none;font-family:'Montserrat',sans-serif;font-size:12px;color:#fff;text-decoration:underline;text-underline-offset:3px;cursor:pointer}" +
+    // fiches à la nouvelle DA (fond clair) : petit trait aux couleurs de la gamme, titre en capitales, lien de bascule
+    ".eb-fp-exp.eb-fp-doux .eb-review-sep{border:0;height:2px;width:56px;margin:18px 0 22px;background:var(--filet,#c9c3b6)}" +
+    ".eb-fp-exp.eb-fp-doux .eb-review-autres-k{font-size:10px !important;letter-spacing:.26em !important;color:#3a3a3a !important;margin:0 0 6px !important}" +
+    ".eb-fp-exp.eb-fp-doux .eb-review-bascule{margin:16px 0 0 !important;font-size:12px !important;color:#111 !important;text-decoration-color:rgba(0,0,0,.35)}" +
+    ".eb-fp-exp.eb-fp-doux a.eb-review-soin{text-decoration-color:rgba(0,0,0,.3)}" +
     ".eb-review-maison{font-size:13px;line-height:1.7;color:#fff !important;opacity:.85;font-style:italic;padding:12px 0 4px}" +
     ".eb-review-soin{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff !important;opacity:.7;margin-bottom:6px}" +
     ".eb-review-status{font-size:13px;color:#fff !important;opacity:.6;font-style:italic;padding:12px 0}" +
@@ -178,6 +187,18 @@
     return '<a href="https://www.tiktok.com/@' + encodeURIComponent(pseudo) + '" target="_blank" rel="noopener nofollow">@' + escapeHTML(pseudo) + '</a>';
   }
 
+  // Fiche d'un soin d'après son nom (le nom du soin dans un avis devient un lien vers sa fiche)
+  function idDuNom(nom){
+    var P = window.EB_PRODUITS || {}, n = String(nom || '').toLowerCase();
+    for(var k in P){ if(P[k] && P[k].nom && String(P[k].nom).toLowerCase() === n) return k; }
+    return '';
+  }
+  function soinHTML(soin){
+    var id = idDuNom(soin);
+    return id ? '<a class="eb-review-soin" href="#fiche-' + id + '" data-fiche="' + id + '">' + escapeHTML(soin) + '</a>'
+              : '<div class="eb-review-soin">' + escapeHTML(soin) + '</div>';
+  }
+
   function carteAvis(a, soin){
     var t = lireTitre(a.titre);
     var profil = [t.age, t.peau].filter(Boolean).join(' — ');
@@ -187,7 +208,7 @@
     var ambassadrice = t.offert ? 'Ambassadrice ELKHA.B · soin offert' + (t.pseudo ? ' · ' + lienTikTok(t.pseudo) : '')
       : (t.pseudo ? lienTikTok(t.pseudo) : '');
     return '<div class="eb-review">'
-      + (soin ? '<div class="eb-review-soin">' + escapeHTML(soin) + '</div>' : '')
+      + (soin ? soinHTML(soin) : '')
       + '<div class="eb-review-stars">' + starsHTML(a.note) + '</div>'
       + '<div class="eb-review-text">' + (t.libre.length ? '<b>' + escapeHTML(t.libre.join(' · ')) + '</b><br>' : '') + escapeHTML(a.texte) + '</div>'
       + '<div class="eb-review-meta">' + signature + '</div>'
@@ -195,19 +216,50 @@
       + '</div>';
   }
 
-  // Fiche sans avis : une phrase d'invitation, puis 3 avis d'autres soins (même gamme d'abord, les plus récents)
+  // Fiche sans avis : sa propre section reste neutre (« Ce soin attend encore vos avis. », puis « Laisser un avis »
+  // et la mention Judge.me, déjà en place) ; EN DESSOUS, en information complémentaire : un trait, les avis
+  // de la même gamme (tous), et un lien pour lire ceux de l'autre gamme au même endroit.
+  // Le nom du soin de chaque avis ouvre sa fiche.
   function renduMaison(container, nomAvis){
-    var vide = '<div class="eb-review-status">Aucun avis pour le moment.</div>';
+    var vide = '<div class="eb-review-status">Ce soin attend encore vos avis.</div>';
+    container.innerHTML = vide;
     return avisMaison().then(function(tous){
-      var g = gammeDeLaFiche(nomAvis);
-      var liste = tous.filter(function(a){ return a.soin && a.soin.toLowerCase() !== String(nomAvis || '').toLowerCase(); })
-        .map(function(a, i){ return { a: a, meme: g && gammeDuNom(a.soin) === g ? 0 : 1, i: i }; })
-        .sort(function(x, y){ return x.meme - y.meme || x.i - y.i; })
-        .slice(0, 3);
-      if(!liste.length){ container.innerHTML = vide; return; }
-      container.innerHTML = '<div class="eb-review-maison">Ce soin attend encore son premier avis. Voici ce que nos clientes disent de nos autres soins.</div>'
-        + liste.map(function(x){ return carteAvis(x.a, x.a.soin); }).join('');
-    }).catch(function(){ container.innerHTML = vide; });
+      var nom = String(nomAvis || '').toLowerCase();
+      var autres = tous.filter(function(a){ return a.soin && a.soin.toLowerCase() !== nom; });
+      var g = gammeDeLaFiche(nomAvis) || 'bloom';
+      var o = g === 'balance' ? 'bloom' : 'balance';
+      var parGamme = function(x){ return autres.filter(function(a){ return (gammeDuNom(a.soin) || 'bloom') === x; }); };
+      var listes = {}; listes[g] = parGamme(g); listes[o] = parGamme(o);
+      var label = function(x){ return x === 'balance' ? 'Balance' : 'Bloom'; };
+      var depart = listes[g].length ? g : o;
+      if(!listes[depart].length) return;
+      var bloc = function(x){
+        return '<p class="eb-review-autres-k">Les avis de la gamme ' + label(x) + '</p>'
+          + '<p class="eb-review-maison">Découvrez ce que l\'on pense de nos autres soins ' + label(x) + '.</p>'
+          + listes[x].map(function(a){ return carteAvis(a, a.soin); }).join('');
+      };
+      var autre = depart === g ? o : g;
+      // le bloc complémentaire se place après « Laisser un avis » et sa mention (ou, à défaut, juste après les avis)
+      var section = container.parentElement;
+      var ancre = (section && (section.querySelector('.eb-avis-mention') || section.querySelector('.eb-fp-avis'))) || container;
+      var ancien = section && section.querySelector('.eb-reviews-autres'); if(ancien) ancien.remove();
+      var div = document.createElement('div');
+      div.className = 'eb-reviews eb-reviews-autres';
+      div.innerHTML = '<hr class="eb-review-sep">'
+        + '<div class="eb-review-gamme">' + bloc(depart) + '</div>'
+        + (listes[autre].length ? '<button type="button" class="eb-review-bascule" data-vers="' + autre + '">Lire aussi les avis ' + label(autre) + '</button>' : '');
+      ancre.insertAdjacentElement('afterend', div);
+      var bouton = div.querySelector('.eb-review-bascule');
+      if(bouton) bouton.addEventListener('click', function(){
+        var vers = bouton.getAttribute('data-vers');
+        div.querySelector('.eb-review-gamme').innerHTML = bloc(vers);
+        var retour = vers === g ? o : g;
+        bouton.setAttribute('data-vers', retour);
+        bouton.textContent = (retour === depart ? 'Revenir aux avis ' : 'Lire aussi les avis ') + label(retour);
+        // on remonte doucement au titre, pour que la cliente voie qu'elle lit maintenant l'autre gamme
+        var titre = div.querySelector('.eb-review-autres-k'); if(titre && titre.scrollIntoView) titre.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }).catch(function(){});
   }
 
   function rendu(res){
