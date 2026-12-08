@@ -247,15 +247,18 @@
   + ".eb-fp-center{text-align:center}"
   + ".eb-fp-accord-buy{margin-top:22px !important}"
   // Téléphone : barre « Ajouter au panier » qui suit la cliente une fois le vrai bouton dépassé (jamais en même temps qu'un autre bouton d'achat)
-  + ".eb-fp-suit{position:fixed;left:0;right:0;bottom:0;z-index:99991;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#f6f4f0;border-top:1px solid #e4e1d8;transform:translateY(105%);transition:transform .4s cubic-bezier(.4,0,.2,1);box-sizing:border-box}"
+  + ".eb-fp-suit{position:fixed;left:0;right:0;bottom:0;z-index:99991;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#f6f4f0;border-top:1px solid rgba(0,0,0,.05);transform:translateY(105%);transition:transform .4s cubic-bezier(.4,0,.2,1);box-sizing:border-box}"
   + ".eb-fp-suit.on{transform:none}"
   + ".eb-fp-suit{display:flex;align-items:center;gap:14px;font-family:'Montserrat',sans-serif}"
   + ".eb-fp-suit-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}"
   + ".eb-fp-suit-nom{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
   + ".eb-fp-suit-prix{font-size:12px;color:#3a3a3a}.eb-fp-suit-prix s{opacity:.55;margin-right:4px}"
   + ".eb-fp-suit-b{flex:none;height:46px;padding:0 20px;border:0;border-radius:0;background:#000;color:#fff;font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}"
-  + "@media (min-width:900px){.eb-fp-suit{display:none}}"
-  + "@media (max-width:899px){.eb-fp-overlay .eb-fp-wrap{padding-bottom:76px}}"   // la fin de la fiche reste lisible au-dessus de la barre
+  // Ordinateur : la barre ne couvre que la colonne de droite (le texte), alignée sur ses marges ; la photo reste libre
+  + "@media (min-width:900px){.eb-fp-suit{left:42%;padding:12px max(24px,calc((58vw - 640px) / 2))}}"
+  // la fin de la fiche reste lisible au-dessus de la barre (sur ordinateur, seulement dans la colonne du texte : la photo garde toute la hauteur)
+  + "@media (max-width:899px){.eb-fp-overlay .eb-fp-wrap{padding-bottom:76px}}"
+  + "@media (min-width:900px){.eb-fp-overlay .eb-fp-content{padding-bottom:156px}}"
   // Ordinateur : deux colonnes, média fixe à gauche
   + "@media (min-width:900px){"
   // Colonne photo plus étroite (environ 42 %), photo ou vidéo d'un bord à l'autre
@@ -1313,7 +1316,7 @@
       + 'Ajouter au panier' + (prix ? ' <span class="eb-produit-add-price">— ' + (prixAvant ? '<s class="eb-fp-avant">' + esc(prixAvant) + '</s> ' : '') + esc(prix) + '</span>' : '') + '</button>';
   }
 
-  // Barre « Ajouter au panier » du téléphone : nom du soin + prix à gauche, bouton à droite ;
+  // Barre « Ajouter au panier » (téléphone et ordinateur) : nom du soin + prix à gauche, bouton à droite ;
   // elle reste en bas de l'écran jusqu'à la fin de la fiche (accord parfait compris), et ne se cache que lorsque le vrai bouton est visible.
   // Un toucher ajoute la version choisie (teinte comprise), comme le vrai bouton.
   var suit = null, suitRaf = 0, suitFini = false;   // suitFini : soin ajouté avec la barre → elle ne revient plus sur cette fiche
@@ -1322,7 +1325,7 @@
     if(!suit) return;
     var main = overlay && overlay.classList.contains('open') && overlay.querySelector('.eb-fp-main-buy');
     var montrer = false;
-    if(main && courant && !suitFini && window.innerWidth < 900){
+    if(main && courant && !suitFini){
       var r = main.getBoundingClientRect();
       montrer = r.bottom < 0 || r.top > window.innerHeight;
       if(montrer){
