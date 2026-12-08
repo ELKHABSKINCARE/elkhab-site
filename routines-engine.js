@@ -376,7 +376,16 @@
       var c = e.target.closest('.ebr-c'); if(!c) return;
       if(e.target.closest('.ebr-rec')){ retourner(c, true); return; }
       if(e.target.closest('.ebr-retour')){ retourner(c, false); return; }
+      // la cliente ouvre la fiche : la carte se remet de face derrière la fiche (elle la retrouve de face en revenant)
+      if(e.target.closest('[data-fiche]') && c.classList.contains('vue')){ setTimeout(function(){ retourner(c, false); }, 700); }
     });
+    // une carte retournée qui sort de l'écran (la cliente continue de défiler) se remet de face
+    if('IntersectionObserver' in window){
+      var vigie = new IntersectionObserver(function(es){
+        es.forEach(function(en){ if(!en.isIntersecting && en.target.classList.contains('vue')) retourner(en.target, false); });
+      }, { threshold: 0 });
+      root.querySelectorAll('.ebr-c').forEach(function(c){ vigie.observe(c); });
+    }
     grille.addEventListener('keydown', function(e){
       var r = e.target.closest && e.target.closest('.ebr-rec');
       if(r && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); retourner(r.closest('.ebr-c'), true); }

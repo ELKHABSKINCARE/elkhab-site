@@ -776,9 +776,9 @@
           var gauche = overlay.querySelector('.eb-fp-left');
           if(gauche){
             clearTimeout(slideTimer);
-            gauche.innerHTML = (courant && ficheSel === (courant.data || window.EB_PRODUITS[courant.id])) ? mediaAvecTeintes(courant.id, ficheSel, kSel) : mediaHTML(mediaTeinte(ficheSel, kSel), ficheSel.nom);
-            demarrerDiaporama(); clearTimeout(slideTimer);   // la cliente a choisi : pas de défilement automatique
-            remplirSiFond();
+            var htmlT = (courant && ficheSel === (courant.data || window.EB_PRODUITS[courant.id])) ? mediaAvecTeintes(courant.id, ficheSel, kSel) : mediaHTML(mediaTeinte(ficheSel, kSel), ficheSel.nom);
+            var sensT = kSel >= (gauche.ebK || 0) ? 1 : -1; gauche.ebK = kSel;
+            glisserPhotos(gauche, htmlT, sensT);   // la photo de la teinte glisse à la place de l'ancienne (comme le diaporama)
           }
           return;
         }
@@ -985,9 +985,12 @@
   }
 
   // Ordinateur : une photo dont le bord n'est pas le beige du site est marquée « eb-remplir »
-  function remplirSiFond(){
-    if(!window.EB_MEDIA_PLEIN || !window.matchMedia('(min-width:900px)').matches) return;
-    overlay.querySelectorAll('.eb-fp-left .eb-fp-slide img, .eb-fp-left .eb-fp-media > img:not(.eb-fp-poster)').forEach(function(img){
+  // (le résultat est gardé par photo : une photo déjà vue ou préchargée est classée tout de suite)
+  var bordFond = {};
+  function remplirPleinEcran(){ return !!window.EB_MEDIA_PLEIN && window.matchMedia('(min-width:900px)').matches; }
+  function analyserBord(url){
+    if(bordFond[url]) return bordFond[url];
+    bordFond[url] = new Promise(function(res){
       var t = new Image(); t.crossOrigin = 'anonymous';
       t.onload = function(){
         try {
@@ -1001,10 +1004,67 @@
             });
           }
           // (tolérance de 4 : les flacons posés sur le beige du site, même en JPG, ne sont jamais recadrés)
-          if(ecart / k > 4) img.classList.add('eb-remplir');
-        } catch(e){}
+          res(ecart / k > 4);
+        } catch(e){ res(false); }
       };
-      t.src = img.currentSrc || img.src;
+      t.onerror = function(){ res(false); };
+      t.src = url;
+    });
+    return bordFond[url];
+  }
+  // une photo prête à être montrée : chargée, décodée et déjà cadrée (pas de « pop » ni de photo qui grandit)
+  function photoPrete(img){
+    var url = img.currentSrc || img.src;
+    var cadre = remplirPleinEcran() ? analyserBord(url).then(function(r){ if(r) img.classList.add('eb-remplir'); }) : Promise.resolve();
+    var dec = img.decode ? img.decode().catch(function(){}) : new Promise(function(r){ if(img.complete) r(); else { img.onload = img.onerror = r; } });
+    return Promise.all([cadre, dec]);
+  }
+  function remplirSiFond(){
+    if(!remplirPleinEcran()) return;
+    overlay.querySelectorAll('.eb-fp-left .eb-fp-slide img, .eb-fp-left .eb-fp-media > img:not(.eb-fp-poster)').forEach(function(img){
+      analyserBord(img.currentSrc || img.src).then(function(r){ if(r) img.classList.add('eb-remplir'); });
+    });
+  }
+  // Soins à teintes : dès l'ouverture, les photos de toutes les teintes sont chargées en arrière-plan
+  function prechargerTeintes(data){
+    var listes = [data.variantes || []];
+    (data.soinsChoix || []).forEach(function(c){ listes.push(c.variantes || []); });
+    listes.forEach(function(vs){ vs.forEach(function(v){ (v.photos || []).forEach(function(u){
+      var src = hd(u, 1600), t = new Image(); t.decoding = 'async'; t.src = src;
+      if(remplirPleinEcran()) analyserBord(src);
+    }); }); });
+  }
+  // Changement de teinte : la nouvelle photo, déjà prête, glisse à la place de l'ancienne
+  function glisserPhotos(gauche, html, sens){
+    var jeton = gauche.ebJeton = (gauche.ebJeton || 0) + 1;
+    var boite = document.createElement('div'); boite.innerHTML = html;
+    var neuf = boite.firstElementChild;
+    if(!neuf){ gauche.innerHTML = html; return; }
+    var premiere = neuf.querySelector('.eb-fp-slide img, img');
+    var pret = premiere ? photoPrete(premiere) : Promise.resolve();
+    Promise.race([pret, new Promise(function(r){ setTimeout(r, 1500); })]).then(function(){
+      if(jeton !== gauche.ebJeton) return;
+      var ancien = gauche.querySelector('.eb-fp-media');
+      var finir = function(){
+        if(jeton !== gauche.ebJeton) return;
+        if(ancien && ancien.parentNode) ancien.parentNode.removeChild(ancien);
+        neuf.style.cssText = ''; gauche.style.height = '';
+        demarrerDiaporama(); clearTimeout(slideTimer);   // la cliente a choisi : pas de défilement automatique
+        remplirSiFond();
+      };
+      if(!ancien || window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+        gauche.innerHTML = ''; gauche.appendChild(neuf); finir(); return;
+      }
+      if(getComputedStyle(gauche).position === 'static') gauche.style.position = 'relative';
+      gauche.style.height = gauche.offsetHeight + 'px';
+      var dur = '.55s cubic-bezier(.4,0,.2,1)';
+      neuf.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;transform:translateX(' + (sens * 100) + '%);transition:transform ' + dur;
+      ancien.style.transition = 'transform ' + dur;
+      gauche.appendChild(neuf);
+      void neuf.offsetWidth;
+      neuf.style.transform = 'translateX(0)';
+      ancien.style.transform = 'translateX(' + (-sens * 100) + '%)';
+      setTimeout(finir, 600);
     });
   }
 
@@ -1477,6 +1537,7 @@
     }
     demarrerDiaporama();
     remplirSiFond();
+    prechargerTeintes(data);
     animerPhrases();
 
     requestAnimationFrame(function(){ overlay.classList.add('open'); });
