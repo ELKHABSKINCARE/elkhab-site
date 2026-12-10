@@ -328,7 +328,7 @@
     'lumi-glow-pdrn': {
       titre: 'Lumi-Glow PDRN, sérum booster au PDRN vegan et spicules',
       description: 'Sérum booster aux spicules, PDRN vegan, centella asiatica et acide hyaluronique : il affine le grain de peau, raffermit et révèle l\u2019éclat dès la première application. 30 ml.',
-      adresse: 'https://bloom.elkhab.com/?fiche=lumi-glow-pdrn'
+      adresse: 'https://visage.elkhab.com/lumi-glow-pdrn'
     },
     'radiance-serum': {
       titre: 'Radiance C Serum, sérum vitamine C éclat et hydratation',
