@@ -51,25 +51,25 @@
           conf: 'Votre remise de 20 % est enregistrée : elle s’appliquera dès 2 soins à l’unité jusqu’à minuit. Faites votre Skin ID et composez votre routine avec les soins qu’il vous conseille.',
           lien: 'FAIRE MON SKIN ID', skinId: true },
     11: { type: 'remise', soin: 'Lumi-Bloom Arbutin', img: 'lumibloom-arbutin', sous: 'Sérum unifiant anti-taches', remise: '–15 %', url: BLO + 'lumibloom-arbutin' },
-    12: { type: 'soin', soin: 'Gelée Lumi-Bloom', img: 'gelee-lumibloom', valeur: '28,90 €', genre: 'f', url: BLO + 'gelee-lumibloom' },
+    12: { type: 'soin', soin: 'Gelée Lumi-Bloom', img: 'gelee-lumibloom', valeur: '28,90 €', genre: 'f', mini: '70 €', url: BLO + 'gelee-lumibloom' },
     13: { type: 'remise', soin: 'Glyco Balance', img: 'glyco-balance', sous: 'Lotion resurfaçante, effet peau neuve', remise: '–20 %', url: BAL + 'glyco-balance' },
     14: { type: 'remise', soin: 'Bright Control', img: 'bright-control', sous: 'Crème correctrice et lissante anti-taches', remise: '–15 %', url: BAL + 'bright-control' },
-    15: { type: 'remise', soin: 'Lumi-Veil', img: 'lumiveil-cc-cream', sous: 'Votre teint de fête : unifie, illumine, SPF 30', remise: '–10 %', apres: 'SUR LES 4 TEINTES', url: BLO + 'lumiveil-cc-cream' },
+    15: { type: 'remise', soin: 'Glyco Balance', img: 'glyco-balance', sous: 'Lotion exfoliante à l’acide glycolique, pour un teint lumineux', remise: '–10 %', url: BAL + 'glyco-balance' },
     16: { type: 'remise', soin: 'BHA Balance', img: 'bha-balance', sous: 'Lotion purifiante anti-imperfections', remise: '–15 %', url: BAL + 'bha-balance' },
     17: { type: 'remise', soin: 'Luminescence Nuit', img: 'luminescence-nuit', sous: 'Crème de nuit repulpante au plancton marin, soutien du collagène', remise: '–15 %', url: BLO + 'luminescence-nuit' },
     18: { type: 'bonus', titre: 'Votre case compte double', sous: '2 étoiles pour le tirage de dimanche et 2 pour le grand tirage du 24.',
           conf: 'Votre case compte double : 2 étoiles pour le tirage de dimanche et 2 pour le grand tirage du 24.' },
     19: { type: 'txt', titre: 'Votre boule de bain offerte', sous: 'Rituel Spa, offerte dès 2 soins achetés.',
           conf: 'Votre boule de bain Rituel Spa est enregistrée : elle sera ajoutée à votre commande de 2 soins jusqu’à minuit.' },
-    20: { type: 'soin', soin: 'Fusion Balance', img: 'fusion-balance', valeur: '26,90 €', genre: 'm', url: BAL + 'fusion-balance' },
-    21: { type: 'remise', soin: 'Gelée Lumi-Bloom', img: 'gelee-lumibloom', sous: 'Soin aux prébiotiques, soutien de la barrière cutanée', remise: '–20 %', url: BLO + 'gelee-lumibloom' },
+    20: { type: 'soin', soin: 'Spot Control', img: 'spot-control', valeur: '28,90 €', genre: 'm', mini: '70 €', url: BAL + 'spot-control' },
+    21: { type: 'remise', soin: 'Gelée Lumi-Bloom', img: 'gelee-lumibloom', sous: 'Soin aux prébiotiques, soutien de la barrière cutanée', remise: '–10 %', url: BLO + 'gelee-lumibloom' },
     22: SEL(2),
     23: { type: 'bonus', titre: 'Votre case compte double', sous: 'Veille du grand tirage : 2 étoiles pour le coffret Velours d’Hiver, demain à 18 h.',
           conf: 'Votre case compte double : 2 étoiles pour le grand tirage de demain, 18 h.' },
-    24: { type: 'soin', soin: 'Luminescence Jour', img: 'luminescence-jour', valeur: '34,90 €', genre: 'm', url: BLO + 'luminescence-jour' }
+    24: { type: 'soin', soin: 'Luminescence Jour', img: 'luminescence-jour', valeur: '34,90 €', genre: 'm', mini: '80 €', url: BLO + 'luminescence-jour' }
   };
   // images des soins déjà préparées (les autres cases s'affichent en texte en attendant)
-  var IMAGES_PRETES = ['hydra-balance_1', 'fusion-balance', 'radiance-protect', 'lumibloom-arbutin', 'gelee-lumibloom', 'glyco-balance', 'bright-control', 'lumiveil-cc-cream', 'bha-balance', 'luminescence-nuit', 'luminescence-jour'];
+  var IMAGES_PRETES = ['hydra-balance_1', 'fusion-balance', 'radiance-protect', 'lumibloom-arbutin', 'gelee-lumibloom', 'glyco-balance', 'bright-control', 'lumiveil-cc-cream', 'bha-balance', 'luminescence-nuit', 'luminescence-jour', 'spot-control'];
 
   // les coffrets à gagner
   var LOTS = {
@@ -270,14 +270,14 @@
     carte.classList.remove('g-liv', 'g-soin'); carte.classList.add(avecImage ? 'g-soin' : 'g-liv');
     var sz = carte.querySelector('.soin'), gl = carte.querySelector('.gl');
     if(avecImage){
-      sz.querySelector('img').src = IMG + 'calendrier-soin-' + c.img + '.png?v=2';
+      sz.querySelector('img').src = IMG + 'calendrier-soin-' + c.img + '.png?v=3';
       sz.querySelector('img').alt = c.soin + ' ELKHA.B';
       sz.querySelector('.t').textContent = c.soin;
-      if(c.type === 'soin'){ sz.querySelector('.s').textContent = 'Offert' + (c.genre === 'f' ? 'e' : '') + ' pour l’achat d’un soin'; sz.querySelector('.v').innerHTML = 'VALEUR ' + c.valeur; }
+      if(c.type === 'soin'){ sz.querySelector('.s').textContent = 'Offert' + (c.genre === 'f' ? 'e' : '') + (c.mini ? ' dès ' + c.mini + ' d’achat' : ' pour l’achat d’un soin'); sz.querySelector('.v').innerHTML = 'VALEUR ' + c.valeur; }
       else { sz.querySelector('.s').textContent = c.sous; sz.querySelector('.v').textContent = c.remise + ' ' + (c.apres || 'AUJOURD’HUI'); }   // même écriture que « VALEUR … »
     } else {
       var titre = c.titre, sous = c.sous;
-      if(c.type === 'soin'){ titre = c.soin + ' offert' + (c.genre === 'f' ? 'e' : ''); sous = 'Pour l’achat d’un soin. Valeur ' + c.valeur + '.'; }
+      if(c.type === 'soin'){ titre = c.soin + ' offert' + (c.genre === 'f' ? 'e' : ''); sous = (c.mini ? 'Dès ' + c.mini + ' d’achat' : 'Pour l’achat d’un soin') + '. Valeur ' + c.valeur + '.'; }
       if(c.type === 'remise'){ titre = c.soin + ' ' + c.remise; sous = c.sous + (c.apres ? ', ' + c.apres.toLowerCase() : ', aujourd’hui seulement') + '.'; }
       gl.querySelector('.t').textContent = titre;
       gl.querySelector('.s').textContent = sous;

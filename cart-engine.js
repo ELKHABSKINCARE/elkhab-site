@@ -763,9 +763,12 @@ const EB_CAL = {
            8: 'NOEL08CWPURM', 9: 'NOEL09EFYHVA', 10: 'NOEL10CB5FEX', 11: 'NOEL1197DQ2Q', 12: 'NOEL12HGLXWB', 13: 'NOEL13SHAGAS',
            14: 'NOEL14GJCU5P', 15: 'NOEL15WE5DJ2', 16: 'NOEL16BXE4RC', 17: 'NOEL17SYZASH', 20: 'NOEL20W4UEPT', 21: 'NOEL21S93K8F',
            22: 'NOEL225W87F5', 24: 'NOEL24D8HGM4', c: 'NOELHBMS2HV2' },
-  // soin offert pour l'achat d'un soin (identifiant de variante) : Hydra Balance, Gelée Lumi-Bloom, Fusion Balance, Luminescence Jour
-  offerts: { 5: '60320959398233', 12: '59324234891609', 20: '60341364228441', 24: '59324221129049', c: '60320959398233' },
-  nomsOfferts: { 5: 'Hydra Balance', 12: 'Gelée Lumi-Bloom', 20: 'Fusion Balance', 24: 'Luminescence Jour', c: 'Hydra Balance' },
+  // soin offert (identifiant de variante) : Hydra Balance, Gelée Lumi-Bloom, Spot Control, Luminescence Jour
+  offerts: { 5: '60320959398233', 12: '59324234891609', 20: '60320817447257', 24: '59324221129049', c: '60320959398233' },
+  nomsOfferts: { 5: 'Hydra Balance', 12: 'Gelée Lumi-Bloom', 20: 'Spot Control', 24: 'Luminescence Jour', c: 'Hydra Balance' },
+  feminins: [12],
+  // montant d'achat minimum pour recevoir le soin offert (réglé pareil dans Shopify)
+  minis: { 12: 70, 20: 70, 24: 80 },
   livraison: [1, 8],
   fraisPort: 5.90,   // ✏️ frais de livraison habituels (pour comparer la livraison offerte avec un autre code)
   // boule de bain (produit à 0 €) offerte dès 2 soins achetés, le 19
@@ -812,6 +815,7 @@ function ebCalGain(){
     jour: jour, cle: cle, date: date,
     code: codeEssai === '-' ? '' : (codeEssai || EB_CAL.codes[cle] || ''),   // « - » : essai d'un jour sans code (le 19)
     offert: EB_CAL.offerts[cle] || '', nomOffert: EB_CAL.nomsOfferts[cle] || '',
+    offerte: EB_CAL.feminins.indexOf(cle) > -1, mini: EB_CAL.minis[cle] || 0,
     boule: cle === EB_CAL.boule.jour,
     livraison: EB_CAL.livraison.indexOf(cle) > -1,
     selection: EB_CAL.selections[cle] || null
@@ -837,6 +841,11 @@ function ebCalAchats(c){   // soins, routines et coffrets achetés (sans échant
   return ebCalLignes(c).filter(function(l){ return !ebEchEstEchantillon(l.merchandise) && !ebCalEstOffert(l); })
     .reduce(function(n, l){ return n + l.quantity; }, 0);
 }
+function ebCalMontant(c){   // montant des soins achetés (sans échantillon, boule ni soin offert)
+  return ebCalLignes(c).filter(function(l){ return !ebEchEstEchantillon(l.merchandise) && !ebCalEstOffert(l); })
+    .reduce(function(n, l){ return n + (parseFloat(l.merchandise.price.amount) || 0) * l.quantity; }, 0);
+}
+function ebCalAssez(c, g){ return g && g.mini ? ebCalMontant(c) >= g.mini - 0.001 : ebCalAchats(c) > 0; }
 function ebCalOffertRemise(l){   // le soin offert est-il vraiment à 0 € ?
   let r = 0; (l.discountAllocations || []).forEach(function(a){ r += parseFloat(a.discountedAmount.amount) || 0; });
   return r >= (parseFloat(l.merchandise.price.amount) || 0) * l.quantity - 0.01;
@@ -922,8 +931,8 @@ async function ebCalSyncDirect(cart){
       }
     }
   }
-  // 2) le soin offert pour l'achat d'un soin
-  const veutOffert = !!(g && g.offert && !cede && !refus && achats > 0 && ebCalCodePresent(c, g));
+  // 2) le soin offert (dès le montant minimum du jour, sinon dès le premier soin)
+  const veutOffert = !!(g && g.offert && !cede && !refus && ebCalAssez(c, g) && ebCalCodePresent(c, g));
   let offerts = ebCalLignes(c).filter(ebCalEstOffert);
   if(veutOffert && !offerts.length){
     const cleTente = 'offert|' + c.id + '|' + c.totalQuantity;
@@ -994,9 +1003,12 @@ function ebCalZone(cart){
       + '<span class="eb-ech-txt">' + (ok
         ? '<b>Boule de bain offerte</b>Votre surprise du calendrier, ' + EB_CAL.boule.nom + ', est ajoutée à votre commande.'
         : '<b>Une boule de bain vous attend</b>Votre surprise du calendrier vous est offerte dès votre deuxième soin.') + '</span>';
-  } else if(cart && g && g.offert && !cede && !refus && ebCalAchats(cart) === 0 && cart.lines.edges.length){
+  } else if(cart && g && g.offert && !cede && !refus && !ebCalAssez(cart, g) && cart.lines.edges.length){
     zone.classList.add('eb-ech-attente');
-    html = '<span class="eb-ech-txt"><b>Votre ' + g.nomOffert + ' offert</b>Il s\'ajoutera à votre commande dès votre premier soin.</span>';
+    const e = g.offerte ? 'e' : '', il = g.offerte ? 'Elle' : 'Il';
+    html = '<span class="eb-ech-txt"><b>Votre ' + g.nomOffert + ' offert' + e + '</b>' + (g.mini
+      ? il + ' s\'ajoutera à votre commande dès ' + g.mini + '\u00a0€ d\'achat. Plus que ' + ebFormatPrice(g.mini - ebCalMontant(cart)) + '.'
+      : il + ' s\'ajoutera à votre commande dès votre premier soin.') + '</span>';
   }
   zone.innerHTML = html;
   zone.style.display = html ? 'flex' : 'none';
