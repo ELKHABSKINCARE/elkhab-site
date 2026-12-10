@@ -1,604 +1,108 @@
 // © 2026 ELKHA.B — Tous droits réservés. Reproduction interdite.
 // =====================================================================
-// ELKHA.B — Page d'accueil (mise à jour du 5 nov. 2026 : coffrets des fêtes)
-// Le contenu (titres, textes, photos) est écrit dans l'embed Carrd, pour que Google le lise.
-// Ce fichier fait la mise en forme et les animations (photos de la bannière en fondu…).
+// ELKHA.B — Page d'accueil (version de décembre 2026)
+// Le contenu (titres, textes, photos) est écrit dans les 2 embeds Carrd, pour que Google le lise.
+// Ce fichier fait la mise en forme, les vidéos des collaboratrices, les avis à faire glisser,
+// les sections datées (calendrier, coffrets) et l'ouverture des fiches sur place.
 // =====================================================================
-(function(){ if(document.getElementById('eb-montserrat')) return; var l = document.createElement('link'); l.id = 'eb-montserrat'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap'; document.head.appendChild(l); })();
+(function(){ if(document.getElementById('eb-montserrat')) return; var l = document.createElement('link'); l.id = 'eb-montserrat'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap'; document.head.appendChild(l); })();
 (function(){
-  if(window.ebAccueil) return; window.ebAccueil = true;
+  if(window.ebAccueil2) return; window.ebAccueil2 = true;
 
   // ───────────────────────────── RÉGLAGES ─────────────────────────────
-  var REGLAGES = {
-    espaceMenu: 64,          // hauteur du menu fixe
-    fondSite: "#f5f4f0",     // couleur exacte du fond du site
-    dureePhoto: 5.5,         // secondes d'affichage de chaque photo de la bannière
-    dureeEvenement: 3.5,     // secondes d'affichage d'une bannière d'événement (ex. le calendrier des fêtes)
-    dureeFondu: 1.0,         // secondes du fondu entre deux photos
-    sortieTexte: 0.4,        // secondes pour effacer l'ancienne phrase de la bannière
-    entreeTexte: 0.7,        // secondes d'apparition de la nouvelle phrase, qui arrive une fois l'ancienne effacée
-    versionPhotos: 1,        // +1 si une photo remplacée dans Shopify ne se met pas à jour
-    fetes: true,             // section « Les coffrets des fêtes » sous la bannière (disparaît toute seule à FETES.fin)
-    photosAvecEvenement: [1, 2]   // photos habituelles (1 = texture crème, 2 = femme, 3 = gel) qui défilent APRÈS les bannières d'événement, avec leur texte habituel ; [] = aucune
-  };
-  // ── Les coffrets des fêtes (section affichée juste sous la bannière tant que fetes: true)
-  var FETES = {
-    surtitre: "Édition limitée · Coffrets cadeaux",
-    fin: "2027-01-01T00:00:00+01:00",   // heure de Paris : la section disparaît toute seule
-    titre: "Les coffrets des fêtes",
-    texte: "Nos rituels dans un écrin à offrir, jusqu'au 31\u00a0décembre.",
-    photo: "https://elkhabskincare.github.io/elkhab-site/accueil-coffrets-fetes-5.webp",
-    photoTel: "https://elkhabskincare.github.io/elkhab-site/accueil-coffrets-fetes-5-900.webp",
-    lien: "https://routines.elkhab.com/",
-    bouton: "Découvrir les coffrets",
-    coffrets: [
-      // Black Week : 78,20 € du lun. 23 nov. 0 h au lun. 30 nov. 23 h 59, sans prix barré ici (barré seulement sur la fiche et au panier)
-      { nom: "Le Temps Suspendu", sous: "Rituel Lift · Balance",          prix: "92 €", fiche: "coffret-temps-suspendu",
-        promo: { prix: "78,20 €", debut: "2026-11-23T00:00:00+01:00", fin: "2026-12-01T00:00:00+01:00" } },
-      { nom: "Rituel de Minuit",  sous: "Soin du soir · Bloom & Balance", prix: "87 €", fiche: "coffret-rituel-de-minuit" },
-      { nom: "Nouvelle Aube",     sous: "Peau neuve · Balance",           prix: "82 €", fiche: "coffret-nouvelle-aube" },
-      { nom: "Lumière d'hiver",   sous: "Rituel éclat · Bloom",           prix: "59 €", fiche: "coffret-lumiere-dhiver" },
-      { nom: "Velours d'Hiver",   sous: "Sérums fermeté · Bloom & Balance", prix: "94 €", fiche: "coffret-velours-dhiver" }
-    ]
-  };
-  // ── Bannières d'événement : elles passent EN PREMIER dans la bannière, chacune avec sa photo et son texte,
-  // et s'affichent / disparaissent toutes seules aux dates prévues (heure de Paris).
-  // Tant qu'au moins une est affichée, les photos habituelles de la bannière sont en pause ; elles reviennent seules ensuite.
-  // « etapes » : le texte change tout seul à la date « jusqua » (ex. « dès le 23 novembre » puis « jusqu'au 30 novembre »).
-  var GH = "https://elkhabskincare.github.io/elkhab-site/";
-  var EVENEMENTS = [
-    { nom: "Black Week", debut: "2026-11-22T00:00:00+01:00", fin: "2026-12-01T00:00:00+01:00",
-      photo: GH + "banniere-black-week.jpg", photoTel: GH + "banniere-black-week-tel.jpg",
-      alt: "Coffret soin visage Le Temps Suspendu ELKHA.B, édition des fêtes, dans un décor d'hiver",
-      voileDoux: true, cadrageTel: "50% 0%", surtitreEnHautTel: true,
-      basProduitTel: 1.232,   // téléphone : bas du coffret sur la photo (en largeurs d'écran) → le texte commence juste en dessous, quelle que soit la taille du téléphone
-      texteADroite: true,   // ordinateur : le coffret est à gauche sur la photo, le texte passe à droite (devant la fenêtre)   // téléphone : photo claire, voile léger sous le texte pour garder l'ambiance
-      lien: "https://routines.elkhab.com/?fiche=coffret-temps-suspendu",
-      etapes: [
-        { jusqua: "2026-11-23T00:00:00+01:00", surtitre: "Black Week · Dès le 23 novembre", titre: ["Le Temps", "Suspendu"], texte: "Le coffret Rituel Lift à prix privilège, du 23 au 30 novembre.", texteTel: "À prix privilège, du 23 au 30 novembre.", bouton: "Découvrir le coffret" },
-        { surtitre: "Black Week · Jusqu'au 30 novembre", titre: ["Le Temps", "Suspendu"], texte: "Le coffret Rituel Lift à prix privilège, jusqu'au 30 novembre.", texteTel: "À prix privilège, jusqu'au 30 novembre.", bouton: "Découvrir le coffret" }
-      ] },
-    { nom: "Calendrier des fêtes", debut: "2026-11-22T00:00:00+01:00", fin: "2026-12-25T00:00:00+01:00",
-      photo: GH + "banniere-calendrier.jpg", photoTel: GH + "banniere-calendrier-tel.jpg", cadrageTel: "50% 0%",
-      alt: "Calendrier des fêtes ELKHA.B, une surprise soin à ouvrir chaque jour de décembre",
-      lien: "https://calendrier.elkhab.com/",
-      etapes: [
-        { jusqua: "2026-12-01T00:00:00+01:00", surtitre: "Dès le 1er décembre", titre: ["Calendrier", "des fêtes"], texte: "Une surprise à ouvrir chaque jour, et chaque semaine un coffret de soins à gagner.", bouton: "Je m'inscris" },
-        { surtitre: "Jusqu'au 24 décembre", titre: ["Calendrier", "des fêtes"], texte: "Votre case du jour vous attend, et chaque semaine un coffret de soins à gagner.", bouton: "J'ouvre ma case" }
-      ] }
+  var BASE = 'https://elkhabskincare.github.io/elkhab-site/';
+  // vidéos des collaboratrices (dans l'ordre des vignettes)
+  var VIDEOS = [
+    { v: BASE + 'accueil-video-pauline.mp4', p: BASE + 'accueil-vig-pauline.png', n: 'Pauline', s: 'Lumi-Veil CC Cream SPF 30', b: 'Voir le Lumi-Veil', f: 'lumiveil-cc-cream', u: 'https://visage.elkhab.com/lumiveil-cc-cream' },
+    { v: BASE + 'accueil-video-noemie.mp4', p: BASE + 'accueil-vig-noemie.png', n: 'Noémie', s: 'Ceramide Night Restore', b: 'Voir le Ceramide Night Restore', f: 'ceramide-night-restore', u: 'https://visage.elkhab.com/ceramide-night-restore' },
+    { v: BASE + 'accueil-video-cynthia.mp4', p: BASE + 'accueil-vig-cynthia.png', n: 'Cynthia', s: 'Coffret Velours d’Hiver', b: 'Voir le coffret', f: 'coffret-velours-dhiver', u: 'https://routines.elkhab.com/?fiche=coffret-velours-dhiver' }
   ];
-
   // ── NE RIEN MODIFIER EN DESSOUS ──────────────────────────────────────
-  var F = REGLAGES.fondSite, FR = '245,244,240';
-  var CSS = ""
-  + "#eb-acc{font-family:'Montserrat',sans-serif;color:#111;text-align:center;width:100%;-webkit-tap-highlight-color:transparent}"
-  + "html,body{overflow-x:clip}"
-  // la page reste cachée le temps que sa mise en forme arrive (pas de grandes photos en vrac au chargement)
-  + "html #eb-acc.eba-pret,html #eb-acc.eba-pret>*{opacity:1;animation:none;transition:opacity .3s ease}html .eb-acc-suite{display:none}"
-  + "#eb-acc *{box-sizing:border-box}#eb-acc a{color:inherit;text-decoration:none}"
-  + "#eb-acc h1,#eb-acc h2,#eb-acc h3,#eb-acc p{margin:0;font-family:'Montserrat',sans-serif}"
-  // ── 1. Bannière : photos en fondu, texte à gauche sur un voile du fond du site
-  + ".eba-ban{position:relative;height:clamp(600px,100svh,860px);overflow:hidden;background:" + F + "}"
-  + ".eba-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity " + REGLAGES.dureeFondu + "s ease}"
-  + ".eba-slides img.on{opacity:1}"
-  // bannières d'événement : un texte par photo, en fondu avec elle ; le texte habituel (titre lu par Google) reste dans la page sans s'afficher
-  + ".eba-ev{opacity:0;visibility:hidden;transition:opacity " + REGLAGES.sortieTexte + "s ease,visibility 0s linear " + REGLAGES.sortieTexte + "s}"
-  + ".eba-ev.on{opacity:1;visibility:visible;transition:opacity " + REGLAGES.entreeTexte + "s ease " + (REGLAGES.sortieTexte + .05) + "s,visibility 0s linear " + (REGLAGES.sortieTexte + .05) + "s}"
-  + "#eb-acc .eba-ev a.eba-btn{display:inline-block;color:" + F + "}"
-  + ".eba-ban:after{transition:opacity " + REGLAGES.dureeFondu + "s ease}.eba-ban.eba-doux:after{opacity:.45}"
-  + ".eba-ev .eba-tc{display:none}"
-  + "#eb-acc .eba-ev .eba-bk{font-weight:600;color:#111}"
-  // ordinateur : bannière dont le texte est à droite (voile et petits traits passent à droite)
-  + "@media (min-width:700px){.eba-ev.eba-adroite{left:auto;right:0;padding:" + REGLAGES.espaceMenu + "px 6% 0 4%}"
-  + ".eba-ban:after{transition:opacity " + REGLAGES.dureeFondu + "s ease,left 0s,right 0s}.eba-ban.eba-droite:after{left:auto;right:0;background:linear-gradient(270deg,rgba(" + FR + ",.8) 0%,rgba(" + FR + ",.62) 40%,rgba(" + FR + ",.22) 74%,rgba(" + FR + ",0) 100%)}"
-  + ".eba-ban.eba-droite .eba-pts{left:auto;right:0;padding-left:0;padding-right:2%}}"
-  + ".eba-hab{opacity:0;visibility:hidden;transition:opacity " + REGLAGES.sortieTexte + "s ease,visibility 0s linear " + REGLAGES.sortieTexte + "s}.eba-hab.on{opacity:1;visibility:visible;transition:opacity " + REGLAGES.entreeTexte + "s ease " + (REGLAGES.sortieTexte + .05) + "s,visibility 0s linear " + (REGLAGES.sortieTexte + .05) + "s}"
-  + ".eba-cache{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}"
-  + ".eba-ban:after{content:'';position:absolute;z-index:1;top:0;bottom:0;left:0;width:56%;background:linear-gradient(90deg,rgba(" + FR + ",.8) 0%,rgba(" + FR + ",.62) 40%,rgba(" + FR + ",.22) 74%,rgba(" + FR + ",0) 100%);pointer-events:none}"
-  + ".eba-ban:before{content:'';position:absolute;z-index:1;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,rgba(" + FR + ",.4),rgba(" + FR + ",0));pointer-events:none}"
-  + ".eba-bt{position:absolute;z-index:2;left:0;top:0;bottom:0;width:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:" + REGLAGES.espaceMenu + "px 4% 0 6%}"
-  + "#eb-acc .eba-bk{display:block;font-size:11px;letter-spacing:.5em;font-weight:500;color:#2a2723;margin:0 0 18px;padding-left:.5em;text-transform:uppercase;line-height:1.4}"
-  + "#eb-acc .eba-bn{display:block;font-size:46px;letter-spacing:.34em;font-weight:400;line-height:1.25;padding-left:.34em;color:#000;text-transform:uppercase}"
-  + ".eba-nw{white-space:nowrap}"
-  + ".eba-bg{display:block;width:120px;height:2px;margin:24px auto 0;background:linear-gradient(90deg,#fbfaf7,#e9e3d9 55%,#8f8676)}"
-  + "#eb-acc .eba-bm{font-size:15px;font-weight:400;line-height:1.65;color:#1f1d1a;max-width:420px;margin:24px auto 0}"
-  + ".eba-btn{margin-top:34px;background:#111;color:" + F + ";border:0;font-family:'Montserrat',sans-serif;font-size:10.5px;letter-spacing:.24em;font-weight:600;text-transform:uppercase;padding:17px 30px;cursor:pointer;transition:background .3s ease}"
-  + ".eba-btn:hover{background:#3a3631}"
-  // petits traits : la photo affichée
-  + ".eba-pts{position:absolute;z-index:2;left:0;width:50%;bottom:34px;display:flex;gap:8px;justify-content:center;padding-left:2%}"
-  + ".eba-pts i{display:block;width:26px;height:2px;background:rgba(17,17,17,.18);overflow:hidden;cursor:pointer;position:relative}"
-  + ".eba-pts i:after{content:'';position:absolute;inset:0;background:#111;transform:scaleX(0);transform-origin:left}"
-  + ".eba-pts i.on:after{animation:ebaTrait var(--eba-d," + REGLAGES.dureePhoto + "s) linear forwards}"
-  + ".eba-pts i.vu:after{transform:scaleX(1)}"
-  + "@keyframes ebaTrait{to{transform:scaleX(1)}}"
-  // ── 2. Les deux univers
-  + ".eba-sec{padding:96px 22px 0;max-width:1180px;margin:0 auto}"
-  + "#eb-acc .eba-k{font-size:10px;letter-spacing:.42em;font-weight:500;color:#2a2723;text-transform:uppercase;margin:0 0 14px;padding-left:.42em}"
-  + "#eb-acc .eba-t{font-size:36px;letter-spacing:.6px;font-weight:800;text-transform:uppercase;padding-left:.6px;line-height:1.125;color:#000}"
-  + "#eb-acc.eba-avec-fetes #eba-univers .eba-t,#eb-acc #eba-besoins .eba-t,#eb-acc #eba-avis .eba-t,#eb-acc #eba-histoire .eba-t{font-size:32px;letter-spacing:2px;font-weight:600;line-height:1.15;color:#111}#eb-acc.eba-avec-fetes #eba-univers .eba-t,#eb-acc #eba-besoins .eba-t,#eb-acc #eba-avis .eba-t{padding-left:2px}"
-  + ".eba-g{display:block;width:84px;height:2px;margin:18px auto 0;background:linear-gradient(90deg,#fbfaf7,#e9e3d9 55%,#8f8676)}"
-  + ".eba-gam{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1000px;margin:40px auto 0}"
-  + ".eba-gc{display:flex;flex-direction:column;cursor:pointer}"
-  + ".eba-ph{display:block;aspect-ratio:1 / 1;overflow:hidden;background:#ece8e1}"
-  + ".eba-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}"
-  + ".eba-gc:hover .eba-ph img{transform:scale(1.035)}"
-  + ".eba-bd{flex:1;display:flex;flex-direction:column;align-items:center;padding:28px 22px 30px}"
-  + ".eba-bloom .eba-bd{background:linear-gradient(180deg,#f7ede6,#eedcd2)}"
-  + ".eba-balance .eba-bd{background:linear-gradient(180deg,#eff0e2,#e1e5c9)}"
-  + "#eb-acc .eba-nm{font-size:22px;letter-spacing:.34em;padding-left:.34em;font-weight:400;text-transform:uppercase;color:#000}"
-  + ".eba-ln{display:block;width:56px;height:2px;margin:14px auto}"
-  + ".eba-bloom .eba-ln{background:linear-gradient(90deg,#efe5da,#e6cbbd,#d39b82,#eb895e,#6d222a)}"
-  + ".eba-balance .eba-ln{background:linear-gradient(90deg,#ebecdb,#d9ddb7,#c3cc8f,#a6b965,#85a33a)}"
-  + ".eba-p{display:block;font-size:13.5px;font-weight:400;line-height:1.65;color:#2a2723;max-width:340px;margin:0 0 18px}"
-  + ".eba-lien{display:inline-block;margin-top:auto;font-size:10px;letter-spacing:.24em;font-weight:600;text-transform:uppercase;border-bottom:1px solid #111;padding-bottom:4px}"
-  // ── 3. À la une : la nouveauté mise en avant
-  + ".eba-une{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;max-width:960px;margin:40px auto 0;text-align:left}"
-  + ".eba-uph{display:block;position:relative;aspect-ratio:1 / 1;overflow:hidden}"
-  + ".eba-uph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform 1.2s ease}"
-  + ".eba-une:hover .eba-uph img{transform:scale(1.025)}"
-  + ".eba-utx{display:flex;flex-direction:column;justify-content:center;padding:44px 52px;background:linear-gradient(180deg,#eff0e2,#e1e5c9)}"
-  + ".eba-ug{font-size:9px;letter-spacing:.3em;font-weight:600;text-transform:uppercase;color:#5d7046}"
-  + "#eb-acc .eba-un{font-size:24px;letter-spacing:.2em;font-weight:400;text-transform:uppercase;color:#000;margin:12px 0 10px;line-height:1.3}"
-  + ".eba-ua{font-size:12px;font-weight:500;color:#2a2723;line-height:1.55}"
-  + ".eba-up{font-size:13.5px;font-weight:400;line-height:1.75;color:#2a2723;margin:18px 0 0}"
-  + ".eba-uprix{font-size:13px;font-weight:500;margin:20px 0 0}"
-  + ".eba-ubtn{align-self:flex-start;margin-top:26px}"
-  // photo de la une : angles droits, comme le reste de l'accueil (9 déc. 2026)
-  // À la une datée (data-des / data-jusqua dans l'embed) : nouveauté Bloom (Lumi-Glow PDRN, 1er déc. 2026)
-  + "@media (min-width:700px){.eba-lg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.eba-lg .eba-uph{aspect-ratio:auto;min-height:100%}}"
-  + ".eba-lg .eba-utx{background:linear-gradient(180deg,#f7ece8,#ecd3cc)}.eba-lg .eba-ug{color:#7d1f2b}"
-  + "#eb-acc [hidden]{display:none !important}.eba-lg:hover .eba-uph img{transform:none}"
-  + ".eba-up2{margin-top:10px}.eba-uos{font-size:10px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;color:#7d1f2b;margin:14px 0 0}"
-  + "#eb-acc .eba-lg a.eba-ubtn{color:#f5f4f0;text-decoration:none}"
-  + "@media (max-width:699px){.eba-une{grid-template-columns:1fr;margin-top:30px}.eba-uph{aspect-ratio:1 / 1}.eba-utx{padding:28px 24px 32px;text-align:center;align-items:center}#eb-acc .eba-un{font-size:19px}.eba-up{font-size:12.5px}.eba-ubtn{align-self:center}}"
-  // ── 5. Par où commencer : les besoins
-  + "#eb-acc .eba-st2{font-size:13.5px;font-weight:400;line-height:1.7;color:#2a2723;max-width:520px;margin:20px auto 0}"
-  + ".eba-bes{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;max-width:1100px;margin:38px auto 0}"
-  + ".eba-bes a{display:flex;align-items:center;justify-content:center;min-height:118px;padding:20px 12px;background:linear-gradient(90deg,#f8f6f1,#e2d9ca 55%,#c9bca7);background-size:240% 100%;background-position:0 0;font-size:11px;letter-spacing:.18em;line-height:1.55;font-weight:500;text-transform:uppercase;color:#111;transition:background-position .6s ease}"
-  + ".eba-bes a:hover{background-position:100% 0}"
-  + ".eba-tout{display:inline-block;margin-top:30px;font-size:10px;letter-spacing:.24em;font-weight:600;text-transform:uppercase;border-bottom:1px solid #111;padding-bottom:4px}"
-  // ── 6. Les soins phares : à l'échelle réelle, posés sur la même ligne
-  + ".eba-rang{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4 * 22px) / 5);gap:22px;max-width:1120px;margin:34px auto 0;padding:6px 14px 22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}"
-  + ".eba-rang::-webkit-scrollbar{display:none}"
-  + ".eba-pc{display:block;scroll-snap-align:start;text-align:center;color:#111}"
-  + ".eba-pph{display:block;position:relative;aspect-ratio:3 / 4;overflow:hidden;max-width:300px;margin:0 auto;border-radius:12px;background:#f5f4f0;border:1px solid #fff;box-shadow:0 6px 18px rgba(40,25,20,.10);transition:transform .4s ease}"
-  + ".eba-pph img{color:transparent;display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0}"
-  + ".eba-pph img.pret{opacity:1}"
-  + ".eba-pph img.brut{opacity:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}"
-  + ".eba-pc:hover .eba-pph{transform:translateY(-3px)}"
-  + ".eba-pg{font-size:8.5px;letter-spacing:.28em;font-weight:600;margin:10px 0 6px;text-transform:uppercase}"
-  + ".eba-pg.bloom{color:#c58b74}.eba-pg.balance{color:#7d8f66}"
-  + "#eb-acc .eba-pn{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 6px;line-height:1.35}"
-  + ".eba-pa{display:block;font-size:11px;font-weight:400;color:#2a2723;margin:0 0 6px;line-height:1.5}"
-  + ".eba-pp{display:block;font-size:11px;font-weight:400}"
-  // ── 7. Les routines
-  + ".eba-rout{grid-auto-columns:calc((100% - 2 * 22px) / 3.25)}"
-  + ".eba-rc{display:flex;flex-direction:column;scroll-snap-align:start;text-align:center;color:#111;border:1px solid #e3dccf;background:#f7f5f1}"
-  + ".eba-rph{display:block;aspect-ratio:4 / 4.4;overflow:hidden}"
-  + ".eba-rph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 72%;transition:transform 1.2s ease}"
-  + ".eba-rc:hover .eba-rph img{transform:scale(1.03)}"
-  + ".eba-rbd{display:flex;flex-direction:column;align-items:center;flex:1;padding:4px 18px 24px}"
-  + ".eba-rln{display:block;width:44px;height:2px;margin:12px auto 0}"
-  + ".eba-rc.bloom .eba-rln{background:linear-gradient(90deg,#efe5da,#e6cbbd,#d39b82,#eb895e,#6d222a)}.eba-rc.balance .eba-rln{background:linear-gradient(90deg,#ebecdb,#d9ddb7,#c3cc8f,#a6b965,#85a33a)}"
-  + ".eba-rc .eba-pp{margin-top:auto;padding-top:8px;font-size:12px;font-weight:500}"
-  + ".eba-fl{display:flex;justify-content:center;gap:10px;margin-top:22px}"
-  + ".eba-fl button{width:38px;height:38px;border:1px solid #cfc6b8;background:transparent;font-size:16px;line-height:1;cursor:pointer;color:#111;font-family:'Montserrat',sans-serif}"
-  + ".eba-fl button:disabled{opacity:.3;cursor:default}"
-  + "@media (max-width:899px){.eba-bes{grid-template-columns:repeat(3,1fr)}}"
-  + "@media (max-width:699px){.eba-bes{grid-template-columns:1fr 1fr;gap:8px;margin-top:28px}.eba-bes a{min-height:86px;font-size:10px;letter-spacing:.14em;padding:16px 8px}"
-  +   ".eba-rang{grid-auto-columns:44%;gap:10px;margin:22px -16px 0;padding:6px 16px 22px;scroll-padding:0 16px}"
-  +   ".eba-rout{grid-auto-columns:76%}.eba-fl{display:none}}"
-  // ── 8. Elles ont choisi ELKHA.B : photos des clientes, toutes au même cadrage
-  + ".eba-ugc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1120px;margin:40px auto 0}"
-  + ".eba-uc{display:block;position:relative;aspect-ratio:9 / 16;overflow:hidden;background:#ece8e1}"
-  + ".eba-uc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 0}"
-  // ── 9. L'histoire
-  + ".eba-hi{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;max-width:1080px;margin:0 auto;text-align:left}"
-  + ".eba-hph{display:block;aspect-ratio:4 / 5;overflow:hidden}.eba-hph img{display:block;width:100%;height:100%;object-fit:cover}"
-  + "#eb-acc .eba-tg{padding:0}.eba-gg{margin:18px 0 0}"
-  + "#eb-acc .eba-htx .eba-k{padding:0}"
-  + "#eb-acc .eba-hp{font-size:14px;font-weight:400;line-height:1.8;color:#2a2723;margin:20px 0 0;max-width:460px}"
-  // ── 10. La philosophie
-  + ".eba-eng{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin:34px 0 0;padding:26px 18px;background:linear-gradient(90deg,#f8f6f1,#e2d9ca 55%,#c9bca7);font-size:10.5px;letter-spacing:.3em;font-weight:500;text-transform:uppercase;color:#111}"
-  + ".eba-eng span+span:before{content:'·';margin-right:22px;color:#8f8676}"
-  // ── 11. Le Journal : les cartes du nouveau Journal (beige, monogramme embossé)
-  + ".eba-jr{grid-auto-columns:calc((100% - 2 * 22px) / 3)}"
-  + ".eba-jc{display:flex;flex-direction:column;scroll-snap-align:start;text-align:left;color:#111;background:#ece5db}"
-  + ".eba-jph{display:block;aspect-ratio:4 / 5;overflow:hidden}.eba-jph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}"
-  + ".eba-jc:hover .eba-jph img{transform:scale(1.03)}"
-  + ".eba-jb{position:relative;display:block;flex:1;padding:20px 22px 24px}"
-  + ".eba-jk{display:block;font-size:9px;letter-spacing:.24em;font-weight:600;color:#6f685d;text-transform:uppercase}"
-  + "#eb-acc .eba-jt{font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin:9px 0 6px;padding-right:44px}"
-  + ".eba-jq{display:block;font-size:12.5px;font-weight:400;color:#2a2723;line-height:1.6}"
-  + ".eba-mono{position:absolute;top:18px;right:18px;font-size:13px;font-weight:800;letter-spacing:.08em;color:transparent;background-image:linear-gradient(180deg,#fbf9f5,#e9dfd0 55%,#d9cbb6);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(1px 1px 0 rgba(110,85,60,.25)) drop-shadow(-1px -1px 0 rgba(255,255,255,.8))}"
-  + "@media (max-width:699px){.eba-ugc{grid-template-columns:1fr 1fr;gap:8px;margin-top:28px}.eba-hi{grid-template-columns:1fr;gap:28px;text-align:center}.eba-gg{margin:18px auto 0}#eb-acc .eba-hp{font-size:13.5px;margin:18px auto 0}.eba-eng{font-size:9.5px;letter-spacing:.22em;gap:8px 14px}.eba-eng span+span:before{margin-right:14px}.eba-eng span:last-child{flex-basis:100%}.eba-eng span:last-child:before{display:none}.eba-jr{grid-auto-columns:76%}}"
-  // ── 4. Skin ID : la seule bande sombre de la page, avec la carte qui attend son code
-  + ".eba-sid{position:relative;overflow:hidden;margin-top:110px;background:radial-gradient(700px 420px at 92% 10%,rgba(230,203,189,.18),rgba(230,203,189,0) 70%),radial-gradient(700px 420px at 30% 110%,rgba(195,204,143,.13),rgba(195,204,143,0) 70%),#1b1a17;color:" + F + "}"
-  + ".eba-sin{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;max-width:1240px;margin:0 auto;padding:110px 6%;text-align:left}"
-  + "#eb-acc .eba-sid .eba-k{color:#cfc8bb;margin:0 0 22px;padding:0}"
-  + "#eb-acc .eba-sh{font-size:40px;font-weight:300;letter-spacing:.04em;line-height:1.2;color:" + F + "}"
-  + "#eb-acc .eba-sh b{font-weight:600}"
-  + ".eba-sg{display:block;width:84px;height:2px;margin:26px 0 0;background:linear-gradient(90deg,#3a3732,#cfc8bb)}"
-  + "#eb-acc .eba-sp{font-size:14.5px;font-weight:300;line-height:1.75;color:#e6e1d8;max-width:440px;margin:24px 0 0}"
-  + ".eba-sbtn{display:inline-block;margin-top:34px;background:" + F + ";color:#111;border:0;font-family:'Montserrat',sans-serif;font-size:10.5px;letter-spacing:.24em;font-weight:600;text-transform:uppercase;padding:17px 30px;cursor:pointer;transition:background .3s ease}"
-  + ".eba-sbtn:hover{background:#e6e1d8}"
-  + "#eb-acc .eba-sr{font-size:10.5px;font-weight:300;letter-spacing:.06em;color:#a9a294;margin:16px 0 0}"
-  // la carte
-  + ".eba-carte{position:relative;display:block;width:min(470px,100%);aspect-ratio:700 / 442;margin:0 auto;border-radius:18px;overflow:hidden;color:#111;cursor:pointer;background:linear-gradient(135deg,#f6efe9 0%,#efe9df 50%,#e3e8da 100%);box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.25) inset;transform:rotate(-4deg);transform:rotate(-4deg);transition:box-shadow .4s ease}"
-  + ".eba-carte:hover{box-shadow:0 36px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.3) inset}"
-  + "@keyframes ebaFlotte{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-8px)}}"
-  + ".eba-carte:before{content:'';position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 50% -30%,rgba(140,120,110,0) 0 10px,rgba(140,120,110,.10) 10px 11px);opacity:.6}"
-  + ".eba-carte:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.45) 45%,rgba(255,255,255,0) 60%);transform:translateX(-100%);animation:ebaReflet 7s ease-in-out infinite}"
-  + "@keyframes ebaReflet{0%,60%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}"
-  + ".eba-csk{position:absolute;left:7%;top:12%;font-size:clamp(20px,3vw,38px);line-height:1.02;font-weight:300}"
-  + ".eba-csk b{display:block;font-weight:800;font-size:1.55em;letter-spacing:-.02em}"
-  + ".eba-ct{position:absolute;left:34%;top:20%;font-size:clamp(7px,.8vw,11px);letter-spacing:.3em;font-weight:600;color:#7a746a}"
-  + ".eba-cc{position:absolute;left:34%;top:30%;font-size:clamp(28px,3.7vw,52px);font-weight:800;letter-spacing:.02em;color:#1a1916;white-space:nowrap;transition:opacity .35s ease}"
-  + ".eba-cc i{font-style:normal;color:#c9c1b3}"
-  + ".eba-cf{position:absolute;left:34%;top:56%;font-size:clamp(9px,1.05vw,15px);letter-spacing:.3em;font-weight:600}"
-  + ".eba-cl{position:absolute;left:7%;bottom:11%;font-size:clamp(7px,.75vw,10.5px);letter-spacing:.24em;font-weight:600;color:#9b4a46}"
-  + ".eba-cl:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#c9a39b;margin-right:10px;box-shadow:0 0 0 4px rgba(201,163,155,.3)}"
-  + "@keyframes ebaPouls{50%{box-shadow:0 0 0 7px rgba(201,163,155,.05)}}"
-  + ".eba-cv{position:absolute;right:3%;top:6%;bottom:6%;writing-mode:vertical-rl;font-size:clamp(30px,4.2vw,58px);font-weight:800;letter-spacing:.06em;color:rgba(255,255,255,.55);text-shadow:0 1px 0 rgba(0,0,0,.06)}"
-  + "@media (max-width:699px){.eba-sid{margin-top:84px}.eba-sin{grid-template-columns:1fr;padding:64px 26px 70px;gap:44px;text-align:center}.eba-sg{margin:22px auto 0}#eb-acc .eba-sp{margin:20px auto 0;font-size:13.5px}#eb-acc .eba-sh{font-size:28px}.eba-carte{width:92%}.eba-csk{font-size:7vw}.eba-ct{font-size:2vw}.eba-cc{font-size:9vw}.eba-cf{font-size:2.6vw}.eba-cl{font-size:2vw}.eba-cv{font-size:10vw}}"
 
-  // essais de fond pour la bande Skin ID (fond clair : textes foncés, carte avec une ombre douce, sans reflet)
-  + ".eba-sid.v-clair .eba-carte:after{display:none}"
-  + ".eba-sid.v-clair .eba-carte{box-shadow:0 26px 50px rgba(90,70,50,.18),0 0 0 1px rgba(255,255,255,.6) inset}"
-  + "#eb-acc .eba-sid.v-clair .eba-k{color:#5f5a53}#eb-acc .eba-sid.v-clair .eba-sh{color:#111}#eb-acc .eba-sid.v-clair .eba-sp{color:#2a2723;font-weight:400}#eb-acc .eba-sid.v-clair .eba-sr{color:#7a746a}"
-  + ".eba-sid.v-clair .eba-sg{background:linear-gradient(90deg,#fbfaf7,#e9e3d9 55%,#8f8676)}"
-  + ".eba-sid.v-clair .eba-sbtn{background:#111;color:" + F + "}.eba-sid.v-clair .eba-sbtn:hover{background:#3a3631}"
-  + ".eba-sid.v-beige{background:linear-gradient(90deg,#f8f6f1,#e2d9ca 55%,#c9bca7)}"
-  + ".eba-sid.v-peau{background:radial-gradient(700px 460px at 90% 0%,rgba(230,203,189,.55),rgba(230,203,189,0) 70%),radial-gradient(700px 460px at 10% 100%,rgba(195,204,143,.32),rgba(195,204,143,0) 70%),linear-gradient(135deg,#f6efe9,#efe9df 55%,#ebeee2)}"
-  + ".eba-sid.v-taupe{background:radial-gradient(700px 420px at 92% 10%,rgba(246,239,233,.25),rgba(246,239,233,0) 70%),linear-gradient(135deg,#b9ab9a,#a39482)}"
-  + ".eba-sid.v-taupe .eba-carte:after{display:none}#eb-acc .eba-sid.v-taupe .eba-k{color:#f1ebe2}#eb-acc .eba-sid.v-taupe .eba-sp{color:#fbf8f3;font-weight:400}#eb-acc .eba-sid.v-taupe .eba-sr{color:#efe8de}"
-  + ".eba-sid.v-taupe .eba-carte{box-shadow:0 26px 50px rgba(60,45,30,.28)}"
-  + "@media (prefers-reduced-motion:reduce){.eba-carte,.eba-carte:after,.eba-cl:before{animation:none}}"
-  // apparition douce des blocs quand on descend
-  + ".eba-entre{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}.eba-entre.vu{opacity:1;transform:none}"
-  // ── Les coffrets des fêtes
-  + ".eba-fetes .eba-fph{display:block;margin:40px auto 0;aspect-ratio:1672 / 941;overflow:hidden;background:#efe6dc}"
-  + ".eba-fetes .eba-fph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s ease}"
-  + ".eba-fetes .eba-fph:hover img{transform:scale(1.02)}"
-  + ".eba-f4{display:grid;grid-template-columns:repeat(var(--eba-n,4),1fr);border-left:1px solid #e3dccf}"
-  + ".eba-f4 a{display:block;padding:20px 10px 22px;border-right:1px solid #e3dccf;border-bottom:1px solid #e3dccf;transition:background .3s ease}"
-  + ".eba-f4 a:hover{background:#efe9df}"
-  + "#eb-acc .eba-f4 h3{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;line-height:1.4}"
-  + ".eba-f4 span{display:block;font-size:11px;color:#4a453e;margin-top:6px;line-height:1.4}"
-  + ".eba-f4 b{display:block;font-size:12px;font-weight:500;margin-top:8px}"
-  + ".eba-f4 .eba-bw{display:block;font-style:normal;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;color:#9A7B4F;margin-top:5px;line-height:1.5}"
-  + "#eb-acc .eba-fetes .eba-btn{display:inline-block;margin-top:34px;color:#f5f4f0}"
-  // ── Téléphone
-  + "@media (max-width:699px){"
-  +   ".eba-ban{height:calc(100svh - 0px);min-height:640px;max-height:900px}"
-  +   ".eba-ban:after{top:auto;right:0;width:auto;height:52%;background:linear-gradient(180deg,rgba(" + FR + ",0) 0%,rgba(" + FR + ",.4) 32%,rgba(" + FR + ",.8) 62%,rgba(" + FR + ",.94) 86%," + F + " 100%)}"
-  +   ".eba-bt{top:auto;bottom:70px;width:auto;right:0;padding:0 28px;justify-content:flex-end}"
-  +   "#eb-acc .eba-bk{font-size:9px;letter-spacing:.42em;padding-left:.42em;margin:0 0 12px}"
-  +   "#eb-acc .eba-bn{font-size:25px;letter-spacing:.26em;padding-left:.26em;line-height:1.3}"
-  +   ".eba-bg{width:84px;margin:16px auto 0}"
-  +   "#eb-acc .eba-bm{font-size:13.5px;max-width:300px;margin:16px auto 0}"
-  +   ".eba-btn{margin-top:24px;padding:15px 22px;font-size:9.5px;letter-spacing:.2em}"
-  +   ".eba-pts{width:auto;right:0;bottom:30px;padding:0}"
-  +   ".eba-ban.eba-doux:after{opacity:.5}"
-  // téléphone : textes des bannières d'événement plus marqués ; surtitre au-dessus du produit si demandé
-  +   ".eba-ev .eba-pc{display:none}.eba-ev .eba-tc{display:inline}"
-  // petits téléphones : la bannière garde au moins 760 px de haut, pour que le texte passe sous le produit
-  +   ".eba-ban.eba-evts{min-height:var(--eba-min,760px)}"
-  +   "#eb-acc .eba-ev .eba-bn{font-weight:500}#eb-acc .eba-ev .eba-bk{font-size:10px;font-weight:600;letter-spacing:.32em;color:#111}"
-  +   ".eba-ev.eba-haut{top:var(--eba-sous,0px);bottom:auto;justify-content:flex-start;padding-top:0}"
-  +   "#eb-acc .eba-ev.eba-haut .eba-bk{position:absolute;left:0;right:0;top:calc(" + (REGLAGES.espaceMenu + 22) + "px - var(--eba-sous,0px));margin:0;padding:0 16px 0 calc(16px + .32em)}"
-  +   ".eba-sec{padding:72px 16px 0}"
-  +   "#eb-acc .eba-t{font-size:23.8px}#eb-acc.eba-avec-fetes #eba-univers .eba-t,#eb-acc #eba-besoins .eba-t,#eb-acc #eba-avis .eba-t,#eb-acc #eba-histoire .eba-t{font-size:21px;letter-spacing:1.5px}#eb-acc.eba-avec-fetes #eba-univers .eba-t,#eb-acc #eba-besoins .eba-t,#eb-acc #eba-avis .eba-t{padding-left:1.5px}"
-  +   ".eba-gam{gap:10px;margin-top:30px}"
-  +   ".eba-ph{aspect-ratio:3 / 4}"
-  +   ".eba-bd{padding:20px 10px 22px}"
-  +   "#eb-acc .eba-nm{font-size:15px;letter-spacing:.3em;padding-left:.3em}"
-  +   ".eba-ln{width:44px;margin:11px auto}"
-  +   ".eba-p{font-size:12px;line-height:1.55;margin:0 0 14px}"
-  +   ".eba-lien{font-size:9px;letter-spacing:.2em}"
-  +   ".eba-fetes .eba-fph{margin:26px 0 0}"
-  +   ".eba-f4{grid-template-columns:1fr 1fr}.eba-f4 a:last-child:nth-child(odd){grid-column:1/-1}"
-  +   "#eb-acc .eba-f4 h3{font-size:10px;letter-spacing:.12em}.eba-f4 span{font-size:10px}"
-  +   ".eba-f4 .eba-bw{font-size:8px;letter-spacing:.08em}"
-  +   ".eba-fetes .eba-btn{margin-top:26px}"
-  + "}"
-  + "@media (prefers-reduced-motion:reduce){.eba-slides img{transition:opacity .8s ease;transform:none !important}.eba-entre{opacity:1;transform:none}}";
+  var CSS = ".eba2 *{box-sizing:border-box;margin:0;padding:0}.eba2{background:#f5f4f0;color:#2a2723;font-family:Montserrat,sans-serif}.eba2 .btn{display:inline-block;background:#1d1b19;color:#fff;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;padding:16px 26px}.eba2 section{display:block;padding:44px 22px;text-align:center}.eba2 .hero{padding:0;position:relative}.eba2 .hero h1{font-size:25px;line-height:1.3;font-weight:500;letter-spacing:.02em;margin:10px 0 12px}.eba2 .hero p{font-size:14px;line-height:1.6;color:#5c554d;margin-bottom:20px}.eba2 .stars{color:#a07a4a;letter-spacing:3px;font-size:16px}.eba2 .ved{background:linear-gradient(#f7ece8,#ecd3cc)}.eba2 .ved img{width:100%;max-width:520px;display:block;margin:16px auto 18px}.eba2 .ved p{font-size:14px;line-height:1.6;color:#4d443d;margin:0 auto 14px;max-width:520px}.eba2 .prix{font-size:13px;letter-spacing:.12em;margin:4px 0 18px;font-weight:600}.eba2 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.eba2 .grid a{border:1px solid #cfc6b9;padding:15px 6px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;text-decoration:none;color:#2a2723}.eba2 .skin{background:#1d1b19;color:#f5f4f0;padding:24px 20px;margin-top:6px}.eba2 .skin p{font-size:13px;line-height:1.55;color:#cfc7bd;margin:8px 0 16px}.eba2 .skin .btn{background:#f5f4f0;color:#1d1b19}.eba2 .hist p{font-size:14px;line-height:1.65;color:#4d443d;max-width:560px;margin:0 auto}@media(min-width:900px){.eba2 section{padding:64px 8%}.eba2 .hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center}.eba2 .hero h1{font-size:36px}.eba2 .ved{display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:left;gap:50px}.eba2 .ved img{margin:0}.eba2 .ved p{margin-left:0}.eba2 .grid{grid-template-columns:repeat(6,1fr)}.eba2 .skin{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:30px}}.eba2 .k{font-size:10px;font-weight:500;letter-spacing:4.2px;text-transform:uppercase;color:#2a2723}.eba2 .t{font-size:21px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#111;line-height:1.15;margin:12px 0 0}.eba2 .g{display:block;width:84px;height:2px;margin:16px auto 22px;background:linear-gradient(90deg,#fbfaf7,#e9e3d9 55%,#8f8676)}.eba2 .hero h1{font-size:23px;font-weight:300;letter-spacing:.18em;text-transform:uppercase;line-height:1.25}.eba2 .lienb{display:block;margin-top:16px;font-size:10px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:#111;text-decoration:underline;text-underline-offset:5px}.eba2 .skin{background:linear-gradient(135deg,#f5f4f0,#e6ddcf);color:#2a2723}.eba2 .skin p{color:#4d443d}.eba2 .skin .btn{background:#1d1b19;color:#fff}.eba2 .fetes2 img{width:100%;max-width:760px;display:block;margin:0 auto 16px}@media(min-width:900px){.eba2 .t{font-size:26px}.eba2 .hero h1{font-size:40px}}.eba2 .hero h1{font-size:23px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;line-height:1.2;color:#111}.eba2 .vids{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}.eba2 .vid{position:relative;aspect-ratio:9/16;overflow:hidden;background:#ddd}.eba2 .vid img{width:100%;height:100%;object-fit:cover;display:block}.eba2 .vid:after{content:\"\";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.62))}.eba2 .vid .pl{position:absolute;left:50%;top:44%;width:34px;height:34px;margin:-17px;border-radius:50%;background:rgba(255,255,255,.88)}.eba2 .vid .pl:after{content:\"\";position:absolute;left:13px;top:10px;border-left:11px solid #1d1b19;border-top:7px solid transparent;border-bottom:7px solid transparent}.eba2 .vid .cap{position:absolute;left:8px;right:8px;bottom:9px;z-index:2;color:#fff;text-align:left}.eba2 .vid .cap b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.eba2 .vid .cap span{font-size:9.5px;letter-spacing:.06em;opacity:.9}.eba2 .pay{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}.eba2 .pay span{border:1px solid #cfc6b9;background:#fff;font-size:9.5px;font-weight:600;letter-spacing:.06em;padding:5px 8px;color:#2a2723}.eba2 .secu{font-size:11px;color:#5c554d;margin-top:10px;letter-spacing:.04em}.eba2 .fetes2{padding-left:0;padding-right:0}.eba2 .fetes2 .k,.eba2 .fetes2 .t{padding:0 22px}.eba2 .fetes2 img{max-width:none !important;width:100% !important;margin:0 0 22px !important}.eba2 .suite{display:inline-block;margin-top:14px;font-size:10px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px}.eba2 .faq{max-width:640px;margin:0 auto;text-align:left;border-top:1px solid #d9d1c4}.eba2 .faq details{border-bottom:1px solid #d9d1c4;padding:16px 2px}.eba2 .faq summary{list-style:none;font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:12px;cursor:pointer}.eba2 .faq summary:after{content:\"+\";font-weight:400;font-size:18px;line-height:1}.eba2 .faq details[open] summary:after{content:\"\u2013\"}.eba2 .faq p{font-size:13px;line-height:1.6;color:#4d443d;margin-top:10px}.eba2 .contact{font-size:12.5px;margin-top:22px;color:#4d443d}.eba2 .contact b{color:#111}@media(min-width:900px){.eba2 .hero h1{font-size:34px}.eba2 .vids{max-width:760px;margin:0 auto;gap:16px}.eba2 .vid .cap b{font-size:13px}.eba2 .vid .cap span{font-size:11px}}.eba2 .g{display:block;width:150px;height:1px;margin:0 auto 26px;background:linear-gradient(90deg,transparent,#8f8676 50%,transparent)}.eba2 .t{font-size:23.8px;font-weight:800;letter-spacing:.38px;line-height:1.12;color:#000;margin:0}.eba2 .k{font-size:11px;font-weight:400;letter-spacing:2.2px;text-transform:uppercase;color:#6b5a52;margin:12px 0 26px}.eba2 .hero h1{font-size:25px;font-weight:800;letter-spacing:.38px;line-height:1.15;color:#000;text-transform:uppercase;margin:4px 0 0}.eba2 .hero .k{margin:12px 0 18px}.eba2 .vid .pl{left:auto;right:8px;top:8px;margin:0;width:26px;height:26px;background:rgba(255,255,255,.9)}.eba2 .vid .pl:after{left:10px;top:7px;border-left:8px solid #1d1b19;border-top:6px solid transparent;border-bottom:6px solid transparent}.eba2 .vid .cap span{font-size:9px;line-height:1.3;display:block}.eba2 .ved{padding:0 0 40px}.eba2 .ved>img{width:100%;max-width:none;margin:0;aspect-ratio:1;object-fit:cover}.eba2 .ved>div{padding:30px 22px 0}.eba2 .ved .g{margin-bottom:22px}.eba2 .ved p{margin-bottom:12px}.eba2 .pay{gap:6px;margin-top:18px}.eba2 .ved .pay img{height:24px;width:auto;display:block;margin:0;max-width:none;aspect-ratio:auto;min-height:0}.eba2 .pay span{display:none}@media(min-width:900px){.eba2 .t{font-size:36px;letter-spacing:.6px}.eba2 .hero h1{font-size:38px;letter-spacing:.6px}.eba2 .hero .g{margin-left:0}.eba2 .ved{padding:0;grid-template-columns:1fr 1fr;gap:0;align-items:stretch}.eba2 .ved>img{height:100%;aspect-ratio:auto;min-height:620px}.eba2 .ved>div{padding:56px 8% 56px 7%;align-self:center}.eba2 .ved .g{margin-left:0}.eba2 .pay{justify-content:flex-start}.eba2 .ved .pay img{height:28px}}.eba2 .hero h1{font-size:23px;font-weight:300;letter-spacing:.18em;text-transform:uppercase;line-height:1.25;color:#2a2723}.eba2 .faqs{background:#ece5db}.eba2 .faqs .faq{border-top-color:#cfc5b6}.eba2 .faqs details{border-bottom-color:#cfc5b6}.eba2 .jr2{display:flex;gap:12px;overflow-x:auto;text-align:left;margin-top:4px;padding-bottom:4px}.eba2 .jr2 a{min-width:72%;color:#2a2723;text-decoration:none}.eba2 .jr2 img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;margin-bottom:12px}.eba2 .jr2 i{font-style:normal;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7c746b}.eba2 .jr2 b{display:block;font-size:14px;font-weight:600;line-height:1.35;margin-top:6px}.eba2 .paybas{border-top:1px solid #ddd6cb;padding:22px 16px 6px;text-align:center}.eba2 .paybas .secu{margin:0 0 10px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#2a2723}.eba2 .paybas .pay{margin-top:0;justify-content:center}.eba2 .paybas .pay img{height:22px;width:auto}@media(min-width:900px){.eba2 .hero h1{font-size:40px}.eba2 .jr2{max-width:1080px;margin:4px auto 0;gap:24px}.eba2 .jr2 a{min-width:0;flex:1}.eba2 .paybas .pay img{height:26px}}.eba2 .vid{border-radius:14px;box-shadow:0 6px 16px rgba(42,39,35,.16),0 1px 3px rgba(42,39,35,.10)}.eba2 .hero2{position:relative;padding:0;display:block !important}.eba2 .hero2 .banimg2{width:100%;display:block;aspect-ratio:941/1672;height:auto;object-fit:cover}.eba2 .hero2 .haut{position:absolute;left:0;right:0;top:4.5%;padding:0 22px;text-align:center}.eba2 .hero2 .haut .k{margin:0 0 12px}.eba2 .hero2 h1{font-size:21px;margin:0}.eba2 .hero2 .bas{position:absolute;left:0;right:0;bottom:3.5%;padding:0 26px;text-align:center}.eba2 .hero2 .bas p{font-size:13px;line-height:1.55;color:#4d443d;margin:0 0 16px}@media(min-width:900px){.eba2 .hero2 .banimg2{aspect-ratio:1774/887;max-height:none}.eba2 .hero2 .haut,.eba2 .hero2 .bas{left:52%;right:7%;text-align:left;padding:0}.eba2 .hero2 .haut{top:19%}.eba2 .hero2 .bas{top:57%;bottom:auto}.eba2 .hero2 h1{font-size:36px}.eba2 .hero2 .bas p{font-size:14px;max-width:480px}.eba2 .hero2 .lienb{display:inline-block;margin-left:24px}}.eba2 .hero2 .bas{bottom:3%}.eba2 .hero2 .bas .k{margin:0 0 10px}.eba2 .hero2 h1{font-size:17px;letter-spacing:.16em;line-height:1.35;margin:0 0 18px}.eba2 .hero2 .pord{display:none}.eba2 .hero2 .btn{padding:14px 24px;font-size:11px}.eba2 .hero2 .lienb{margin-top:12px}.eba2 .bande{text-align:center;padding:20px 26px 22px}.eba2 .bande .ptel{font-size:13px;line-height:1.6;color:#5c554d;margin:0 0 14px}.eba2 .bande .liv{font-size:12.5px;font-weight:600;color:#2a2723}.eba2 .bande .lab{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#7c746b;margin-top:9px}.eba2 .bande .lab i{font-style:normal;margin:0 4px}.eba2 .note2{font-size:12px;color:#5c554d;margin:-6px 0 26px}.eba2 .note2 .stars{font-size:13px;margin-right:6px}.eba2 .avis2{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px}.eba2 .avis2 figure{min-width:100%;scroll-snap-align:center;padding:0 10px;margin:0}.eba2 .avis2 .stars{font-size:13px}.eba2 .avis2 blockquote{font-size:17px;line-height:1.55;font-weight:400;color:#2a2723;margin:14px 0 16px;font-style:italic}.eba2 .avis2 figcaption{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7c746b}.eba2 .avis2 figcaption b{color:#2a2723;font-weight:700}.eba2 .avis2 figcaption span{display:block;margin-top:6px;font-size:10px;letter-spacing:.16em;color:#a07a4a;font-weight:600}.eba2 .dots{display:flex;gap:7px;justify-content:center;margin-top:20px}.eba2 .dots i{width:6px;height:6px;border-radius:50%;background:#d6cec2}.eba2 .dots i.on{background:#2a2723}@media(min-width:900px){.eba2 .hero2 .bas{left:52%;right:7%;top:28%;bottom:auto;text-align:left}.eba2 .hero2 .pord{display:block;font-size:14px;line-height:1.6;color:#4d443d;max-width:470px;margin:0 0 22px}.eba2 .hero2 h1{font-size:34px;letter-spacing:.14em;line-height:1.25;margin:0 0 18px}.eba2 .bande{display:flex;justify-content:center;align-items:center;gap:28px;padding:16px}.eba2 .bande .ptel{display:none}.eba2 .bande .lab{margin:0}.eba2 .avis2{overflow:visible;margin:0 auto;max-width:1100px;padding:0;gap:0}.eba2 .avis2 figure{min-width:0;flex:1;padding:0 34px}.eba2 .avis2 figure+figure{border-left:1px solid #ddd6cb}.eba2 .avis2 blockquote{font-size:16px}.eba2 .dots{display:none}}.eba2 .bande .lab{letter-spacing:.14em;font-size:9px}.eba2 .bande .lab i{margin:0 2px}@media(min-width:900px){.eba2 .bande .lab{letter-spacing:.22em;font-size:9.5px}}.eba2 .bande .ol{display:block;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:#a07a4a;margin-bottom:5px}@media(min-width:900px){.eba2 .bande .ol{display:inline;margin:0 12px 0 0}}.eba2 .ved .sig{font-style:italic;color:#2a2723}.eba2 a{color:inherit;text-decoration:none}.eba2 .btn,.eba2 .hero2 .btn{display:inline-block;background:#111;color:#f5f4f0;border:0;font-family:Montserrat,sans-serif;font-size:10.5px;letter-spacing:.24em;font-weight:600;text-transform:uppercase;padding:17px 30px;text-decoration:none;transition:background .3s ease}.eba2 .btn:hover{background:#3a3631}.eba2 .lienb,.eba2 .suite,.eba2 .hero2 .lienb{display:inline-block;font-size:10px;letter-spacing:.24em;font-weight:600;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #111;padding-bottom:4px;color:#111}.eba2 .hero2 .lienb{display:table;margin:18px auto 0}.eba2 .eng2{margin-top:20px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#7c746b}.eba2 .eng2 i{font-style:normal;margin:0 6px}.eba2 .calb{padding-top:0}.eba2 .cal{display:flex;align-items:stretch;gap:22px;max-width:760px;margin:0 auto;background:#ece5db;text-align:left;color:#111}.eba2 .cal img{width:38%;max-width:240px;min-height:100%;object-fit:cover;display:block;flex:none}.eba2 .calt{padding:22px 18px 22px 0;align-self:center}.eba2 .calt .k{margin:0 0 8px}.eba2 .calt h3{font-size:17px;font-weight:800;letter-spacing:.38px;text-transform:uppercase;margin:0 0 10px;line-height:1.15}.eba2 .calt p{font-size:12.5px;line-height:1.55;color:#4d443d;margin:0 0 16px}.eba2 .calt .btn{padding:17px 18px;white-space:nowrap;letter-spacing:.18em}@media(min-width:900px){.eba2 .calt .btn{padding:17px 30px}}@media(min-width:900px){.eba2 .hero2 .lienb{display:inline-block;margin:0 0 0 24px}.eba2 .calt h3{font-size:22px}.eba2 .calt p{font-size:14px}.eba2 .calt{padding:30px 34px 30px 10px}}.eba2 .calb{padding:0 !important}.eba2 .cal{max-width:none;margin:0}@media(min-width:900px){.eba2 .cal img{width:auto;max-width:none;height:420px}.eba2 .calt{padding:30px 8% 30px 4%}}.eba2 .cal .calord{display:none}@media(min-width:900px){.eba2 .cal{position:relative;height:440px;align-items:center}.eba2 .cal .caltel{display:none}.eba2 .cal .calord{display:block;position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;min-height:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%);mask-image:linear-gradient(90deg,transparent,#000 25%)}.eba2 .calt{position:relative;z-index:1;max-width:560px;padding:0 0 0 10%}}.eba2 .regl{display:block;margin-top:12px;font-size:10px;color:#7c746b;text-decoration:underline;text-underline-offset:3px}.eba2 .univ{padding-left:0 !important;padding-right:0 !important;padding-bottom:0 !important}.eba2 .gam2{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:10px}.eba2 .gam2 a{position:relative;display:block;color:#fff;text-decoration:none;overflow:hidden}.eba2 .gam2 img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .8s ease}.eba2 .gam2 a:hover img{transform:scale(1.03)}.eba2 .gtx{position:absolute;left:0;right:0;bottom:0;padding:60px 14px 18px;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.42))}.eba2 .gtx b{display:block;font-size:15px;font-weight:600;letter-spacing:.3em;padding-left:.3em;margin-bottom:6px}.eba2 .gtx span{display:block;font-size:11px;line-height:1.45;opacity:.95}@media(min-width:900px){.eba2 .gam2 img{aspect-ratio:4/5;max-height:760px}.eba2 .gtx{padding:80px 40px 34px}.eba2 .gtx b{font-size:20px}.eba2 .gtx span{font-size:13px}}.eba2 .fetes2 picture img{width:100%;display:block}.eba2 .avs{background:#ece5db}@media(max-width:899px){.eba2 .avis2 blockquote{font-size:14.5px;line-height:1.6;margin:12px 0 14px}.eba2 .avis2 figcaption{font-size:10px}.eba2 .avis2 figcaption span{font-size:9px}.eba2 .note2{font-size:11px}}.eba2 .ved{background:#ece5db !important}.eba2 .sep{display:block;width:150px;height:1px;margin:34px auto 42px;background:linear-gradient(90deg,transparent,#8f8676 50%,transparent)}.eba2 .avs{padding-top:52px !important;padding-bottom:52px !important}.eba2 .vsec{padding-top:56px !important;padding-bottom:8px !important}@media(min-width:900px){.eba2 .sep{margin:48px auto 60px}.eba2 .avs{padding-top:70px !important;padding-bottom:70px !important}.eba2 .vsec{padding-top:76px !important}}.eba2{background:#f5f4f0;color:#2a2723;font-family:Montserrat,sans-serif;text-align:center;line-height:1.4;width:100vw;max-width:none;position:relative;left:50%;margin-left:-50vw !important}.eba2 .suitetxt{display:none}.eba2 .hist.ouvert .suitetxt{display:inline}.eba2 .vid:focus-visible{outline:2px solid #111;outline-offset:3px}.eba2 h1,.eba2 h2,.eba2 h3{font-family:Montserrat,sans-serif}html body .eb-navbar:not(.eb-scrolled):not(.eb-menu-open):not(.ebm-soins-ouvert){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-bottom-color:transparent!important}#wrapper,.site-wrapper{justify-content:flex-start!important}html{overflow-anchor:none}.container-component:has(.eba2){margin:0!important}.container-component:has(.eba2)>.wrapper{width:100%!important;max-width:none!important}.container-component:has(.eba2)>.wrapper>.inner{padding:0!important}.eba2 .avs2{padding-bottom:56px!important}.eba2 .avs2 .kv{font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#6b5a52;margin:0 0 18px}.eba2 .avs2 .vlien{margin-top:22px}.eba2 .avs2 .avis2 blockquote{min-height:0}.eba2 .avs2 .colB{margin-top:42px;padding-top:40px;border-top:1px solid rgba(43,27,23,.14)}.eba2 .avs2 .vids{gap:10px}.eba2 .avs2 .avis2{margin:0;padding:0}.eba2 .avs2 .avis2 figure{padding:0 4px}.eba2 .vid{border-radius:0!important}.eba2 .vid .pl{width:20px!important;height:20px!important;right:7px!important;top:7px!important}.eba2 .vid .pl:after{left:8px!important;top:6px!important;border-left-width:6px!important;border-top-width:4px!important;border-bottom-width:4px!important}@media(min-width:900px){.eba2 .avs2 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;max-width:1200px;margin:0 auto;align-items:center}.eba2 .avs2 .colA{padding:0 56px 0 20px;min-width:0}.eba2 .avs2 .colB{margin:0;padding:0 20px 0 56px;border-top:0;border-left:1px solid rgba(43,27,23,.14)}.eba2 .avs2 .avis2{overflow-x:auto;scroll-snap-type:x mandatory;gap:0}.eba2 .avs2 .avis2 figure{min-width:100%;padding:0 10px;border:0!important}.eba2 .avs2 .dots{display:flex}.eba2 .avs2 .vids{gap:12px}.eba2 .vid .pl{width:22px!important;height:22px!important}}.eba2 .btn.clair{background:#f5f4f0;color:#111;border:1px solid #111;padding:16px 29px}.eba2 .btn.clair:hover{background:#ece5db}.eba2 .hero2 .btn.clair{display:table;margin:12px auto 0;background:rgba(255,255,255,.12);border:1.5px solid #fff;color:#111}.eba2 .hero2 .btn.clair:hover{background:rgba(255,255,255,.35)}@media(min-width:900px){.eba2 .hero2 .btn.clair{display:inline-block;margin:0 0 0 14px}}.eba2 .avs2 .btn.vlien{margin-top:22px}.eba2 .jbtn{margin-top:30px}.eba2 .hist .pt{display:none}.eba2 .hist .trois{display:inline}.eba2 .hist .suite{display:inline;margin:0 0 0 4px;padding:0;border:0;font-size:8.5px;letter-spacing:.18em;font-weight:600;text-transform:uppercase;color:#6b5a52;text-decoration:none;white-space:nowrap;cursor:pointer}.eba2 .hist.ouvert .pt{display:inline}.eba2 .hist.ouvert .trois,.eba2 .hist.ouvert .suite{display:none}.eba2 .avis2{scrollbar-width:none;-ms-overflow-style:none}.eba2 .avis2::-webkit-scrollbar{display:none;width:0;height:0}@media(min-width:900px){.eba2 .fetes2 img{max-width:1136px !important;margin:0 auto 22px !important}.eba2 .gam2{max-width:1000px;margin-left:auto;margin-right:auto;gap:24px}.eba2 .gam2 img{aspect-ratio:1/1;max-height:none}}@media(max-width:899px){.eba2 .hero2 .bas{top:11.5%;bottom:3%;display:flex;flex-direction:column;align-items:center}.eba2 .hero2 .bas .k{margin:0 0 8px}.eba2 .hero2 .bas h1{margin:0}.eba2 .hero2 .bas .btn:not(.clair){margin-top:auto}}@media(min-width:900px){.eba2 .ved{grid-template-columns:40% 60%}.eba2 .ved>img{height:auto;min-height:0;aspect-ratio:1/1;align-self:center}.eba2 .ved>div>*{max-width:560px}}.eba2 .eba2-off{display:none!important}";
+  var LBCSS = ".vid{cursor:pointer}.ebalb{position:fixed;inset:0;z-index:99996;background:rgba(245,244,240,.78);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:90px 20px 40px;font-family:Montserrat,sans-serif}.ebalb.on{display:flex}.ebalb-w{position:relative;border-radius:12px;box-shadow:0 14px 40px rgba(40,25,20,.28),0 2px 8px rgba(40,25,20,.12)}.ebalb-w video{display:block;height:min(62vh,640px);max-width:calc(100vw - 40px);aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#ece5db}.ebalb-bar{position:absolute;left:12px;right:12px;top:10px;height:3px;background:rgba(255,255,255,.35);border-radius:2px}.ebalb-bar i{display:block;width:0;height:100%;background:#fff;border-radius:2px}.ebalb-son{position:absolute;right:10px;top:22px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;cursor:pointer}.ebalb-bas{position:absolute;left:0;right:0;bottom:0;padding:60px 14px 14px;border-radius:0 0 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.45));text-align:center}.ebalb-p{margin:0 0 4px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}.ebalb-s{font-size:10.5px;color:#fff;margin-bottom:12px;text-shadow:0 1px 6px rgba(0,0,0,.45)}.ebalb-btn{display:block;background:#f5f0e8;color:#1d1b19;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:12px;text-decoration:none}.ebalb-close{position:fixed;top:66px;right:21px;z-index:99997;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.12);box-shadow:0 2px 10px rgba(0,0,0,.08);cursor:pointer;display:none}.ebalb.on+.ebalb-close{display:block}.ebalb-close:before,.ebalb-close:after{content:\"\";position:absolute;left:11px;top:18px;width:15px;height:1.5px;background:#1d1b19;transform:rotate(45deg)}.ebalb-close:after{transform:rotate(-45deg)}.ebalb-fl{position:absolute;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.12);cursor:pointer}.ebalb-fl.d{right:-58px}.ebalb-fl.g{left:-58px}.ebalb-fl:after{content:\"\";position:absolute;top:13px;left:12px;width:9px;height:9px;border-right:1.5px solid #1d1b19;border-bottom:1.5px solid #1d1b19;transform:rotate(-45deg)}.ebalb-fl.g:after{left:15px;transform:rotate(135deg)}.ebalb-pts{position:absolute;left:0;right:0;bottom:-24px;display:flex;gap:7px;justify-content:center}.ebalb-pts i{width:6px;height:6px;border-radius:50%;background:#d6cec2}.ebalb-pts i.on{background:#2a2723}@media(max-width:700px){.ebalb-fl{display:none}}";
+  var st = document.createElement('style'); st.id = 'eba2-css'; st.textContent = CSS + LBCSS; document.head.appendChild(st);
 
-  var st = document.createElement('style'); st.id = 'eb-accueil-css'; st.textContent = CSS; document.head.appendChild(st);
-
-  // la page est écrite dans 2 embeds Carrd (un embed est limité en longueur) : on attend les deux
   (function attendre(n){
-    var root = document.getElementById('eb-acc'), suite = document.querySelector('.eb-acc-suite');
-    if(root && (suite || document.readyState === 'complete' || n <= 0)) return demarrer(root);
-    if(n > 0) setTimeout(function(){ attendre(n - 1); }, 100);
-  })(60);
+    var zones = document.querySelectorAll('.eba2');
+    if(zones.length >= 2 || document.readyState === 'complete' || n <= 0) return demarrer();
+    setTimeout(function(){ attendre(n - 1); }, 100);
+  })(40);
 
-  function demarrer(root){
-    if(root.getAttribute('data-pret')) return; root.setAttribute('data-pret', '1');
-    // la suite de la page (2e embed) rejoint la première partie
-    document.querySelectorAll('.eb-acc-suite').forEach(function(su){ while(su.firstChild) root.appendChild(su.firstChild); su.style.display = 'none'; });
-    var tel = window.matchMedia('(max-width:699px)');
-    var ban = root.querySelector('.eba-ban');
-    // les coffrets des fêtes, juste sous la bannière
-    if(REGLAGES.fetes && Date.now() < Date.parse(FETES.fin) && ban && !root.querySelector('.eba-fetes')){
-      root.classList.add('eba-avec-fetes');   // titre « Deux univers » allégé seulement quand les coffrets sont au-dessus
-      var e = function(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
-      // prix promo pendant ses dates (ex. Black Week), prix normal le reste du temps
-      var prixDuJour = function(c){ var p = c.promo, t = Date.now(); return p && t >= Date.parse(p.debut) && t < Date.parse(p.fin) ? p.prix : c.prix; };
-      var hf = '<section class="eba-sec eba-fetes" id="eba-fetes"><p class="eba-k">' + e(FETES.surtitre) + '</p><h2 class="eba-t">' + e(FETES.titre) + '</h2><i class="eba-g"></i>'
-        + '<p class="eba-st2">' + e(FETES.texte) + '</p>'
-        + '<a class="eba-fph" href="' + e(FETES.lien) + '"><picture><source media="(max-width:699px)" srcset="' + e(FETES.photoTel) + '"><img src="' + e(FETES.photo) + '" alt="Coffrets cadeaux soin visage ELKHA.B, édition des fêtes : ' + e(FETES.coffrets.map(function(c){ return c.nom; }).join(', ')) + '" loading="lazy" decoding="async"></picture></a>'
-        + '<div class="eba-f4" style="--eba-n:' + FETES.coffrets.length + '">' + FETES.coffrets.map(function(c){ return '<a href="' + e(FETES.lien + '?fiche=' + c.fiche) + '"><h3>' + e(c.nom) + '</h3><span>' + e(c.sous) + '</span><b>' + e(prixDuJour(c)) + '</b>' + (prixDuJour(c) !== c.prix ? '<em class="eba-bw">Privilège Black\u00A0Week<br>jusqu\'au 30\u00A0novembre</em>' : '') + '</a>'; }).join('') + '</div>'
-        + '<a class="eba-btn" href="' + e(FETES.lien) + '">' + e(FETES.bouton) + '</a></section>';
-      ban.insertAdjacentHTML('afterend', hf);
-    }
-    // cadrage de chaque photo (ordinateur / téléphone), réglé dans l'embed
-    function cadrer(){
-      root.querySelectorAll('img[data-pos]').forEach(function(im){
-        im.style.objectPosition = (tel.matches && im.getAttribute('data-pos-tel')) || im.getAttribute('data-pos');
-      });
-    }
-    root.querySelectorAll('img[data-zoom]').forEach(function(im){ var z = parseFloat(im.getAttribute('data-zoom')) || 1; if(z !== 1) im.style.transform = 'scale(' + z + ')'; });
-    cadrer(); if(tel.addEventListener) tel.addEventListener('change', cadrer);
-    // blocs datés de l'embed : data-des = apparaît à cette date, data-jusqua = disparaît à cette date (heure de Paris)
-    // essai avant la date : ajouter ?date=2026-12-01 à l'adresse de la page
-    var maintenant = Date.now();
-    try { var dEssai = new URL(location.href).searchParams.get('date'); if(dEssai && !isNaN(Date.parse(dEssai + 'T00:00:00+01:00'))) maintenant = Date.parse(dEssai + 'T00:00:00+01:00'); } catch(err){}
-    root.querySelectorAll('[data-des],[data-jusqua]').forEach(function(el){
-      var des = el.getAttribute('data-des'), fin = el.getAttribute('data-jusqua');
-      var visible = (!des || maintenant >= Date.parse(des)) && (!fin || maintenant < Date.parse(fin));
-      if(visible) el.removeAttribute('hidden'); else el.setAttribute('hidden', '');
+  function demarrer(){
+    document.querySelectorAll('.eba2').forEach(function(z){ z.classList.add('pret'); });
+    // sections datées : elles disparaissent seules (calendrier après le 24 décembre, coffrets après le 31)
+    document.querySelectorAll('.eba2 [data-jusqu]').forEach(function(s){
+      var fin = Date.parse(s.getAttribute('data-jusqu')); if(fin && Date.now() >= fin) s.classList.add('eba2-off');
     });
-    // bande Skin ID : fond dégradé beige (choisi le 3 nov.)
-    var bandeSid = root.querySelector('.eba-sid'); if(bandeSid) bandeSid.classList.add('v-clair', 'v-beige');
-    requestAnimationFrame(function(){ root.classList.add('eba-pret'); });
-
-    // ── Bannières d'événement (Black Week, calendrier…) : en premier, chacune avec son texte ; photos habituelles en pause
-    var textes = [];
-    if(ban){
-      var maintenant = Date.now(), actifs = EVENEMENTS.filter(function(v){ return maintenant >= Date.parse(v.debut) && maintenant < Date.parse(v.fin); });
-      var slides = ban.querySelector('.eba-slides'), texteHabituel = ban.querySelector('.eba-bt');
-      if(actifs.length && slides && texteHabituel){
-        var x = function(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
-        // photos habituelles : on garde celles de REGLAGES.photosAvecEvenement (elles passent après les événements), les autres sont en pause pour cette visite
-        var gardees = [].slice.call(slides.children).filter(function(n, k){ var g = REGLAGES.photosAvecEvenement.indexOf(k + 1) >= 0; n.remove(); return g; });
-        texteHabituel.classList.add(gardees.length ? 'eba-hab' : 'eba-cache'); ban.classList.add('eba-evts');
-        actifs.forEach(function(v, k){
-          var et = v.etapes.filter(function(e){ return !e.jusqua || maintenant < Date.parse(e.jusqua); })[0] || v.etapes[v.etapes.length - 1];
-          if(v.voileDoux) slides.setAttribute('data-doux' + k, '1');
-          if(v.texteADroite) slides.setAttribute('data-droite' + k, '1');
-          slides.insertAdjacentHTML('beforeend', '<picture><source media="(max-width:699px)" srcset="' + x(v.photoTel) + '"><img src="' + x(v.photo) + '" alt="' + x(v.alt) + '"' + (v.cadrageTel ? ' data-pos="50% 50%" data-pos-tel="' + x(v.cadrageTel) + '"' : '') + (k ? ' loading="lazy"' : ' fetchpriority="high"') + '></picture>');
-          texteHabituel.insertAdjacentHTML('beforebegin', '<div class="eba-bt eba-ev' + (v.surtitreEnHautTel ? ' eba-haut' : '') + (v.texteADroite ? ' eba-adroite' : '') + '"' + (v.basProduitTel ? ' style="--eba-sous:calc(' + (v.basProduitTel * 100 + 2) + 'vw + 6px)"' : '') + '><p class="eba-titre-ev"><span class="eba-bk">' + x(et.surtitre) + '</span><span class="eba-bn">'
-            + et.titre.map(function(l){ return '<span class="eba-nw">' + x(l) + '</span>'; }).join(' ') + '</span></p><i class="eba-bg"></i>'
-            + '<p class="eba-bm">' + (et.texteTel ? '<span class="eba-pc">' + x(et.texte) + '</span><span class="eba-tc">' + x(et.texteTel) + '</span>' : x(et.texte)) + '</p><a class="eba-btn" href="' + x(v.lien) + '">' + x(et.bouton) + '</a></div>');
-        });
-        gardees.forEach(function(n){ n.classList.remove('on'); slides.appendChild(n); });
-        textes = [].slice.call(ban.querySelectorAll('.eba-ev')).concat(gardees.map(function(){ return texteHabituel; }));
-        // téléphone : la bannière est assez haute pour que le texte passe sous le produit (photo + bloc de texte)
-        var basMax = Math.max.apply(null, actifs.map(function(v){ return v.basProduitTel || 0; }));
-        if(basMax) ban.style.setProperty('--eba-min', 'max(760px, calc(' + (basMax * 100 + 2) + 'vw + 270px))');
-        cadrer();
-      }
-    }
-
-    function slidesDoux(k){ var sl = ban.querySelector('.eba-slides'); return sl && sl.getAttribute('data-doux' + k); }
-    function slidesDroite(k){ var sl = ban.querySelector('.eba-slides'); return sl && sl.getAttribute('data-droite' + k); }
-    // ── Bannière : une photo après l'autre, en fondu
-    if(ban){
-      var photos = [].slice.call(ban.querySelectorAll('.eba-slides img')), pts = ban.querySelector('.eba-pts'), i = 0, minut = null;
-      var nbEv = ban.querySelectorAll('.eba-ev').length;   // les bannières d'événement passent en premier
-      function duree(k){ return k < nbEv ? REGLAGES.dureeEvenement : REGLAGES.dureePhoto; }
-      var traits = photos.map(function(p, k){ var t = document.createElement('i'); t.addEventListener('click', function(){ montrer(k); }); if(pts) pts.appendChild(t); return t; });
-      function montrer(k){
-        i = (k + photos.length) % photos.length;
-        photos.forEach(function(p, n){ p.classList.toggle('on', n === i); });
-        textes.forEach(function(t){ t.classList.remove('on'); }); if(textes[i]) textes[i].classList.add('on');
-        ban.classList.toggle('eba-doux', !!(textes.length && slidesDoux(i)));
-        ban.classList.toggle('eba-droite', !!(textes.length && slidesDroite(i)));
-        traits.forEach(function(t, n){ t.classList.remove('on'); t.classList.toggle('vu', n < i); void t.offsetWidth; });
-        traits[i].style.setProperty('--eba-d', duree(i) + 's'); traits[i].classList.add('on');
-        clearTimeout(minut); minut = setTimeout(function(){ montrer(i + 1); }, duree(i) * 1000);
-      }
-      if(photos.length > 1) montrer(0); else { if(pts) pts.style.display = 'none'; if(photos[0]) photos[0].classList.add('on'); if(textes[0]) textes[0].classList.add('on'); if(textes.length && slidesDoux(0)) ban.classList.add('eba-doux'); if(textes.length && slidesDroite(0)) ban.classList.add('eba-droite'); }
-      // la bannière se met en pause quand on ne la voit plus
-      if('IntersectionObserver' in window){
-        new IntersectionObserver(function(e){ if(e[0].isIntersecting){ if(!minut && photos.length > 1) montrer(i); } else { clearTimeout(minut); minut = null; } }).observe(ban);
-      }
-      var bouton = ban.querySelector('.eba-btn');
-      if(bouton) bouton.addEventListener('click', function(){
-        var cible = document.getElementById('eba-' + bouton.getAttribute('data-vers')); if(!cible) return;
-        window.scrollTo({ top: window.scrollY + cible.getBoundingClientRect().top - REGLAGES.espaceMenu + 10, behavior: 'smooth' });
-      });
-    }
-
-    // ── Soins phares : photos fondues dans le fond du site, à la taille réelle, sur la même ligne
-  function src(u, w){ if(!u) return ''; if(u.indexOf('cdn.shopify.com') < 0) return u; u = u.split('?')[0];   // l'ancien numéro « ?v= » de Shopify est retiré : on reçoit toujours la photo du jour
-    return u + '?width=' + w + '&eb=' + REGLAGES.versionPhotos; }
-  function brute(img){ return (img.getAttribute('data-src') || img.getAttribute('src') || '').replace(/([?&])width=\d+&?/, '$1').replace(/[?&]$/, ''); }
-  var FONDSITE = (function(c){ c = c.replace('#', ''); return [0, 2, 4].map(function(i){ return parseInt(c.substr(i, 2), 16); }); })(REGLAGES.fondSite);
-    var CW = 600, CH = 800, SOL = CH * .93, PXCM = CH * .84 / 16;
-    function couleur(c){ c = (c || '').replace('#', ''); return c.length === 6 ? [0, 2, 4].map(function(i){ return parseInt(c.substr(i, 2), 16); }) : null; }
-    // Modèle du fond (polynôme de degré 3 en x et y, par couleur), mesuré sur les points de fond uniquement
-    function aplanir(p, w, h, FOND){
-      var pas = Math.max(4, Math.round(Math.min(w, h) / 90)), T = [], V = [[], [], []];
-      function termes(u, v){ return [1, u, v, u * u, u * v, v * v, u * u * u, u * u * v, u * v * v, v * v * v]; }
-      for(var y = 0; y < h; y += pas) for(var xx = 0; xx < w; xx += pas){
-        var i = (y * w + xx) * 4;
-        if(Math.max(Math.abs(p[i] - FOND[0]), Math.abs(p[i + 1] - FOND[1]), Math.abs(p[i + 2] - FOND[2])) > 16) continue;   // flacon, ombre : ignorés
-        T.push(termes(xx / w * 2 - 1, y / h * 2 - 1)); V[0].push(p[i]); V[1].push(p[i + 1]); V[2].push(p[i + 2]);
-      }
-      if(T.length < 60) return;
-      var n = 10, coefs = [];
-      for(var c = 0; c < 3; c++){
-        var A = [], k, j, l;
-        for(k = 0; k < n; k++){ A.push(new Array(n + 1).fill(0)); }
-        for(var t = 0; t < T.length; t++){ var r = T[t]; for(k = 0; k < n; k++){ for(j = 0; j < n; j++) A[k][j] += r[k] * r[j]; A[k][n] += r[k] * V[c][t]; } }
-        for(k = 0; k < n; k++) A[k][k] += 1e-6;
-        for(k = 0; k < n; k++){   // élimination de Gauss
-          var piv = k; for(j = k + 1; j < n; j++) if(Math.abs(A[j][k]) > Math.abs(A[piv][k])) piv = j;
-          var tmp = A[k]; A[k] = A[piv]; A[piv] = tmp; if(Math.abs(A[k][k]) < 1e-12) return;
-          for(j = k + 1; j < n; j++){ var f = A[j][k] / A[k][k]; for(l = k; l <= n; l++) A[j][l] -= f * A[k][l]; }
-        }
-        var x0 = new Array(n).fill(0);
-        for(k = n - 1; k >= 0; k--){ var sm = A[k][n]; for(j = k + 1; j < n; j++) sm -= A[k][j] * x0[j]; x0[k] = sm / A[k][k]; }
-        coefs.push(x0);
-      }
-      for(var y2 = 0; y2 < h; y2++){
-        var v2 = y2 / h * 2 - 1;
-        for(var x2 = 0; x2 < w; x2++){
-          var tt = termes(x2 / w * 2 - 1, v2), i2 = (y2 * w + x2) * 4;
-          for(var c2 = 0; c2 < 3; c2++){
-            var fond = 0, cf = coefs[c2]; for(var q = 0; q < n; q++) fond += cf[q] * tt[q];
-            if(fond > 40) p[i2 + c2] = Math.max(0, Math.min(255, p[i2 + c2] * FOND[c2] / fond));
-          }
-        }
-      }
-    }
-    function retravailler(img){
-      var s = { hauteur: parseFloat(img.getAttribute('data-h')) || 0 }, url = src(brute(img), 700), bloom = img.getAttribute('data-g') === 'bloom';
-      var FOND = couleur(img.getAttribute('data-fond')) || FONDSITE;
-      var secours = setTimeout(function(){ img.classList.add('brut'); }, 12000);
-      fetch(url, { mode: 'cors' }).then(function(r){ if(!r.ok) throw 0; return r.blob(); })
-      .then(function(b){ return createImageBitmap(b); })
-      .then(function(bmp){
-        var w = bmp.width, h = bmp.height, c = document.createElement('canvas'); c.width = w; c.height = h;
-        var x = c.getContext('2d'); x.drawImage(bmp, 0, 0);
-        var d = x.getImageData(0, 0, w, h), p = d.data, i, k;
-        // 1. couleur du fond de la photo (bords du haut et des côtés)
-        var ech = [[], [], []];
-        function prendre(px, py){ var j = (py * w + px) * 4; ech[0].push(p[j]); ech[1].push(p[j + 1]); ech[2].push(p[j + 2]); }
-        for(k = 0; k < w; k += 4){ prendre(k, 2); prendre(k, 5); }
-        for(k = 0; k < h / 4; k += 4){ prendre(2, k | 0); prendre(w - 3, k | 0); }
-        var F = ech.map(function(a, n){ a.sort(function(u, v){ return u - v; }); return FOND[n] / (a[a.length >> 1] || 255); });
-        // 2. le fond de la photo devient exactement celui du site
-        for(i = 0; i < p.length; i += 4){ p[i] = Math.min(255, p[i] * F[0]); p[i + 1] = Math.min(255, p[i + 1] * F[1]); p[i + 2] = Math.min(255, p[i + 2] * F[2]); }
-        // 2 bis. fond uniforme : les photos de studio ont souvent un halo plus clair ou un dégradé derrière le flacon.
-        //        On mesure ce fond partout (hors flacon et ombre), on le modélise, puis on le ramène partout au beige exact du site.
-        aplanir(p, w, h, FOND);
-        x.putImageData(d, 0, 0);
-        // 3. repérer le soin (colonnes hautes ; l'ombre au sol, plate, est ignorée)
-        var col = new Uint32Array(w), dif = new Uint8Array(w * h);
-        for(var y = 0; y < h; y++) for(var xx = 0; xx < w; xx++){
-          i = (y * w + xx) * 4;
-          if(Math.max(Math.abs(p[i] - FOND[0]), Math.abs(p[i + 1] - FOND[1]), Math.abs(p[i + 2] - FOND[2])) > 10){ dif[y * w + xx] = 1; col[xx]++; }
-        }
-        var x0 = -1, x1 = -1;
-        // le flacon = les colonnes nettement différentes du fond (une ombre douce n'est pas prise pour le flacon)
-        var fort = new Uint32Array(w);
-        for(var y3 = 0; y3 < h; y3++) for(var x3 = 0; x3 < w; x3++){ i = (y3 * w + x3) * 4; if(Math.max(Math.abs(p[i] - FOND[0]), Math.abs(p[i + 1] - FOND[1]), Math.abs(p[i + 2] - FOND[2])) > 40) fort[x3]++; }
-        for(xx = 0; xx < w; xx++) if(fort[xx] > h * .08){ if(x0 < 0) x0 = xx; x1 = xx; }
-        if(x0 < 0 || x1 - x0 < w * .1){ x0 = x1 = -1; for(xx = 0; xx < w; xx++) if(col[xx] > h * .12){ if(x0 < 0) x0 = xx; x1 = xx; } }
-        var y0 = -1, y1 = -1;
-        if(x0 >= 0 && x1 - x0 > w * .1){
-          var seuil = Math.max(2, (x1 - x0) * .04);
-          for(y = 0; y < h; y++){ var n = 0; for(xx = x0; xx <= x1; xx++) n += dif[y * w + xx]; if(n >= seuil){ if(y0 < 0) y0 = y; y1 = y; } }
-          // le pied du soin = dernière ligne vraiment pleine (le reflet sous le flacon ne compte pas)
-          if(y0 >= 0){
-            var yb = y1, plein = (x1 - x0) * .5;
-            while(yb > y0){ var m = 0; for(xx = x0; xx <= x1; xx++) m += dif[yb * w + xx]; if(m >= plein) break; yb--; }
-            if(y1 - yb > (y1 - y0) * .03) y1 = yb;
-          }
-        }
-        // 4. bords fondus (l'ombre s'efface doucement au lieu d'être coupée)
-        x.globalCompositeOperation = 'destination-in';
-        //    seulement AUTOUR du flacon : le flacon lui-même n'est jamais rendu transparent (pas de halo blanc sur ses bords)
-        var fg = .14, fd = .86, fh = .08, fb = .92;
-        if(x0 >= 0){ var mg = (x1 - x0) * .1 + 4; fg = Math.min(.14, Math.max(0, (x0 - mg) / w)); fd = Math.max(.86, Math.min(1, (x1 + mg) / w)); }
-        if(y0 >= 0){ fh = Math.min(.08, Math.max(0, (y0 - 3) / h)); fb = Math.max(.92, Math.min(1, (y1 + 3) / h)); }
-        // photos Bloom (cadrées serré, fond moins régulier) : bords toujours fondus, comme sur la page Bloom
-        // les ombres touchent parfois le bord de la photo : on fond le plus loin possible, jusqu'au flacon
-        if(true){   // toutes les photos : l'ombre s'efface progressivement jusqu'au flacon, jamais coupée net
-          var mb = x0 >= 0 ? (x1 - x0) * .06 + 4 : 0;
-          fg = x0 >= 0 ? Math.min(.45, Math.max(.02, (x0 - mb) / w)) : .14;
-          fd = x0 >= 0 ? Math.max(.55, Math.min(.98, (x1 + mb) / w)) : .86;
-          fh = y0 >= 0 ? Math.min(.3, Math.max(.02, (y0 - 6) / h)) : .08;
-          fb = y1 >= 0 ? Math.min(1, Math.max((y1 + 3) / h, .9, Math.min(.97, (y1 + (h - y1) * .25) / h))) : .92;
-        }
-        var g = x.createLinearGradient(0, 0, w, 0);
-        g.addColorStop(0, fg > .001 ? 'rgba(0,0,0,0)' : '#000'); g.addColorStop(fg, '#000'); g.addColorStop(fd, '#000'); g.addColorStop(1, fd < .999 ? 'rgba(0,0,0,0)' : '#000');
-        x.fillStyle = g; x.fillRect(0, 0, w, h);
-        g = x.createLinearGradient(0, 0, 0, h);
-        g.addColorStop(0, fh > .001 ? 'rgba(0,0,0,0)' : '#000'); g.addColorStop(fh, '#000'); g.addColorStop(fb, '#000'); g.addColorStop(1, fb < .999 ? 'rgba(0,0,0,0)' : '#000');
-        x.fillStyle = g; x.fillRect(0, 0, w, h);
-        // 5. cadre commun : même échelle (hauteur réelle), même ligne de sol
-        var o = document.createElement('canvas'); o.width = CW; o.height = CH;
-        var ox = o.getContext('2d');   // fond transparent : la photo se fond dans la page
-        var sc, dx, dy;
-        if(y0 >= 0 && s.hauteur && (y1 - y0) > h * .2){
-          sc = s.hauteur * PXCM / (y1 - y0);
-          if((x1 - x0) * sc > CW * .8) sc = CW * .8 / (x1 - x0);
-          dx = CW / 2 - (x0 + x1) / 2 * sc; dy = SOL - y1 * sc;
-        } else { sc = Math.min(CW / w, CH / h); dx = (CW - w * sc) / 2; dy = CH - h * sc; }
-        ox.drawImage(c, dx, dy, w * sc, h * sc);
-        o.toBlob(function(b){
-          clearTimeout(secours);
-          if(!b){ img.classList.add('brut'); return; }
-          img.onload = function(){ img.classList.add('pret'); };
-          img.src = URL.createObjectURL(b);
-        }, 'image/png');
-      })
-      .catch(function(){ clearTimeout(secours); img.classList.add('brut'); });
-    }
-  
-    // photos des soins phares déjà préparées (fond du site, même échelle) : elles s'affichent tout de suite, sans calcul
-    var PRETES = {
-      'file_000000000e1481f585b2ee37b40be0d3.png': 'https://elkhabskincare.github.io/elkhab-site/accueil-phare-radiance-c-serum.webp?v=2',
-      'Lumi-Veil_B2_Flacon.png': 'https://elkhabskincare.github.io/elkhab-site/accueil-phare-lumi-veil-b2.webp?v=2',
-      'file_00000000c27082109ec53e33d47ac1b1.png': 'https://elkhabskincare.github.io/elkhab-site/accueil-phare-luminescence-nuit.webp?v=2',
-      'balance-cellular-reveal-flacon-site-v6.png': 'https://elkhabskincare.github.io/elkhab-site/accueil-phare-cellular-reveal.webp?v=2',
-      'balance-bright-control-flacon-site-v6.png': 'https://elkhabskincare.github.io/elkhab-site/accueil-phare-bright-control.webp?v=2'
-    };
-    root.querySelectorAll('.eba-pph img[data-h]').forEach(function(img){
-      var nom = brute(img).split('/').pop(), prete = PRETES[nom];
-      if(!prete) return retravailler(img);   // une nouvelle photo : préparée sur place, comme avant
-      img.onerror = function(){ img.onerror = null; img.classList.remove('pret'); retravailler(img); };
-      img.loading = 'eager'; img.src = prete; img.classList.add('pret');
+    // histoire : « Lire la suite »
+    document.querySelectorAll('.eba2 .suite').forEach(function(a){
+      a.addEventListener('click', function(e){ e.preventDefault(); var h = a.closest('.hist'); if(h) h.classList.add('ouvert'); });
     });
-    // photos des routines Bloom : nouveaux packagings sur le fond du site (comme les routines Balance)
-    var ROUTINES_PRETES = {
-      'routine-teint-protection-carrousel.png': 'https://elkhabskincare.github.io/elkhab-site/accueil-routine-teint-protection.webp?v=7',
-      'routine-hydratation-v2.png': 'https://elkhabskincare.github.io/elkhab-site/accueil-routine-hydratation.webp?v=7'
-    };
-    root.querySelectorAll('.eba-rc img').forEach(function(img){
-      var ancienne = img.getAttribute('src') || '', prete = ROUTINES_PRETES[brute(img).split('/').pop().split('?')[0]];
-      if(!prete) return;
-      img.onerror = function(){ img.onerror = null; img.src = ancienne; };
-      img.src = prete;
+    // Skin ID : le diagnostic s'ouvre sur place
+    document.addEventListener('click', function(e){
+      var b = e.target.closest && e.target.closest('.eba2-sid'); if(!b) return;
+      if(typeof window.ebDiagOpen === 'function'){ e.preventDefault(); window.ebDiagOpen(); }
     });
-    // flèches des rangées qui défilent (routines sur ordinateur)
-    root.querySelectorAll('.eba-fl').forEach(function(fl){
-      var r = fl.previousElementSibling, g = fl.querySelector('[data-s="-1"]'), d = fl.querySelector('[data-s="1"]');
-      function maj(){ g.disabled = r.scrollLeft < 4; d.disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 4; }
-      [g, d].forEach(function(b){ b.addEventListener('click', function(){ var c = r.querySelector('a'); r.scrollBy({ left: (+b.getAttribute('data-s')) * (c ? c.offsetWidth + 22 : 300), behavior: 'smooth' }); }); });
-      r.addEventListener('scroll', maj, { passive: true }); window.addEventListener('resize', maj); maj();
-    });
-
-    // ── Skin ID : le code de la carte change sans cesse, le vrai reste une surprise pour la fin du diagnostic
-    var cc = root.querySelector('.eba-cc');
-    if(cc){
-      var CODES = ['B<i>·</i>N<i>?</i>', 'BL<i>·</i>N<i>?</i>', 'BA<i>·</i>N<i>?</i>', '<i>?</i><i>·</i>N<i>?</i>'], ic = 0;
-      setInterval(function(){ cc.style.opacity = 0; setTimeout(function(){ ic = (ic + 1) % CODES.length; cc.innerHTML = CODES[ic]; cc.style.opacity = 1; }, 350); }, 2200);
-    }
-
-    // ── Pour Google : la marque et le site (nom, logo, réseaux)
-    try {
-      if(!document.getElementById('eb-acc-ld')){
-        var ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'eb-acc-ld';
-        ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": [
-          { "@type": "Organization", "@id": "https://elkhab.com/#marque", "name": "ELKHA.B", "alternateName": ["Elkhab", "Elkha B", "ELKHAB"], "url": "https://elkhab.com/", "logo": "https://elkhabskincare.github.io/elkhab-site/elkhab-logo.png", "description": "Elkhab (ELKHA.B), marque française de soins visage vegan et naturels pour les peaux sensibles, formulations certifiées COSMOS Natural. Deux gammes : Bloom et Balance.", "sameAs": ["https://www.tiktok.com/@elkha.b", "https://www.instagram.com/elkhab.skincare/"] },
-          { "@type": "WebSite", "name": "ELKHA.B", "alternateName": ["Elkhab", "elkhab.com"], "url": "https://elkhab.com/", "inLanguage": "fr-FR", "publisher": { "@id": "https://elkhab.com/#marque" } }
-        ] });
-        document.head.appendChild(ld);
-      }
-    } catch(err){}
-
-    // (pas d'apparition animée des sections : tout est là dès l'arrivée)
+    // avis : points sous les avis (téléphone)
+    var av = document.querySelector('.eba2 .avis2'), pts = document.querySelectorAll('.eba2 .dots i');
+    if(av) av.addEventListener('scroll', function(){ var k = Math.round(av.scrollLeft / (av.clientWidth || 1)); pts.forEach(function(p, j){ p.classList.toggle('on', j === k); }); }, { passive: true });
+    // un point = un avis (clic sur ordinateur)
+    pts.forEach(function(p, j){ p.style.cursor = 'pointer'; p.addEventListener('click', function(){ if(av) av.scrollTo({ left: j * av.clientWidth, behavior: 'smooth' }); }); });
+    videos();
   }
+
+  // ── Vidéos des collaboratrices : elles s'ouvrent devant la page, comme sur les fiches ──
+  function videos(){
+    var vids = document.querySelectorAll('.eba2 .vid'); if(!vids.length) return;
+    var lb = document.createElement('div'); lb.className = 'ebalb';
+    lb.innerHTML = '<div class="ebalb-w"><video playsinline preload="none"></video><div class="ebalb-bar"><i></i></div><div class="ebalb-son" role="button" aria-label="Activer ou couper le son"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d1b19" stroke-width="1.7"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></div><div class="ebalb-bas"><p class="ebalb-p"></p><div class="ebalb-s"></div><a class="ebalb-btn"></a></div><span class="ebalb-fl g" role="button" aria-label="Vidéo précédente"></span><span class="ebalb-fl d" role="button" aria-label="Vidéo suivante"></span><div class="ebalb-pts">' + VIDEOS.map(function(){ return '<i></i>'; }).join('') + '</div></div>';
+    document.body.appendChild(lb);
+    var cl = document.createElement('span'); cl.className = 'ebalb-close'; cl.setAttribute('role', 'button'); cl.setAttribute('aria-label', 'Fermer'); document.body.appendChild(cl);
+    var v = lb.querySelector('video'), cur = 0;
+    function son(){ var s = lb.querySelector('.ebalb-son'); s.querySelector('.w').style.display = v.muted ? 'none' : ''; s.querySelector('.x').style.display = v.muted ? '' : 'none'; }
+    function show(i){
+      cur = (i + VIDEOS.length) % VIDEOS.length; var d = VIDEOS[cur];
+      v.src = d.v; v.poster = d.p; v.muted = false;
+      var p = v.play(); if(p && p.catch) p.catch(function(){ v.muted = true; v.play(); son(); });
+      lb.querySelector('.ebalb-p').textContent = d.n; lb.querySelector('.ebalb-s').textContent = d.s;
+      var b = lb.querySelector('.ebalb-btn'); b.textContent = d.b; b.href = d.u; b.setAttribute('data-fiche', d.f);
+      lb.querySelectorAll('.ebalb-pts i').forEach(function(x, k){ x.className = k === cur ? 'on' : ''; }); son();
+    }
+    function fermer(){ lb.classList.remove('on'); v.pause(); }
+    vids.forEach(function(e){
+      function ouvrir(){ lb.classList.add('on'); show(+e.getAttribute('data-i')); }
+      e.addEventListener('click', ouvrir);
+      e.addEventListener('keydown', function(k){ if(k.key === 'Enter' || k.key === ' '){ k.preventDefault(); ouvrir(); } });
+    });
+    lb.addEventListener('click', function(e){ if(e.target === lb) fermer(); });
+    cl.addEventListener('click', fermer);
+    lb.querySelector('.ebalb-btn').addEventListener('click', fermer);   // la fiche s'ouvre ensuite sur place
+    lb.querySelector('.ebalb-son').addEventListener('click', function(){ v.muted = !v.muted; son(); });
+    lb.querySelector('.ebalb-fl.g').addEventListener('click', function(){ show(cur - 1); });
+    lb.querySelector('.ebalb-fl.d').addEventListener('click', function(){ show(cur + 1); });
+    v.addEventListener('timeupdate', function(){ lb.querySelector('.ebalb-bar i').style.width = (v.currentTime / (v.duration || 1) * 100) + '%'; });
+    v.addEventListener('ended', function(){ show(cur + 1); });
+    var x0 = null;
+    lb.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function(e){ if(x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if(Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+    document.addEventListener('keydown', function(e){ if(!lb.classList.contains('on')) return; if(e.key === 'Escape') fermer(); if(e.key === 'ArrowRight') show(cur + 1); if(e.key === 'ArrowLeft') show(cur - 1); });
+  }
+
+  // ── Pour Google : la marque et le site (nom, logo, réseaux) ──
+  try {
+    if(!document.getElementById('eb-acc-ld')){
+      var ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'eb-acc-ld';
+      ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": [
+        { "@type": "Organization", "@id": "https://elkhab.com/#marque", "name": "ELKHA.B", "alternateName": ["Elkhab", "Elkha B", "ELKHAB"], "url": "https://elkhab.com/", "logo": BASE + "elkhab-logo.png", "description": "ELKHA.B, jeune marque française de soins visage vegan et naturels, pensés aussi pour les peaux sensibles, formulations certifiées COSMOS Natural. Deux gammes : Bloom et Balance.", "sameAs": ["https://www.tiktok.com/@elkha.b", "https://www.instagram.com/elkhab.skincare/"] },
+        { "@type": "WebSite", "name": "ELKHA.B", "alternateName": ["Elkhab", "elkhab.com"], "url": "https://elkhab.com/", "inLanguage": "fr-FR", "publisher": { "@id": "https://elkhab.com/#marque" } }
+      ] });
+      document.head.appendChild(ld);
+    }
+  } catch(err){}
 })();
 
 // ── Fiches produits : elles s'ouvrent ici même, sur l'accueil ──
-// (avant, le lien passait par le site de la gamme ou des routines, et en fermant la fiche
-//  la cliente restait sur ce site au lieu de revenir à l'accueil)
 (function(){
   if(window.ebAccueilFiches) return; window.ebAccueilFiches = true;
   var BASE = 'https://elkhabskincare.github.io/elkhab-site/';
@@ -615,21 +119,21 @@
       return;
     }
     if(document.querySelector('script[src*="' + FICHIERS[i] + '"]')) return charger(i + 1);
-    // on garde les fiches déjà présentes : le fichier Bloom ne doit jamais effacer celles de Balance
     var avant = window.EB_PRODUITS;
     var s = document.createElement('script'); s.src = BASE + FICHIERS[i];
     s.onload = s.onerror = function(){ var P = window.EB_PRODUITS; if(avant && P && avant !== P){ for(var k in avant){ if(!(k in P)) P[k] = avant[k]; } } charger(i + 1); };
     document.body.appendChild(s);
   }
-  function ficheDe(a){ try { return new URL(a.href, location.href).searchParams.get('fiche'); } catch(e){ return null; } }
-  // écouté sur la fenêtre (avant le panier) : sinon, quand un panier existe, le panier emmenait la cliente sur le site de la gamme
+  function ficheDe(a){
+    var f = a.getAttribute('data-fiche'); if(f) return f;
+    try { return new URL(a.href, location.href).searchParams.get('fiche'); } catch(e){ return null; }
+  }
   window.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href*="fiche="]'); if(!a) return;
-    if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (e.button && e.button !== 0)) return;   // ouverture dans un nouvel onglet : on laisse faire
+    var a = e.target.closest && e.target.closest('a[href*="fiche="], .eba2 a[data-fiche], a.ebalb-btn[data-fiche]'); if(!a) return;
+    if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (e.button && e.button !== 0)) return;
     var id = ficheDe(a); if(!id) return;
-    if(pret){ if(ouvrir(id)) e.preventDefault(); return; }   // produit inconnu : le lien fonctionne comme avant
-    // les fiches finissent d'arriver : la fiche s'ouvre dès qu'elles sont là (au pire, le lien d'origine après 5 s)
-    e.preventDefault(); attente = { id: id, href: a.href };
+    if(pret){ if(ouvrir(id)) { e.preventDefault(); e.stopPropagation(); } return; }
+    e.preventDefault(); e.stopPropagation(); attente = { id: id, href: a.href };
     setTimeout(function(){ if(attente && attente.id === id){ attente = null; location.href = a.href; } }, 5000);
   }, true);
   if(document.readyState === 'complete') charger(0); else window.addEventListener('load', function(){ charger(0); });
