@@ -135,7 +135,7 @@ var CSS = ""
 + ".ebm-soins{position:fixed;left:0;right:0;top:calc(64px + var(--eb-ann,0px));z-index:9998;background:rgba(245,244,240,.88) !important;-webkit-backdrop-filter:blur(16px) saturate(1.1) !important;backdrop-filter:blur(16px) saturate(1.1) !important;border-bottom:0;box-shadow:0 18px 30px rgba(40,30,20,.08);display:none;font-family:'Montserrat',sans-serif}"
 + ".ebm-soins.on{display:block;animation:ebmIn .3s ease}"
 + "@keyframes ebmIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}"
-+ ".ebm-soins-in{max-width:1180px;margin:0 auto;padding:30px 40px 34px;display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:40px}"
++ ".ebm-soins-in{max-width:1180px;margin:0 auto;padding:30px 40px 34px;display:grid;grid-template-columns:.85fr 1fr 1fr 1.1fr;gap:40px}"
 + ".ebm-soins h4{margin:0 0 12px;font-size:9.5px;letter-spacing:.28em;font-weight:600;color:#5f5a53;text-transform:uppercase}"
 + ".ebm-soins a{display:block;font-size:14px;font-weight:300;padding:6px 0;color:#000;text-decoration:none}"
 + ".ebm-soins a:hover{opacity:.6}"
@@ -220,6 +220,8 @@ function construire(){
 
   // ── Panneau « Nos soins » (ordinateur)
   var p=el('div','ebm-soins'); var pin=el('div','ebm-soins-in');
+  var DECOUVRIR=[['Voir tous nos soins',PAGE_SOINS],['Les soins Bloom',LIENS.bloom],['Les soins Balance',LIENS.balance]];
+  var c0=el('div','','<h4>Découvrir</h4>'); DECOUVRIR.forEach(function(x){ c0.appendChild(lien(x[0],x[1])); });
   var c1=el('div','','<h4>Par type de soin</h4>'); PAR_TYPE.forEach(function(x){ c1.appendChild(lien(x[0],x[1])); });
   var c2=el('div','','<h4>Par besoin</h4>'); PAR_BESOIN.forEach(function(x){ c2.appendChild(lien(x[0],x[1])); });
   var c3=el('div','ebm-skin-zone');
@@ -229,7 +231,7 @@ function construire(){
   c3.appendChild(carte);
   var CODES=['<b>BL</b> · N1 · DOUCEUR','<b>BA</b> · N2/3 · RÉGÉNÉRATION','<b>B</b> · N2 · ÉCLAT','<b>BA</b> · N4 · CLARTÉ','<b>BL</b> · N1 · ÉQUILIBRE'], iCode=0, codeEl=carte.querySelector('.ebm-code');
   setInterval(function(){ if(!p.classList.contains('on')) return; codeEl.style.opacity=0; setTimeout(function(){ iCode=(iCode+1)%CODES.length; codeEl.innerHTML=CODES[iCode]; codeEl.style.opacity=1; },400); },2600);
-  [c1,c2,c3].forEach(function(x){ pin.appendChild(x); }); p.appendChild(pin); document.body.appendChild(p);
+  [c0,c1,c2,c3].forEach(function(x){ pin.appendChild(x); }); p.appendChild(pin); document.body.appendChild(p);
 
   // ── Liste du téléphone (remplace l'ancien contenu du menu)
   ov.classList.add('ebm-liste'); ov.innerHTML='';
@@ -245,6 +247,7 @@ function construire(){
   L.appendChild(ligne('Balance',LIENS.balance));
   var ouvre=el('button','ebm-ouvre','<span>Nos soins</span><span class="ebm-fl">+</span>'); ouvre.type='button';
   var sous=el('div','ebm-sous');
+  sous.appendChild(el('div','ebm-k','Découvrir')); DECOUVRIR.forEach(function(x){ sous.appendChild(lien(x[0],x[1])); });
   sous.appendChild(el('div','ebm-k','Par type')); PAR_TYPE.forEach(function(x){ sous.appendChild(lien(x[0],x[1])); });
   sous.appendChild(el('div','ebm-k','Par besoin')); PAR_BESOIN.forEach(function(x){ sous.appendChild(lien(x[0],x[1])); });
   ouvre.addEventListener('click',function(e){ e.stopPropagation(); var o=sous.classList.toggle('ouvert'); ouvre.lastChild.textContent=o?'–':'+'; });
