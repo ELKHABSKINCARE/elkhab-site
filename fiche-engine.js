@@ -1407,7 +1407,7 @@
         // petite ligne sous le bouton : « mention » de la version choisie, sinon le rappel de livraison
         // (pendant une promotion datée, la phrase de la promo remplace « Au lieu de … achetés séparément » : un seul prix barré)
         var avantLivraison = data.prixAvant ? '<span class="eb-fp-eco eb-fp-bw">' + esc((data.promo && data.promo.texte) || '') + '</span>' : prixSepares(data);
-        h += '<p class="eb-fp-ship">' + (variantes.length && variantes[dep].mention ? esc(variantes[dep].mention) : avantLivraison + 'Livraison offerte dès 65€ d\'achat') + '</p>';
+        h += '<p class="eb-fp-ship">' + (variantes.length && variantes[dep].mention ? esc(variantes[dep].mention) : avantLivraison + 'Livraison offerte') + '</p>';
         h += '<p class="eb-fp-rass">Expédié sous 48 h · Paiement sécurisé</p>';
         h += clipsHTML(id);
       }
@@ -1531,7 +1531,7 @@
       var ids = a.soins.map(function(id){ var f = window.EB_PRODUITS[id]; return f && f.variantId; }).filter(Boolean);
       if(ids.length === a.soins.length){
         h += '<button type="button" class="eb-fp-buy eb-fp-accord-buy eb-fp-duo-buy" data-variant-ids="' + esc(ids.join(',')) + '">Ajouter les deux au panier' + (a.prix ? ' <span class="eb-produit-add-price">— ' + esc(a.prix) + '</span>' : '') + '</button>';
-        h += '<p class="eb-fp-ship">Complétez votre rituel ' + (data.gamme === 'balance' ? 'Balance' : 'Bloom') + ' et profitez de la livraison offerte dès 65 € d\'achat</p>';
+        h += '<p class="eb-fp-ship">Complétez votre rituel ' + (data.gamme === 'balance' ? 'Balance' : 'Bloom') + ', la livraison vous est offerte</p>';
       }
     } else if(a){
       h += '<hr class="eb-fp-sep">';
@@ -1570,7 +1570,7 @@
       var idAccord = variantesAccord.length ? variantesAccord[0].variantId : a.variantId;
       if(idAccord){
         h += boutonAchat(idAccord, a.prix || (ficheAccord && ficheAccord.prix), 'eb-fp-accord-buy');
-        h += '<p class="eb-fp-ship">Complétez votre rituel ' + (data.gamme === 'balance' ? 'Balance' : 'Bloom') + ' et profitez de la livraison offerte dès 65 € d\'achat</p>';
+        h += '<p class="eb-fp-ship">Complétez votre rituel ' + (data.gamme === 'balance' ? 'Balance' : 'Bloom') + ', la livraison vous est offerte</p>';
       }
     }
 

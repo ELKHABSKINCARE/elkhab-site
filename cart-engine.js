@@ -547,6 +547,11 @@ function ebFormatPrice(amount){
 
 // Livraison offerte à partir de ce montant (en euros) — barre de progression dans le panier
 const EB_SEUIL_LIVRAISON = 65;
+// ✏️ OFFRE DE LANCEMENT : livraison offerte sans minimum (réglée dans Shopify) et code de bienvenue
+//    ajouté tout seul au panier (une fois par cliente, vérifié par Shopify au paiement).
+//    Mettre false à la fin de l'offre : la barre « Plus que X € » revient et le code n'est plus ajouté.
+const EB_OFFRE_LANCEMENT = true;
+const EB_CODE_BIENVENUE = 'BIENVENUE10';
 
 function ebCartLivraison(sousTotal){
   const footer = document.querySelector('#ebCartPanel .eb-cart-footer');
@@ -568,6 +573,13 @@ function ebCartLivraison(sousTotal){
   note.style.display = ebCartCodeActif ? 'none' : 'block';
   const reste = EB_SEUIL_LIVRAISON - sousTotal;
   const txt = zone.querySelector('.eb-cart-livraison-txt');
+  const barre = zone.querySelector('.eb-cart-livraison-barre');
+  barre.style.display = EB_OFFRE_LANCEMENT ? 'none' : '';
+  if(EB_OFFRE_LANCEMENT){
+    txt.innerHTML = '<strong>La livraison vous est offerte</strong>';
+    note.style.display = 'none';
+    return;
+  }
   if(ebCalLivraisonOfferte()){
     txt.innerHTML = '<strong>Votre livraison est offerte</strong> grâce au calendrier';
     note.style.display = 'none';
@@ -881,7 +893,7 @@ async function ebCalArbitrer(code){
   }
   const vCli = ebCalValeur(c2, false);
   if(vCli > vCal){
-    ebCalSession('ebcal_cede', g.date);   // la cliente garde son code pour aujourd'hui
+    if(code !== EB_CODE_BIENVENUE) ebCalSession('ebcal_cede', g.date);   // la cliente garde son code pour aujourd'hui
     let c4 = c2;
     for(const l of ebCalLignes(c2).filter(ebCalEstOffert)){ c4 = (await ebCartRemoveLine(l.id)) || c4; }
     return { cart: c4, ok: true, message: '' };
@@ -1141,6 +1153,7 @@ function ebCartPromoZone(cart, reduction){
     champ.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); appliquer(); } });
     zone.querySelector('.eb-cart-promo-retirer').addEventListener('click', async function(){
       ebCalSession('ebcal_cede', null);   // la surprise du calendrier revient (si la cliente a joué)
+      if(ebCartCodeActif === EB_CODE_BIENVENUE) ebCalSession('eb_bienvenue_non', '1');
       const c = await ebEnFile(function(){ return ebCartSetCode([]); });
       if(c) ebRenderCart(c);
     });
@@ -1154,7 +1167,7 @@ function ebCartPromoZone(cart, reduction){
   if(calActif) calLigne.innerHTML = 'Surprise du calendrier appliquée' + (reduction > 0 ? ' · <strong>−' + ebFormatPrice(reduction) + '</strong>' : '');
   zone.classList.toggle('applique', !!ebCartCodeActif && !calActif);
   if(ebCartCodeActif && !calActif){
-    zone.querySelector('.eb-cart-promo-ok strong').textContent = ebCartCodeActif;
+    zone.querySelector('.eb-cart-promo-ok strong').textContent = ebCartCodeActif === EB_CODE_BIENVENUE ? 'de bienvenue' : ebCartCodeActif;
     zone.querySelector('.eb-cart-promo-montant').textContent = reduction > 0 ? '−' + ebFormatPrice(reduction) : 'offre appliquée';
     zone.classList.remove('ouvert');
   }
@@ -1309,7 +1322,29 @@ function ebRenderCart(cart, attemptsLeft){
   ebCartEchantillonZone(cart);
   ebCalZone(cart);
   ebEchantillonSync(cart);
+  ebBienvenueSync(cart);
   ebCalSync(cart);
+}
+
+// Code de bienvenue ajouté tout seul : panier avec au moins un soin, aucun autre code, la cliente ne l'a pas retiré.
+// La surprise du calendrier (si la cliente a joué) est comparée ensuite : le plus avantageux est gardé.
+let ebBienvenueTente = {};
+function ebBienvenueSync(cart){
+  if(!EB_OFFRE_LANCEMENT || !cart || !cartId || !cart.lines.edges.length) return;
+  if((cart.discountCodes || []).length) return;
+  if(ebCalSession('eb_bienvenue_non') === '1') return;
+  if(ebCalAchats(cart) === 0) return;
+  const cle = cart.id + '|' + cart.totalQuantity;
+  if(ebBienvenueTente[cle]) return;
+  ebBienvenueTente[cle] = true;
+  ebEnFile(async function(){
+    const c = await ebCartSetCode([EB_CODE_BIENVENUE]);
+    if(!c) return;
+    const dc = (c.discountCodes || []).filter(function(d){ return d.code.toUpperCase() === EB_CODE_BIENVENUE; })[0];
+    if(dc && dc.applicable){ ebRenderCart(c); return; }
+    const c2 = await ebCartSetCode([]);   // non valable (déjà utilisé…) : on ne le laisse pas traîner
+    if(c2) ebRenderCart(c2);
+  });
 }
 
 window.ebCartRemoveClick = function(lineId, currentQuantity, surprise){

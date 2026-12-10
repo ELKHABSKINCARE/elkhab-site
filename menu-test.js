@@ -119,7 +119,7 @@ var CSS = ""
 + ".eb-navbar .ebm-droite{gap:10px !important}"
 /* liste du téléphone */
 + "html body .eb-navbar.eb-menu-open,html body .eb-navbar.ebm-soins-ouvert{box-shadow:none !important}"
-+ "#ebOverlay.ebm-liste{top:64px !important;background:rgba(245,244,240,.88) !important;-webkit-backdrop-filter:blur(16px) saturate(1.1) !important;backdrop-filter:blur(16px) saturate(1.1) !important;padding:4px max(22px,env(safe-area-inset-left,0px)) 22px !important;max-height:calc(100dvh - 140px);overflow-y:auto;box-shadow:0 14px 24px rgba(40,30,20,.08);z-index:9999}"
++ "#ebOverlay.ebm-liste{top:calc(64px + var(--eb-ann,0px)) !important;background:rgba(245,244,240,.88) !important;-webkit-backdrop-filter:blur(16px) saturate(1.1) !important;backdrop-filter:blur(16px) saturate(1.1) !important;padding:4px max(22px,env(safe-area-inset-left,0px)) 22px !important;max-height:calc(100dvh - 140px);overflow-y:auto;box-shadow:0 14px 24px rgba(40,30,20,.08);z-index:9999}"
 + ".ebm-l a,.ebm-l button.ebm-ouvre{display:flex !important;justify-content:space-between;align-items:center;width:100%;font-family:'Montserrat',sans-serif;font-size:12px !important;font-weight:400 !important;letter-spacing:.2em !important;text-transform:uppercase;color:#000;padding:17px 0 !important;border:0;border-bottom:1px solid #e6e1d7 !important;background:none;text-align:left;cursor:pointer;text-decoration:none}"
 + ".ebm-l a:hover{padding-left:0 !important;opacity:1 !important}"
 + ".ebm-l .ebm-fl{font-weight:300;letter-spacing:0;font-size:14px}"
@@ -132,7 +132,7 @@ var CSS = ""
 + ".ebm-voile{position:fixed;inset:0;z-index:9996;background:transparent;display:none}"
 + ".ebm-voile.on{display:block}"
 /* panneau « Nos soins » (ordinateur) */
-+ ".ebm-soins{position:fixed;left:0;right:0;top:64px;z-index:9998;background:rgba(245,244,240,.88) !important;-webkit-backdrop-filter:blur(16px) saturate(1.1) !important;backdrop-filter:blur(16px) saturate(1.1) !important;border-bottom:0;box-shadow:0 18px 30px rgba(40,30,20,.08);display:none;font-family:'Montserrat',sans-serif}"
++ ".ebm-soins{position:fixed;left:0;right:0;top:calc(64px + var(--eb-ann,0px));z-index:9998;background:rgba(245,244,240,.88) !important;-webkit-backdrop-filter:blur(16px) saturate(1.1) !important;backdrop-filter:blur(16px) saturate(1.1) !important;border-bottom:0;box-shadow:0 18px 30px rgba(40,30,20,.08);display:none;font-family:'Montserrat',sans-serif}"
 + ".ebm-soins.on{display:block;animation:ebmIn .3s ease}"
 + "@keyframes ebmIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}"
 + ".ebm-soins-in{max-width:1180px;margin:0 auto;padding:30px 40px 34px;display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:40px}"
@@ -382,6 +382,28 @@ function calendrierFlottant(){
   document.addEventListener('click',function(e){ if(la && tel() && !a.contains(e.target)) cacher(true); },true);
   setTimeout(montrer,1500);
 }
+
+/* ─── Bandeau noir de l'offre en cours, en haut de tous les sites (au-dessus du menu) ───
+   ✏️ Pour l'enlever : ANNONCE = "" ; pour changer le texte : modifier les deux lignes ci-dessous */
+var ANNONCE_TITRE = "Offre de lancement";
+var ANNONCE = "Livraison offerte et −10 % sur votre première commande";
+function bandeauOffre(){
+  if(!ANNONCE || document.getElementById('ebAnnonce')) return;
+  var st=document.createElement('style');
+  st.textContent = "#ebAnnonce{position:relative;z-index:9997;background:#1d1b19;color:#f5f0e8;text-align:center;font-family:'Montserrat',sans-serif;font-size:10.5px;font-weight:400;letter-spacing:.06em;line-height:1.45;padding:9px 16px;margin:0}"
+    + "#ebAnnonce b{font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:9.5px;color:#d9c3a0}"
+    + "@media(min-width:900px){#ebAnnonce{font-size:12px;padding:10px}#ebAnnonce b{font-size:10.5px}}"
+    + "html body .eb-navbar{top:var(--eb-ann,0px) !important}";
+  document.head.appendChild(st);
+  var b=document.createElement('div'); b.id='ebAnnonce'; b.setAttribute('role','note');
+  b.innerHTML='<b>'+ANNONCE_TITRE+'</b> · '+ANNONCE;
+  document.body.insertBefore(b, document.body.firstChild);
+  var r=document.documentElement, attente=false;
+  function caler(){ attente=false; var h=b.offsetHeight, y=window.pageYOffset||r.scrollTop||0; r.style.setProperty('--eb-ann', Math.max(0,h-y)+'px'); }
+  function demander(){ if(!attente){ attente=true; requestAnimationFrame(caler); } }
+  window.addEventListener('scroll',demander,{passive:true}); window.addEventListener('resize',demander); caler();
+}
+(function attendreBandeau(n){ if(document.body){ bandeauOffre(); return; } if(n>0) setTimeout(function(){ attendreBandeau(n-1); },50); })(200);
 (function attendreCorps(n){ if(document.body){ calendrierFlottant(); return; } if(n>0) setTimeout(function(){ attendreCorps(n-1); },200); })(40);
 
 })();
