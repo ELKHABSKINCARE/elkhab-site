@@ -1102,16 +1102,15 @@ function ebCartPromoZone(cart, reduction){
     zone = document.createElement('div');
     zone.id = 'ebCartPromo';
     zone.className = 'eb-cart-promo';
-    zone.innerHTML = '<button type="button" class="eb-cart-promo-lien">Vous avez un code promo ?</button>'
+    zone.innerHTML = '<div class="eb-cart-promo-lien">Vous avez un code promo ?</div>'
       + '<div class="eb-cart-promo-form"><input type="text" placeholder="Votre code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button">Appliquer</button></div>'
       + '<div class="eb-cart-promo-err"></div>'
-      + '<div class="eb-cart-promo-ok"><span>Code <strong></strong> appliqué · <span class="eb-cart-promo-montant"></span></span><button type="button" class="eb-cart-promo-retirer">Retirer</button></div>';
+      + '<div class="eb-cart-promo-ok">Code appliqué · <strong class="eb-cart-promo-montant"></strong></div>';
     const total = footer.querySelector('.eb-cart-total');
     footer.insertBefore(zone, total || null);
     const champ = zone.querySelector('input');
     const btn = zone.querySelector('.eb-cart-promo-form button');
     const err = zone.querySelector('.eb-cart-promo-err');
-    zone.querySelector('.eb-cart-promo-lien').addEventListener('click', function(){ zone.classList.toggle('ouvert'); if(zone.classList.contains('ouvert')) champ.focus(); });
     async function appliquer(){
       const code = champ.value.trim().toUpperCase();
       err.style.display = 'none'; err.classList.remove('doux');
@@ -1133,13 +1132,22 @@ function ebCartPromoZone(cart, reduction){
           btn.disabled = false; btn.textContent = 'Appliquer';
           return;
         }
+        // le code tapé remplace l'offre automatique ; s'il est refusé ou moins avantageux, l'offre revient
+        const avant = await ebEnFile(function(){ return ebCartFetch(); });
+        const codesAvant = ((avant && avant.discountCodes) || []).filter(function(d){ return d.applicable; }).map(function(d){ return d.code.toUpperCase(); });
+        const valAvant = avant ? ebCalValeur(avant, true) : 0;
         const c = await ebEnFile(function(){ return ebCartSetCode([code]); });
         const dc = c && (c.discountCodes || []).filter(function(d){ return d.code.toUpperCase() === code; })[0];
-        if(c && dc && dc.applicable){
+        if(c && dc && dc.applicable && !(codesAvant.indexOf(EB_CODE_BIENVENUE) >= 0 && ebCalValeur(c, true) < valAvant - 0.005)){
           champ.value = '';
           ebRenderCart(c);
+        } else if(c && dc && dc.applicable){
+          const c2 = await ebEnFile(function(){ return ebCartSetCode(codesAvant); }); if(c2) ebRenderCart(c2);
+          champ.value = '';
+          err.textContent = 'Votre offre de lancement est plus avantageuse, nous l\'avons gardée pour vous.';
+          err.classList.add('doux'); err.style.display = 'block';
         } else {
-          if(c){ const c2 = await ebEnFile(function(){ return ebCartSetCode([]); }); if(c2) ebRenderCart(c2); }
+          if(c){ const c2 = await ebEnFile(function(){ return ebCartSetCode(codesAvant); }); if(c2) ebRenderCart(c2); }
           err.textContent = 'Ce code n\'est pas valide ou ne s\'applique pas à votre panier.';
           err.style.display = 'block';
         }
@@ -1147,30 +1155,40 @@ function ebCartPromoZone(cart, reduction){
         err.textContent = 'Un souci est survenu. Merci de réessayer.';
         err.style.display = 'block';
       }
-      btn.disabled = false; btn.textContent = 'Appliquer';
+      btn.disabled = false; btn.textContent = zone.classList.contains('applique') ? 'Retirer' : 'Appliquer';
     }
-    btn.addEventListener('click', appliquer);
-    champ.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); appliquer(); } });
-    zone.querySelector('.eb-cart-promo-retirer').addEventListener('click', async function(){
+    // une seule case : « Appliquer » devient « Retirer » quand un code est en place
+    async function retirer(){
+      err.style.display = 'none';
+      btn.disabled = true;
       ebCalSession('ebcal_cede', null);   // la surprise du calendrier revient (si la cliente a joué)
-      if(ebCartCodeActif === EB_CODE_BIENVENUE) ebCalSession('eb_bienvenue_non', '1');
+      ebBienvenueTente = {};   // un code tapé retiré : l'offre de lancement peut revenir toute seule
       const c = await ebEnFile(function(){ return ebCartSetCode([]); });
+      champ.value = '';
+      btn.disabled = false;
       if(c) ebRenderCart(c);
-    });
+    }
+    btn.addEventListener('click', function(){ if(zone.classList.contains('applique')) retirer(); else appliquer(); });
+    champ.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !zone.classList.contains('applique')){ e.preventDefault(); appliquer(); } });
   }
   if(!cart || !cart.lines.edges.length){ zone.style.display = 'none'; return; }
   zone.style.display = 'block';
   const calActif = !!ebCartCodeActif && ebCalEstSonCode(ebCartCodeActif);
   let calLigne = document.getElementById('ebCalPromo');
   if(!calLigne){ calLigne = document.createElement('div'); calLigne.id = 'ebCalPromo'; calLigne.className = 'eb-cal-promo'; zone.insertBefore(calLigne, zone.firstChild); }
-  calLigne.style.display = calActif ? 'block' : 'none';
+  const autoActif = ebCartCodeActif === EB_CODE_BIENVENUE;   // offre automatique : jamais montrée comme un code
+  calLigne.style.display = (calActif || autoActif) ? 'block' : 'none';
   if(calActif) calLigne.innerHTML = 'Surprise du calendrier appliquée' + (reduction > 0 ? ' · <strong>−' + ebFormatPrice(reduction) + '</strong>' : '');
-  zone.classList.toggle('applique', !!ebCartCodeActif && !calActif);
-  if(ebCartCodeActif && !calActif){
-    zone.querySelector('.eb-cart-promo-ok strong').textContent = ebCartCodeActif === EB_CODE_BIENVENUE ? 'de bienvenue' : ebCartCodeActif;
-    zone.querySelector('.eb-cart-promo-montant').textContent = reduction > 0 ? '−' + ebFormatPrice(reduction) : 'offre appliquée';
-    zone.classList.remove('ouvert');
-  }
+  else if(autoActif) calLigne.innerHTML = 'Offre de lancement appliquée' + (reduction > 0 ? ' · <strong>−' + ebFormatPrice(reduction) + '</strong>' : '');
+  const codeCliente = !!ebCartCodeActif && !calActif && !autoActif;
+  zone.classList.toggle('applique', codeCliente);
+  const champ = zone.querySelector('.eb-cart-promo-form input'), btn = zone.querySelector('.eb-cart-promo-form button');
+  champ.readOnly = codeCliente;
+  if(codeCliente){
+    champ.value = ebCartCodeActif;
+    zone.querySelector('.eb-cart-promo-montant').textContent = reduction > 0 ? '−' + ebFormatPrice(reduction) : 'offre en place';
+  } else if(champ.readOnly === false && champ.value === ebCartCodeActif){ champ.value = ''; }
+  if(!btn.disabled) btn.textContent = codeCliente ? 'Retirer' : 'Appliquer';
 }
 
 // Styles des miniatures du panier (ajoutés une seule fois)
@@ -1196,18 +1214,17 @@ function ebCartStylePhotos(){
     + '.eb-cart-livraison-barre span{display:block;height:100%;width:0;background:#141414;transition:width .6s ease}'
     + '.eb-cart-livraison-note{font-family:Montserrat,sans-serif;font-size:9.5px;font-weight:300;opacity:.5;text-align:center;margin-top:6px}'
     + '.eb-cart-promo{margin:0 0 14px;font-family:Montserrat,sans-serif}'
-    + '.eb-cart-promo-lien{background:none;border:0;padding:0;font-family:Montserrat,sans-serif;font-size:11.5px;font-weight:400;color:#000;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(0,0,0,.35);cursor:pointer}'
-    + '.eb-cart-promo-form{display:none;gap:0;margin-top:10px}'
-    + '.eb-cart-promo.ouvert .eb-cart-promo-form{display:flex}'
-    + '.eb-cart-promo-form input{flex:1;min-width:0;height:42px;border:1px solid #000;border-right:0;background:#fff;padding:0 12px;font-family:Montserrat,sans-serif;font-size:16px;letter-spacing:.06em;text-transform:uppercase;border-radius:0;-webkit-appearance:none;outline:none;color:#000}'
-    + '.eb-cart-promo-form button{height:42px;border:1px solid #000;background:#000;color:#fff;padding:0 16px;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border-radius:0}'
+    + '.eb-cart-promo-lien{font-family:Montserrat,sans-serif;font-size:11.5px;font-weight:400;color:#000}'   // la case est toujours visible : simple titre, pas un lien
+    + '.eb-cart-promo-form{display:flex;align-items:stretch;gap:0;margin-top:8px;height:44px}'
+    + '.eb-cart-promo-form input{flex:1;min-width:0;box-sizing:border-box;height:44px;margin:0;border:1px solid #000;border-right:0;background:#fff;padding:0 12px;font-family:Montserrat,sans-serif;font-size:16px;letter-spacing:.06em;text-transform:uppercase;border-radius:0;-webkit-appearance:none;outline:none;color:#000}'
+    + '.eb-cart-promo-form button{box-sizing:border-box;height:44px;margin:0;border:1px solid #000;background:#000;color:#fff;padding:0 16px;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border-radius:0}'
     + '.eb-cart-promo-form button[disabled]{opacity:.5}'
     + '.eb-cart-promo-err{display:none;font-size:11px;color:#b3261e;margin-top:6px}'
-    + '.eb-cart-promo-ok{display:none;justify-content:space-between;align-items:center;font-size:12px}'
-    + '.eb-cart-promo-ok strong{font-weight:600;letter-spacing:.04em}'
-    + '.eb-cart-promo-retirer{background:none;border:0;padding:0 0 0 10px;font-family:Montserrat,sans-serif;font-size:11px;color:#000;opacity:.6;text-decoration:underline;cursor:pointer}'
-    + '.eb-cart-promo.applique .eb-cart-promo-lien,.eb-cart-promo.applique .eb-cart-promo-form{display:none}'
-    + '.eb-cart-promo.applique .eb-cart-promo-ok{display:flex}'
+    + '.eb-cart-promo-ok{display:none;font-size:11.5px;margin-top:6px;color:#1d1b18}'
+    + '.eb-cart-promo-ok strong{font-weight:600}'
+    + '.eb-cart-promo.applique .eb-cart-promo-ok{display:block}'
+    + '.eb-cart-promo.applique .eb-cart-promo-form input{background:#f6f4f0;color:#000;font-weight:600}'
+    + '.eb-cart-promo.applique .eb-cart-promo-form button{background:#fff;color:#000}'
     // calendrier des fêtes
     + '.eb-cal-promo{font-size:12px;margin:0 0 10px;color:#1d1b18}.eb-cal-promo strong{font-weight:600}'
     + '.eb-cart-promo-err.doux{color:#4a453e}'

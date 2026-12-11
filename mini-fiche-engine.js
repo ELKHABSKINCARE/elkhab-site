@@ -275,16 +275,18 @@
     'lumi-glow-pdrn': {
       gamme: 'bloom', type: 'Sérum booster',
       photo: 'mf-lumi-glow-pdrn.png', net: true, cm: 14,   // en ligne avec la fiche le 1er déc. (avant, la fiche n'existe pas : rien ne s'ouvre)
+      grand: ['mf-lumi-glow-pdrn-flacon.png', 'mf-lumi-glow-pdrn-texture.png'],   // fiche de la pub Instagram : grande photo à faire glisser (flacon, puis texture), bouton fixé en bas
       sous: 'Sérum booster<br>PDRN vegan · Spicules · 30 ml',
       eng: ['PDRN vegan', 'Sans parfum', 'Testé sous contrôle dermatologique'],
-      accroche: 'Un grain de peau <b>affiné</b> et un éclat <b>révélé</b> dès la première application.',
+      accroche: 'Le booster <b>anti-âge</b> qui révèle votre <b>éclat</b> dès la première application.',
       points: [
-        'Les spicules, de fines microstructures en forme d’aiguilles, affinent le grain de peau et ouvrent la voie aux actifs. Leur léger picotement signe leur action.',
-        'Le PDRN vegan, biosynthétisé sans aucune particule d’origine animale, soutient les mécanismes naturels de réparation de la peau, pour une peau plus lisse et plus ferme.',
-        'La centella asiatica apaise la peau après le picotement, et l’acide hyaluronique la repulpe en préservant son hydratation.'
+        ['Un grain de peau affiné et plus lisse.', 'Les spicules affinent la texture de la peau et aident les actifs à mieux pénétrer.'],
+        ['Une peau plus ferme et lumineuse.', 'Le PDRN vegan aide la peau à se régénérer. Il ravive l’éclat des teints ternes et fatigués, et aide la peau à gagner en fermeté.'],
+        ['Une peau apaisée et repulpée.', 'La centella asiatica tri-moléculaire, concentrée en ses trois molécules les plus actives, apaise la peau et préserve sa barrière protectrice. L’acide hyaluronique la repulpe et la garde hydratée.']
       ],
-      pour: 'Pour tous les types de peau, idéal pour les peaux déshydratées et les teints ternes. Le soir, avant Luminescence Boost.',
-      duree: 'Quelques gouttes suffisent pour tout le visage.'
+      picot: 'Un léger picotement peut se faire sentir à l’application. Il est tout à fait normal, c’est le signe que le soin agit.',
+      pour: 'Pour tous les types de peau, idéal pour les peaux déshydratées et les teints ternes. Le soir, avant votre crème.',
+      duree: 'Trois gouttes suffisent pour tout le visage. Jusqu’à 3 mois de soin, soit moins de 13 € par mois.'
     },
     'radiance-eye-cream': {
       gamme: 'bloom', type: 'Soin contour des yeux',
@@ -530,6 +532,17 @@
   + '#ebmf .mf-pour{font-size:11.5px;font-style:italic;color:#6b645b;margin:-2px 0 10px;line-height:1.5}'
   + '#ebmf button.mf-b.off{background:#e4dfd7;border-color:#e4dfd7;color:#7a7268}'
   + '#ebmf button.mf-b1.off{border-color:rgba(0,0,0,.25);color:#7a7268}'
+  + '#ebmf .mf-gd{position:relative;margin:4px -22px 0}'
+  + '#ebmf .mf-gdr{cursor:pointer;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}'
+  + '#ebmf .mf-gdr::-webkit-scrollbar{display:none}'
+  + '#ebmf .mf-gdr img{flex:none;width:100%;aspect-ratio:1/1;object-fit:cover;display:block;scroll-snap-align:start}'
+  + '#ebmf .mf-pts2{display:flex;justify-content:center;gap:7px;margin:10px 0 2px}'
+  + '#ebmf .mf-pts2 i{cursor:pointer;width:6px;height:6px;border-radius:50%;background:#111;opacity:.2;transition:opacity .25s}'
+  + '#ebmf .mf-pts2 i.on{opacity:.8}'
+  + '#ebmf .mf-gd + .mf-pts2 + .mf-g{margin-top:12px}'
+  + '#ebmf .mf-pt{display:block;font-weight:700;color:#111;margin-bottom:2px}'
+  + '#ebmf .mf-picot{font-size:9.5px;font-style:italic;color:#6b645b;line-height:1.5;margin:-2px 0 8px}'
+  + '#ebmf .mf-fin{font-size:8.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#6b645b;margin:12px 0 0;line-height:1.7}'
   + '@media (prefers-reduced-motion:reduce){#ebmf,#ebmf-v{transition:none}}';
 
   var voile, panneau, actif = 0, produits = [];
@@ -636,6 +649,7 @@
     var tete = '<div class="mf-g" style="color:' + COULEUR[m.gamme] + '">' + esc((m.gamme === 'balance' ? 'Balance' : 'Bloom').toUpperCase() + ' · ' + m.type.toUpperCase()) + '</div>'
       + '<div class="mf-n"><span>' + esc(d.nom.toUpperCase()) + '</span>' + (multi ? '<span class="mf-np">' + euros(nb(d.prix)) + '</span>' : '') + '</div>'
       + '<div class="mf-s">' + (m.sous || esc(d.sousTitre || '').split(' · ').join('<br>') + ((d.details && d.details[0]) ? ' · ' + esc(d.details[0]) : '')) + '</div>';
+    if(!multi && m.grand) return blocGrand(p, tete);
     var h = multi ? tete
       : '<div class="mf-haut"><div class="mf-ph' + (p.m.net ? ' mf-net' : '') + '"><img src="' + photoDe(p) + '"' + (p.m.cadrer ? ' data-cadrer="1"' : '') + ' alt="' + esc(d.nom) + ' ELKHA.B"></div><div>' + tete + '</div></div>';
     h += '<div class="mf-eng">' + m.eng.map(function(e){ return '<span>' + insec(e) + '</span>'; }).join('') + '</div>'
@@ -653,6 +667,36 @@
     }
     return h;
   }
+
+  /* ─── Fiche « pub » (Lumi-Glow) : grande photo à faire glisser, étiquettes en ligne fine, bouton fixé en bas ─── */
+  function blocGrand(p, tete){
+    var m = p.m, d = p.d;
+    var h = '<div class="mf-gd"><div class="mf-gdr">' + m.grand.map(function(f, i){ return '<img src="' + BASE + f + '" alt="' + esc(d.nom) + (i ? ' texture' : '') + ' ELKHA.B"' + (i ? ' loading="lazy"' : '') + '>'; }).join('') + '</div></div>'
+      + '<div class="mf-pts2">' + m.grand.map(function(f, i){ return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>'
+      + tete
+      + '<div class="mf-fin">' + m.eng.map(insec).join(' · ') + '</div>'
+      + '<div class="mf-acc">' + m.accroche + '</div>'
+      + (m.pour ? '<div class="mf-pour">' + esc(m.pour) + '</div>' : '')
+      + '<ul class="mf-pts">' + m.points.map(function(t, i){ return '<li><span style="color:' + COULEUR[m.gamme] + '">0' + (i + 1) + '</span><div>' + (Array.isArray(t) ? '<b class="mf-pt">' + esc(t[0]) + '</b>' + esc(t[1]) : esc(t)) + '</div></li>'; }).join('') + '</ul>'
+      + (m.picot ? '<div class="mf-picot">' + esc(m.picot) + '</div>' : '')
+      + '<div class="mf-dur">' + insec(m.duree) + '</div>'
+      + '<div class="mf-coll"><button type="button" class="mf-b" data-ajout="' + p.i + '"><span>AJOUTER AU PANIER</span><span>' + euros(nb(d.prix)) + '</span></button>'
+      + '<div class="mf-c"><button type="button" class="mf-lien" data-mf-fiche="' + esc(p.id) + '">VOIR LA FICHE COMPLÈTE</button></div></div>';
+    return h;
+  }
+  /* points sous la grande photo : suivent la photo affichée */
+  document.addEventListener('scroll', function(e){
+    var r = e.target; if(!r.classList || !r.classList.contains('mf-gdr')) return;
+    var n = Math.round(r.scrollLeft / r.clientWidth), pts = r.parentNode.nextElementSibling;
+    if(pts) [].forEach.call(pts.children, function(x, i){ x.classList.toggle('on', i === n); });
+  }, true);
+  /* sur ordinateur (souris) : un clic sur un point ou sur la photo change de photo */
+  document.addEventListener('click', function(e){
+    var pt = e.target.closest && e.target.closest('#ebmf .mf-pts2 i'), ph = e.target.closest && e.target.closest('#ebmf .mf-gdr');
+    var r = pt ? pt.parentNode.previousElementSibling.firstChild : ph; if(!r) return;
+    var n = pt ? [].indexOf.call(pt.parentNode.children, pt) : (Math.round(r.scrollLeft / r.clientWidth) + 1) % r.children.length;
+    r.scrollTo({ left: n * r.clientWidth, behavior: 'smooth' });
+  });
 
   function blocCoffret(p){
     var m = p.m, d = p.d, P = window.EB_PRODUITS || {};
