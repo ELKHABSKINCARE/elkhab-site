@@ -1400,9 +1400,9 @@ body{background:#000;color:#f6f4f0}
     // pressée, ou un seul produit pour démaquiller et nettoyer : Milky Bloom devient son geste du soir (Radiance Cleanser pour une peau mixte à grasse)
     var maq=rep.demaq!=null&&rep.demaq!==4, milkyRituel=maq&&(rep.temps===0||rep.demaq===3)&&type<2, cleanserRituel=maq&&(rep.temps===0||rep.demaq===3)&&type>=2;
     // peau mixte à grasse : Radiance Cleanser, pour l'éclat
-    if(cleanserRituel)ajoute(['cleanser','Le soir, un seul geste. Ce gel nettoyant dissout l’excès de sébum, les impuretés et les traces de maquillage dans une mousse légère, sans dessécher : la peau est nette et le teint retrouve son éclat.'],85);
-    if(milkyRituel)ajoute(['milky','Le soir, un seul geste. Cette huile-en-lait dissout le maquillage, même le plus épais, puis se transforme en lait au contact de l’eau et se rince en emportant les impuretés : la peau est nette, sans tiraillement.'],(besoinNet||rep.demaq===3)?85:70);
-    if(besoinNet&&!milkyRituel&&!cleanserRituel)ajoute(doux?['milky',demaqMal?'Le soir, cette huile-en-lait dissout le maquillage et la protection solaire, puis se rince : un nettoyage complet qui respecte la barrière de votre peau.':'Sans agent moussant, il nettoie votre peau sans emporter les lipides qui la protègent.']
+    if(cleanserRituel)ajoute(['cleanser','Le soir, un seul geste. Ce gel nettoyant dissout l’excès de sébum, les impuretés et les traces de maquillage dans une mousse légère, sans tirailler. La peau est nette et le teint paraît plus frais et lumineux.'],85);
+    if(milkyRituel)ajoute(['milky','Le soir, un seul geste. Cette huile-en-lait dissout le maquillage, même le plus épais, et les impuretés de la journée, puis se transforme en lait au contact de l’eau et se rince en un geste. La peau est nette, sans tiraillement.'],(besoinNet||rep.demaq===3)?85:70);
+    if(besoinNet&&!milkyRituel&&!cleanserRituel)ajoute(doux?['milky',demaqMal?'Le soir, cette huile-en-lait dissout le maquillage et les impuretés de la journée, puis se rince en un geste : un nettoyage complet, sans tiraillement.':'Sans agent moussant, il nettoie votre peau sans la déshydrater : elle ne tiraille pas après le rinçage.']
       :['cleanser',type>=2?'Il purifie la zone qui brille sans décaper le reste du visage, pour une peau stable tout au long de la journée.':'Le soir, pour une peau nette sans la dessécher ; le matin, un rinçage à l’eau tiède suffit.'],85);
     // 6. hydrater : une crème matin et soir avant 35 ans ; crème de jour et crème de nuit ensuite
     var ridesInst=P.indexOf(6)>=0&&rep.ridestype>=1, ferme=P.indexOf(7)>=0, tenue30=a===2&&(ridesInst||ferme);   // 30-34 ans : rides installées ou fermeté
@@ -1465,14 +1465,11 @@ body{background:#000;color:#f6f4f0}
     // double nettoyage : si elle se démaquille mal et que son rituel n'a pas de démaquillant
     var aMilky=tout.some(function(x){return x[0]==='milky';}), aDemaq=aMilky||tout.some(function(x){return x[0]==='cleanser';});   // jamais deux nettoyants : si le rituel en a déjà un, on n'en propose pas d'autre
     var regardSec=(rep.regard||[]).indexOf(4)>=0, ceDeja=deja.indexOf(6)>=0;
-    // Milky Bloom pour le contour des yeux sec, chez une cliente qui se maquille
-    var milkyPrio=ceDeja||!(rep.regard||[]).some(function(n){return n!==4&&n!==6;});
-    var milkyRegard=maq&&regardSec&&!aDemaq?['milky',ceDeja?'Votre crème contour des yeux fait déjà un vrai travail. Le démaquillage compte aussi, car les résidus de maquillage et d’impuretés qui restent sur cette peau très fine finissent par l’assécher. Milky Bloom dissout le maquillage sans frotter, et ses huiles végétales laissent la peau souple et nourrie.':'La peau y est plus fine et se dessèche plus vite. Un démaquillage qui nourrit fait déjà une belle différence : Milky Bloom dissout le maquillage, même le plus épais, sans frotter, et ses huiles végétales laissent la peau souple.']:null;
-    var MILKY_SENS='Sans agent moussant, cette huile-en-lait dissout le maquillage, même le plus épais, puis se rince en un lait soyeux. Votre peau garde les lipides qui protègent sa barrière, et ne tiraille pas après le nettoyage.';
+    var MILKY_SENS='Sans agent moussant, cette huile-en-lait dissout le maquillage, même le plus épais, puis se transforme en lait soyeux au contact de l’eau et se rince en un geste. Votre peau reste hydratée et ne tiraille pas après le rinçage.';
     var plusNetSens=maq&&sens>=1;
-    var plusNet=demaqMal&&!aDemaq&&!milkyRegard?[plusNetSens?['milky',MILKY_SENS]:['milky','Pour le double nettoyage du soir : cette huile-en-lait dissout le maquillage et la protection solaire, avant votre nettoyant.']]:[];
+    var plusNet=demaqMal&&!aDemaq?[plusNetSens?['milky',MILKY_SENS]:['milky','Pour le double nettoyage du soir : cette huile-en-lait dissout le maquillage et les impuretés de la journée, avant votre nettoyant.']]:[];
     // peau qui réagit et qui se maquille : Milky Bloom proposé à part
-    var milkySens=maq&&sens>=1&&!aDemaq&&!milkyRegard&&!plusNet.length?['milky',MILKY_SENS]:null;
+    var milkySens=maq&&sens>=1&&!aDemaq&&!plusNet.length?['milky',MILKY_SENS]:null;
     // la protection solaire : dans le rituel s'il n'a que deux soins, sinon proposée à part
     var plus=[];
     var naturel=rep.fini===1, dehors=(rep.env||[]).indexOf(2)>=0, soleilSoin=P.indexOf(3)>=0||P.indexOf(4)>=0, veilProtege=naturel&&!dehors&&!soleilSoin, spfTeinte=naturel&&!veilProtege;
@@ -1488,7 +1485,7 @@ body{background:#000;color:#f6f4f0}
     var gammes=tout.filter(function(x){return x[0]!=='cleanser'&&x[0]!=='milky'&&x[0]!=='protect';}).map(function(c){return SOINS[c[0]].g;}), bloom=gammes.indexOf('Bloom')>=0, balance=gammes.indexOf('Balance')>=0;
     var nivMax=tout.reduce(function(n,x){return Math.max(n,SOINS[x[0]].N||0);},0);
     return {spfTeinte:spfTeinte,veilProtege:veilProtege,tout:tout,routine:chercheRoutine(tout),theme:balance&&bloom?'mixte':balance?'balance':'bloom',niv:nivMax,balance:balance,plus:plus,debut:actifs===0,petite:!mature,
-      soirAussi:soirAussi,second:second,secondP:P[1],plusRegard:plusRegard,routineRegard:chercheRoutine(plusRegard),plusNet:plusNet,plusNetSens:plusNetSens,milkyRegard:milkyRegard,milkyPrio:milkyPrio,milkySens:milkySens};}
+      soirAussi:soirAussi,second:second,secondP:P[1],plusRegard:plusRegard,routineRegard:chercheRoutine(plusRegard),plusNet:plusNet,plusNetSens:plusNetSens,milkySens:milkySens};}
 
   // Le soin clé de chaque priorité, présenté dans la lettre : [« pensé à… », une ou deux phrases, version courte pour la 2e priorité]
   var VEDETTE={
@@ -1712,7 +1709,7 @@ body{background:#000;color:#f6f4f0}
     function cs(tag,t,x){if(deja.indexOf(tag)<0)C.push({tag:tag,titre:t,t:x});}
     if(rep.demaq===0)cs('demaq','Le double nettoyage du soir','Les lingettes déplacent le maquillage plus qu’elles ne le retirent, et elles frottent une peau déjà fatiguée par la journée. Le soir, un démaquillant huileux ou lacté dissout d’abord ce qui est gras, le maquillage et la protection solaire, puis un nettoyant doux retire le reste. C’est le double nettoyage, et votre peau le sentira très vite.'+(ids.indexOf('milky')>=0?' Votre huile-en-lait en est la première étape.':''));
     if(rep.demaq===1)cs('demaq','Rincer, ou passer au double nettoyage','L’eau micellaire est pratique, mais sans rinçage, ses micelles de tensioactifs restent sur la peau toute la nuit et peuvent l’assécher. '+(ids.indexOf('milky')>=0?'C’est pourquoi votre rituel commence, le soir, par une huile-en-lait qui dissout le maquillage et se rince.':'Rincez-la à l’eau tiède, ou mieux, passez au double nettoyage, avec un démaquillant huileux ou lacté puis un nettoyant doux.'));
-    if(rep.demaq===3&&ids.indexOf('milky')>=0)cs('demaq','Un seul geste, le soir','Votre huile-en-lait démaquille et nettoie en un seul passage. Elle dissout le maquillage, même longue tenue, puis se transforme en lait au contact de l’eau et emporte les impuretés au rinçage. Les soirs de maquillage plus chargé, un second massage suffit.');
+    if(rep.demaq===3&&ids.indexOf('milky')>=0)cs('demaq','Un seul geste, le soir','Votre huile-en-lait démaquille et nettoie en un seul passage. Elle dissout le maquillage, même le plus épais, et les impuretés de la journée, puis se transforme en lait au contact de l’eau et se rince en un geste.');
     else if(rep.demaq===3&&ids.indexOf('milky')<0)cs('demaq','Les soirs de maquillage','Un nettoyant suffit les jours sans maquillage. Les jours où vous portez un maquillage longue tenue ou une protection solaire résistante à l’eau, un premier passage avec un démaquillant huileux ou lacté les dissout bien mieux.');
     var acne=rep.precau===0||(rep.imperf||0)>=2;
     if(rep.netfreq===0&&type!==3&&!acne)cs('netmatin','Un seul vrai nettoyage, le soir','Se nettoyer matin et soir avec un produit qui ne convient pas à votre peau peut diminuer les lipides essentiels de sa surface, ce film qui la protège. Le soir, un nettoyage avec un soin adapté suffit : le matin, un simple rinçage à l’eau tiède'+(type===2?', ou un nettoyage léger sur la zone T,':'')+' préserve ce film.');
@@ -1851,15 +1848,14 @@ body{background:#000;color:#f6f4f0}
     var comp=null, reg=null, ids=R.tout.map(function(x){return x[0];});
     var spf=R.plus.filter(function(x){return x[0]==='protect';})[0];
     if(spf)comp=['protect',R.spfTeinte?'Sa version teintée : un filtre minéral SPF 50, sans effet blanc, à appliquer avant votre Lumi-Veil.':p0===3?'Le geste du matin qui empêche vos taches de revenir.':p0===4?'Pour que vos marques s’estompent plus vite : le soleil les fonce.':(p0===6||p0===7)?'Le geste anti-âge le plus efficace, chaque matin.':p0===2?'Une protection légère, qui évite l’effet rebond du soleil.':'Pour protéger chaque matin ce que votre rituel construit.'];
-    else if(R.plusNet.length&&!R.plusNetSens)comp=['milky','Votre peau tiraille après le nettoyage : il la nettoie sans la dessécher.'];
+    else if(R.plusNet.length&&!R.plusNetSens)comp=['milky','Votre peau tiraille après le nettoyage : il la nettoie sans la déshydrater.'];
 
     if(P.indexOf(8)<0){var contour=R.plusRegard.filter(function(x){return ['eyecream','eyelift','eyerest'].indexOf(x[0])>=0;})[0]; if(contour&&ids.indexOf(contour[0])<0)reg=contour;}
-    // Milky Bloom : dans « Pour votre regard » si le regard n'est pas sa priorité, sinon dans « Pour votre démaquillage »
+    // Milky Bloom : dans « Pour votre démaquillage » (jamais pour le regard : sa fiche dit d'éviter le contact direct avec les yeux)
     var dem=null, demT='';
-    if(R.milkyRegard){if(P.indexOf(8)<0&&(R.milkyPrio||!reg))reg=R.milkyRegard; else {dem=R.milkyRegard; demT='Le contour de vos yeux mérite un démaquillage qui le nourrit.';}}
-    else if(R.milkySens){dem=R.milkySens; demT='Pour une peau qui réagit facilement, le démaquillage compte autant que les soins.';}
+    if(R.milkySens){dem=R.milkySens; demT='Pour une peau qui réagit facilement, le démaquillage compte autant que les soins.';}
     else if(R.plusNet.length&&R.plusNetSens){dem=R.plusNet[0]; demT='Pour une peau qui réagit facilement, le démaquillage compte autant que les soins.';}
-    if(R.tout.length>=4&&comp&&reg&&reg[0]!=='milky')reg=null;
+    if(R.tout.length>=4&&comp&&reg)reg=null;
     if(dem&&comp&&reg)dem=null;
     var RG=rep.regard||[], vuRegard=['des cernes','des poches','des ridules','des paupières moins fermes','de la sécheresse','un regard fatigué'];
     var regN=RG.filter(function(n){return n<6;}).sort(function(x,y){return ([2,4].indexOf(x)>=0)-([2,4].indexOf(y)>=0);}), regDit=regN.map(function(n){return vuRegard[n];}), regAutour=regN.length&&[2,4].indexOf(regN[regN.length-1])>=0; regDit=regDit.length>1?regDit.slice(0,-1).join(', ')+' et '+regDit[regDit.length-1]:regDit[0];
