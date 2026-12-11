@@ -41,7 +41,6 @@
     "calm-balance-jour": ["creme","jour","apaisante","peau sensible","rougeurs","aloe vera","sans parfum","reactive"],
     "calm-balance-nuit": ["creme","nuit","apaisante","peau sensible","rougeurs","sans parfum","reactive"],
     "hydra-balance": ["gel","peau sensible","hydratant","acide hyaluronique","repulpant","deshydratee","hydratation"],
-    "fusion-balance": ["demaquillant","biphase","yeux","waterproof","maquillage","nettoyant","sans parfum"],
     "ceramide-night-restore": ["ceramides","peau sensible","karite","barriere cutanee","nuit","reparatrice","creme","peau seche"],
     "cellular-reveal": ["serum","rides","ridules","alternative au retinol","retinol","bidens pilosa","anti-age","lissant"],
     "cellular-eye-restore": ["contour des yeux","yeux","ridules","pattes d oie","cernes","retinol","anti-age","regard"],
@@ -62,7 +61,8 @@
     "coffret-lumiere-dhiver": ["coffret","cadeau","noel","fetes","eclat","vitamine c","taches"],
     "coffret-velours-dhiver": ["coffret","cadeau","noel","fetes","serums","fermete","rides","bakuchiol","retinol vegetal","peptides","velours"]
   };
-  var BALANCE = ['hydra-balance','calm-balance-jour','calm-balance-nuit','ceramide-night-restore','cellular-reveal','cellular-eye-restore','cellular-renew','active-lift','age-lift','eye-lift','bakuchiol-elixir','bright-control','spot-control','glyco-balance','aha-balance-peel','bha-balance','fusion-balance'];
+  var RETIRES = ['fusion-balance'];   // soins retirés de la vente (11 déc. 2026)
+  var BALANCE = ['hydra-balance','calm-balance-jour','calm-balance-nuit','ceramide-night-restore','cellular-reveal','cellular-eye-restore','cellular-renew','active-lift','age-lift','eye-lift','bakuchiol-elixir','bright-control','spot-control','glyco-balance','aha-balance-peel','bha-balance'];
 
   /* ✏️ ARTICLES DU JOURNAL (à compléter à chaque nouvel article) */
   var ARTICLES = [
@@ -210,6 +210,7 @@
     var cat = window.EB_PRODUITS || {}, liste = [];
     Object.keys(cat).forEach(function(id){
       var p = cat[id] || {}; if(!p.nom) return;
+      if(RETIRES.indexOf(id) >= 0) return;   // soin retiré de la vente (reste seulement dans son coffret)
       var type = id.indexOf('coffret-') === 0 ? 'coffret' : (id.indexOf('routine-') === 0 || id === 'rituel-luminescence' ? 'routine' : 'soin');
       if(type === 'coffret' && !FETES) return;   // après les fêtes : plus aucun coffret dans les résultats
       var gamme = BALANCE.indexOf(id) >= 0 ? 'ba' : 'bl';

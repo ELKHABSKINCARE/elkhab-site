@@ -564,7 +564,9 @@
   // ✏️ Coffrets des fêtes : à partir de cette date (heure de Paris), leurs fiches ne s'ouvrent plus.
   // Une cliente qui arrive par un ancien lien (Google, TikTok…) tombe sur la page Routines, et Google les oublie peu à peu.
   var FETES_FIN = '2027-01-01T00:00:00+01:00';
-  function coffretTermine(id){ return String(id || '').indexOf('coffret-') === 0 && Date.now() >= Date.parse(FETES_FIN); }
+  // Soins retirés de la vente (11 déc. 2026) : leur fiche ne s'ouvre plus et Google les oublie (le Fusion Balance reste seulement dans le coffret Rituel de Minuit)
+  var RETIRES = ['fusion-balance'];
+  function coffretTermine(id){ return RETIRES.indexOf(String(id || '')) >= 0 || (String(id || '').indexOf('coffret-') === 0 && Date.now() >= Date.parse(FETES_FIN)); }
   Object.keys(SEO).forEach(function(k){ if(coffretTermine(k)) delete SEO[k]; });
   var seoOrigine = null;
   function seoBalise(sel, creer){

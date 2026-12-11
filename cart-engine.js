@@ -614,7 +614,7 @@ const EB_ECH_REGLES = [
   ['radiance c serum', 'milky-bloom'], ['milky bloom', 'radiance-c-serum'], ['radiance cleanser', 'radiance-c-serum'], ['lumi-pure', 'radiance-c-serum'], ['gelee', 'radiance-c-serum'],
   ['arbutin', 'radiance-c-serum'], ['niacinamide', 'radiance-c-serum'], ['spot control', 'radiance-c-serum'], ['bright control', 'radiance-c-serum'],
   ['luminescence', 'lumi-bloom-arbutin'], ['radiance eye cream', 'lumi-bloom-arbutin'],
-  ['hydra balance', 'ceramide-night-restore'], ['calm balance', 'ceramide-night-restore'], ['fusion balance', 'ceramide-night-restore'],
+  ['hydra balance', 'ceramide-night-restore'], ['calm balance', 'ceramide-night-restore'],
   ['glyco', 'ceramide-night-restore'], ['aha', 'ceramide-night-restore'], ['bha', 'ceramide-night-restore'],
   ['cellular', 'active-lift'], ['bakuchiol', 'active-lift'], ['eye lift', 'active-lift'], ['age lift', 'active-lift'],
   ['active lift', 'age-lift'], ['ceramide', 'age-lift']
@@ -787,7 +787,7 @@ const EB_CAL = {
   boule: { jour: 19, produit: '16814926922073', nom: 'Évasion botanique', mini: 'https://elkhabskincare.github.io/elkhab-site/calendrier-mini-boule.webp' },
   // −30 % sur un soin de la sélection (pastille rouge sur ces soins, partout sur le site, ce jour-là)
   selections: {
-    4:  ['bright-control', 'age-lift', 'cellular-reveal', 'hydra-balance', 'gelee-lumibloom', 'fusion-balance'],
+    4:  ['bright-control', 'age-lift', 'cellular-reveal', 'hydra-balance', 'gelee-lumibloom'],
     22: ['calm-balance-jour', 'ceramide-night-restore', 'cellular-renew', 'lumibloom-niac-5', 'eye-lift', 'glyco-balance', 'bakuchiol-elixir']
   },
   bloom: ['gelee-lumibloom', 'lumibloom-niac-5']   // les autres soins des sélections sont des Balance
