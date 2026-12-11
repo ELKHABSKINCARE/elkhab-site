@@ -14,6 +14,18 @@
   var BASE = 'https://elkhabskincare.github.io/elkhab-site/';
   var SEUIL_LIVRAISON = 65;
   var COULEUR = { bloom: '#a65a63', balance: '#5f7149' };
+  var PAIEMENTS = [['cartes-bancaires','Cartes Bancaires'],['visa','Visa'],['master','Mastercard'],['apple-pay','Apple Pay'],['google-pay','Google Pay'],['shopify-pay','Shop Pay']];
+  /* ✏️ Offre en cours, même texte que le bandeau noir du site (menu-test.js). OFFRE = '' : retour à « Livraison offerte dès 65 € ». */
+  var OFFRE_TITRE = 'Offre de lancement';
+  var OFFRE = 'Livraison offerte et −10 % sur votre première commande';
+  function offreEnCours(){ return OFFRE; }
+  function encart(avant, montant, avecSoins, classe){
+    var o = offreEnCours(), t;
+    if(o) t = (avant ? avant + ' · ' : '') + '<b>' + esc(OFFRE_TITRE) + '</b> · ' + esc(o);
+    else t = (avant ? avant + ' · ' : '') + (montant >= SEUIL_LIVRAISON ? (avecSoins || '') + '<b>livraison offerte</b>' : 'Livraison offerte dès ' + SEUIL_LIVRAISON + '\u00a0€ d’achat');
+    return '<div class="mf-off' + (classe ? ' ' + classe : '') + '">' + t + '<div class="mf-sur"><span>Paiement sécurisé · Expédié sous 48\u00a0h</span><div class="mf-pay">'
+      + PAIEMENTS.map(function(x){ return '<img src="' + BASE + 'paiement-' + x[0] + '.svg" alt="' + x[1] + '" width="30" height="19">'; }).join('') + '</div></div></div>';
+  }
 
   /* ─── Les textes des mini-fiches (un bloc par soin) ─── */
   var MINI = {
@@ -433,6 +445,10 @@
   + '#ebmf .mf-off{background:#ebe5db;border-radius:10px;padding:11px 14px;font-size:11px;line-height:1.45;color:#2a2622;margin:0 46px 14px 0}'
   + '#ebmf .mf-k + .mf-off{margin-right:0}'
   + '#ebmf .mf-off b{font-weight:700}'
+  + '#ebmf .mf-sur{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 10px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(0,0,0,.07)}'
+  + '#ebmf .mf-sur span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#6b6259;white-space:nowrap}'
+  + '#ebmf .mf-pay{display:flex;gap:4px}'
+  + '#ebmf .mf-pay img{display:block;height:19px;width:auto}'
   + '#ebmf .mf-vgs{display:flex;gap:10px;margin-bottom:2px}'
   + '#ebmf .mf-vg{flex:1;border:1px solid rgba(0,0,0,.1);border-radius:14px;padding:6px;background:#f6f4f0;opacity:.55;cursor:pointer;transition:opacity .25s,border-color .25s}'
   + '#ebmf .mf-vg.on{border:1.5px solid #111;opacity:1}'
@@ -606,7 +622,7 @@
     if(R && R.variantId){
       var prixR = nb(R.prix);
       h += '<button type="button" class="mf-b2" data-routine="' + R.variantId + '"><span>AJOUTER LA ROUTINE COMPLÈTE</span><span>' + euros(prixR) + '</span></button>'
-        + '<div class="mf-eco">' + (somme - prixR >= 1 ? 'au lieu de <s>' + euros(somme) + '</s> · ' : '') + (prixR >= SEUIL_LIVRAISON ? '<b>livraison offerte</b>' : 'livraison offerte dès ' + SEUIL_LIVRAISON + '\u00a0€') + '</div>';
+        + '<div class="mf-eco">' + (somme - prixR >= 1 ? 'au lieu de <s>' + euros(somme) + '</s> · ' : '') + (prixR >= SEUIL_LIVRAISON || offreEnCours() ? '<b>livraison offerte</b>' : 'livraison offerte dès ' + SEUIL_LIVRAISON + '\u00a0€') + '</div>';
     }
     h += '</div><div class="mf-dur" style="margin-top:16px">' + insec(m.duree) + '</div>'
       + '<div class="mf-coll"><button type="button" class="mf-b" data-ajout="' + p.i + '"><span>AJOUTER ' + (/crème/i.test(m.type) ? 'LA CRÈME' : /yeux/i.test(m.type) ? 'LE SÉRUM' : 'LE SÉRUM') + '</span><span>' + euros(nb(d.prix)) + '</span></button>'
@@ -670,7 +686,7 @@
       var pc = produits[actif];
       h += '<div class="mf-k">L’ÉDITION DES FÊTES</div>'
         + '<div class="mf-vgs mf-4">' + produits.map(function(p, i){ return '<div class="mf-vg' + (i === actif ? ' on' : '') + '" data-vg="' + i + '" role="button" tabindex="0" aria-label="' + esc(p.d.nom) + '"><div class="mf-vph"><img src="' + photoCoffret(p) + '" alt="Coffret ' + esc(p.d.nom) + ' ELKHA.B"></div></div>'; }).join('') + '</div>'
-        + '<div class="mf-off mf-off2">Édition limitée · ' + (nb(pc.d.prix) >= SEUIL_LIVRAISON ? '<b>livraison offerte</b>' : 'livraison offerte dès ' + SEUIL_LIVRAISON + '\u00a0€') + '</div>'
+        + encart('Édition limitée', nb(pc.d.prix), '', 'mf-off2')
         + blocCoffret(pc);
       panneau.innerHTML = h;
       return;
@@ -679,7 +695,7 @@
       var cmMax = 0; produits.forEach(function(p){ if(p.m && p.m.cm > cmMax) cmMax = p.m.cm; });
       var n = NOMBRES[produits.length];
       h += '<div class="mf-k">LES ' + produits.length + ' SOINS DE LA VIDÉO</div>'
-        + '<div class="mf-off">' + (total >= SEUIL_LIVRAISON ? 'Avec les ' + n + ' soins : <b>livraison offerte</b>' : 'Livraison offerte dès ' + SEUIL_LIVRAISON + '\u00a0€') + '</div>'
+        + encart('', total, 'Avec les ' + n + ' soins : ')
         + '<div class="mf-vgs mf-duo">' + produits.map(function(p, i){
             var k = (p.m.cm && cmMax) ? p.m.cm / cmMax : 1;   // le plus grand soin remplit la vignette, l'autre à sa vraie taille à côté
             var img = p.m.cadrer ? '<img src="' + photoDe(p) + '" data-cadrer="1" data-frac="' + (.86 * k) + '" alt="' + esc(p.d.nom) + ' ELKHA.B">'
@@ -690,7 +706,7 @@
         + '<div class="mf-sep"></div>'
         + '<button type="button" class="mf-b' + (manque() < 0 ? '' : ' off') + '" data-ajout="tout"><span>' + (manque() < 0 ? 'AJOUTER LES ' + n.toUpperCase() + ' SOINS' : esc(produits[manque()].m.choisir.toUpperCase())) + '</span><span>' + euros(total) + '</span></button>';
     } else {
-      h += '<div class="mf-off">Livraison offerte dès ' + SEUIL_LIVRAISON + ' € d’achat</div>' + blocProduit(produits[0], false);
+      h += encart('', 0) + blocProduit(produits[0], false);
     }
     panneau.innerHTML = h;
     cadrer();
