@@ -60,6 +60,9 @@ function ecrireCookie(nom, valeur, jours){
   document.cookie = nom + '=' + encodeURIComponent(valeur) + '; max-age=' + Math.round(jours * 86400) + '; path=/' + domaine + '; SameSite=Lax';
 }
 if(!test && (lireCookie('ebn_inscrite') || lireCookie('ebn_ferme'))) return;
+/* Arrivée depuis une newsletter (liens Shopify Messaging : utm_medium=email / utm_source=shopify_email, ou ?cercle=1) :
+   elle fait déjà partie du cercle → la fenêtre ne s'ouvre pas, ni maintenant ni plus tard, sur tous les sites elkhab.com */
+if(!test && /[?&](utm_medium=e-?mail|utm_source=shopify_email|cercle=1)(&|#|$)/i.test(location.search)){ ecrireCookie('ebn_inscrite', '1', 3650); return; }
 
 function esc(t){ return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
