@@ -74,8 +74,19 @@
     {id:"article-peau-qui-tiraille", name:"Peau qui tiraille", hint:"Manque de nutrition ou d'hydratation ?", keywords:["tiraille","nutrition","hydratation","inconfort","peau seche"]},
     {id:"article-teint-terne", name:"Teint terne", hint:"Pourquoi la peau perd son éclat ?", keywords:["teint terne","eclat","fatigue","pollution"]},
     {id:"article-naturel-synthetique", name:"Naturel ou synthétique", hint:"Qu'est-ce qui est vraiment mieux pour votre peau ?", keywords:["naturel","synthetique","bio","chimique","ingredients","composition"]},
-    {id:"article-routine-matin", name:"Routine du matin", hint:"Dans quel ordre appliquer ses soins ?", keywords:["routine","matin","ordre","application","etapes"]}
-  ];
+    {id:"article-routine-matin", name:"Routine du matin", hint:"Dans quel ordre appliquer ses soins ?", keywords:["routine","matin","ordre","application","etapes"]},
+    {id:"produits-routine", name:"Moins, mais mieux", hint:"Faut-il vraiment autant de produits dans sa routine ?", keywords:["routine","minimalisme","simplifier","produits","combien"]},
+    {id:"article-pdrn-vegan", name:"PDRN vegan", hint:"Quand la science réinvente le soin anti-âge", keywords:["pdrn","pdrn vegan","adn de saumon","glass skin","anti-age","regeneration","lumi-glow","actif"]},
+    // ⏰ articles programmés : « des » = date de sortie, ils n'apparaissent dans la recherche qu'à partir de ce jour
+    {id:"article-exfolier-peau-sensible", des:"2027-01-05", name:"Exfolier une peau sensible", hint:"AHA et BHA, faut-il oser ?", keywords:["exfolier","exfoliation","exfoliant","aha","bha","acide glycolique","acide salicylique","acide lactique","peau sensible","grain de peau","peeling","gommage"]},
+    {id:"article-routine-anti-age-40-ans", des:"2027-01-19", name:"Routine anti-âge à 40 ans", hint:"Quelle routine adopter, et faut-il multiplier les soins ?", keywords:["anti-age","40 ans","quarantaine","rides","fermete","collagene","peptides","contour des yeux","routine"]},
+    {id:"article-rougeurs-hiver", des:"2027-02-02", name:"Rougeurs et peau sensible en hiver", hint:"Pourquoi la peau réagit-elle davantage ?", keywords:["rougeurs","rougeur","peau sensible","peau reactive","hiver","froid","barriere cutanee","ceramides","rosacee"]},
+    {id:"article-taches-brunes", des:"2027-02-16", name:"Taches brunes", hint:"Comprendre leur apparition et retrouver un teint plus uniforme", keywords:["taches","taches brunes","taches pigmentaires","hyperpigmentation","melasma","teint uniforme","acide kojique","arbutine","protection solaire"]}
+  ].filter(function(a){
+    var m = /[?&]date=(\d{4}-\d{2}-\d{2})/.exec(location.search), d = new Date();
+    var auj = m ? m[1] : d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    return !a.des || a.des <= auj;
+  });
 
   /* ✏️ COFFRETS DES FÊTES : visibles dans la recherche jusqu'à cette date (heure de Paris), puis ils disparaissent tout seuls */
   var FETES_FIN = "2027-01-01T00:00:00+01:00";

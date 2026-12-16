@@ -86,7 +86,22 @@ var ARTICLES = [
     photo: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Lumi_Eyes_gris_1.png?v=1791354936" },
   { id: "article-pdrn-vegan",          section: "",        etiquette: "Actifs", gamme: "bloom", titre: "PDRN vegan",                 question: "Quand la science réinvente le soin anti-âge",
     intro: "Longtemps associé à la médecine esthétique, le PDRN trouve aujourd'hui sa place dans nos routines. Star de la skincare coréenne, il est devenu l'un des actifs phares de la tendance « glass skin ».",
-    photo: "https://elkhabskincare.github.io/elkhab-site/journal-pdrn-vegan-lumi-glow.png" }
+    photo: "https://elkhabskincare.github.io/elkhab-site/journal-pdrn-vegan-lumi-glow.png" },
+  // ⏰ ARTICLES PROGRAMMÉS : « des » = date de sortie (AAAA-MM-JJ). Avant cette date, l'article et sa carte
+  //    n'existent pas sur la page ; le jour venu, il apparaît tout seul et passe « À la une ».
+  //    Essai avant la date : journal.elkhab.com/?date=2027-01-05
+  { id: "article-exfolier-peau-sensible", des: "2027-01-05", section: "routine", gamme: "balance", titre: "Exfolier une peau sensible", question: "AHA et BHA, faut-il oser ?",
+    intro: "Une peau sensible peut-elle profiter des bienfaits de l'exfoliation sans être fragilisée ? Oui, à condition de choisir les bons actifs et de respecter son équilibre.",
+    photo: "https://elkhabskincare.github.io/elkhab-site/journal-exfolier-peau-sensible.png" },
+  { id: "article-routine-anti-age-40-ans", des: "2027-01-19", section: "routine", gamme: "balance", titre: "Routine anti-âge à 40 ans", question: "Quelle routine adopter, et faut-il multiplier les soins ?",
+    intro: "À 40 ans, la peau évolue. Elle peut perdre en fermeté, marquer davantage les traits et présenter un teint moins lumineux. Faut-il pour autant multiplier les soins ? Pas nécessairement.",
+    photo: "https://elkhabskincare.github.io/elkhab-site/journal-routine-anti-age-40-ans.png" },
+  { id: "article-rougeurs-hiver",      des: "2027-02-02", section: "besoins", gamme: "balance", titre: "Rougeurs et peau sensible en hiver", question: "Pourquoi la peau réagit-elle davantage ?",
+    intro: "Joues qui rougissent, tiraillements, sensations d'inconfort… En hiver, la peau semble parfois perdre sa capacité à se défendre. Le froid n'est pas le seul responsable.",
+    photo: "https://elkhabskincare.github.io/elkhab-site/journal-rougeurs-hiver.png" },
+  { id: "article-taches-brunes",       des: "2027-02-16", section: "besoins", titre: "Taches brunes", question: "Comprendre leur apparition et retrouver un teint plus uniforme",
+    intro: "Elles apparaissent parfois après une exposition au soleil ou au fil des années. Pourquoi se forment-elles, et comment prendre soin d'une peau qui en présente ?",
+    photo: "https://elkhabskincare.github.io/elkhab-site/journal-taches-brunes.png" }
 ];
 
 /* ┌─────────────────────────────────────────────────────────────────────┐
@@ -95,6 +110,36 @@ var ARTICLES = [
 
 if(window.ebJournalCharge) return;
 window.ebJournalCharge = true;
+
+/* ─── ARTICLES PROGRAMMÉS ───
+   Avant sa date, un article est retiré de la liste ET sa section est retirée de la page
+   (ni les clientes ni Google ne le voient). Le dernier article sorti passe « À la une » ;
+   l'ancien article à la une retrouve sa carte dans sa rubrique (champ « etiquette »). */
+var AUJ = (function(){
+  var m = /[?&]date=(\d{4}-\d{2}-\d{2})/.exec(location.search); if(m) return m[1];
+  var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+})();
+var PAS_SORTIS = ARTICLES.filter(function(a){ return a.des && a.des > AUJ; }).map(function(a){ return a.id; });
+ARTICLES = ARTICLES.filter(function(a){ return !(a.des && a.des > AUJ); });
+var DEJA_SORTIS = ARTICLES.filter(function(a){ return a.des; }).sort(function(x, y){ return x.des < y.des ? -1 : 1; });
+if(DEJA_SORTIS.length) A_LA_UNE = DEJA_SORTIS[DEJA_SORTIS.length - 1].id;
+ARTICLES.forEach(function(a){
+  if(!a.section && a.etiquette && a.id !== A_LA_UNE){
+    for(var i = 0; i < SECTIONS.length; i++){ if(SECTIONS[i].nom === a.etiquette) a.section = SECTIONS[i].cle; }
+  }
+  if(a.id === A_LA_UNE && a.section){ a.etiquette = a.etiquette || nomSection(a.section); a.section = ''; }
+});
+function retirerPasSortis(){
+  PAS_SORTIS.forEach(function(id){
+    var s = document.getElementById(id + '-section') || document.querySelector('section#' + id);
+    if(s && s.parentNode) s.parentNode.removeChild(s);
+  });
+  if(PAS_SORTIS.indexOf(location.hash.replace('#', '')) !== -1){
+    try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+  }
+}
+retirerPasSortis();
+document.addEventListener('DOMContentLoaded', retirerPasSortis);
 
 var CSS = ""
 /* Accueil du Journal */
