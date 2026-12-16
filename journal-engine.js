@@ -245,9 +245,19 @@ var CSS = ""
 + "@media (min-width:900px){.ebjd{padding:84px 40px}.ebjd-q{font-size:28px}}"
 + "@media (prefers-reduced-motion:reduce){.ebja.go *,.ebja.go ~ *,.ebjm-ph img{animation:none !important;transition:none !important}}"
 /* Bouton Fermer des articles */
-+ ".eb-journal-close{position:fixed;top:80px;right:24px;z-index:9999;background:#f5f4f0;border:1px solid rgba(20,20,20,.35);width:38px;height:38px;border-radius:50%;display:none;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:20px;font-weight:300;color:#000;cursor:pointer;transition:transform .2s ease;-webkit-tap-highlight-color:transparent}"
++ ".eb-journal-close{display:none;align-items:center;justify-content:center;flex:none;width:40px;height:40px;padding:0;background:transparent;border:0;color:#000;cursor:pointer;transition:opacity .2s ease;-webkit-tap-highlight-color:transparent}"
++ ".eb-journal-close svg{display:block;width:26px;height:26px}"
 + ".eb-journal-close.visible{display:flex}"
-+ ".eb-journal-close:hover{transform:scale(1.1)}";
++ ".eb-journal-close:hover{opacity:.6}"
+/* Si la barre du menu n'est pas là, la croix reste en haut à droite de l'écran */
++ ".eb-journal-close:not(.eb-jc-barre){position:fixed;top:80px;right:24px;z-index:9999}"
+/* Ordinateur : la croix se place après le panier, dans la barre du menu */
++ "@media (min-width:1000px){.eb-navbar .eb-journal-close{order:1;margin-left:-9px;margin-right:-7px}}"
+/* Petits écrans d'ordinateur : pendant la lecture d'un article, le lien « Leur expérience » (sous 1240 px)
+   et le lien Calendrier (sous 1440 px) laissent leur place à la croix, sinon les liens touchent le logo.
+   Le calendrier flottant reste visible en bas à droite. */
++ "@media (min-width:1000px) and (max-width:1239px){html.eb-jc-ouvert .eb-navbar .ebm-d > a:last-child{display:none !important}}"
++ "@media (max-width:1439px){html.eb-jc-ouvert .eb-navbar .ebm-t.ebm-cal{display:none !important}}";
 
 /* Filtres : une règle par section */
 SECTIONS.forEach(function(s){
@@ -417,8 +427,18 @@ function boutonFermer(){
   var STORE_KEY = 'eb_close_stack';
   var btn = document.createElement('div');
   btn.className = 'eb-journal-close';
-  btn.innerHTML = '&times;';
+  btn.setAttribute('role', 'button');
+  btn.setAttribute('aria-label', "Fermer l'article");
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg>';
   document.body.appendChild(btn);
+  // La croix se range dans la barre du menu, juste à côté du panier : elle disparaît et revient avec le menu,
+  // et ne passe jamais sur le texte de l'article (téléphone : avant le panier ; ordinateur : après le panier).
+  (function ancrer(n){
+    var droite = document.querySelector('.eb-navbar .ebm-droite');
+    var panier = droite && droite.querySelector(':scope > .eb-navbar-cart');
+    if(panier){ droite.insertBefore(btn, panier); btn.classList.add('eb-jc-barre'); return; }
+    if(n > 0) setTimeout(function(){ ancrer(n - 1); }, 200);
+  })(40);
 
   function ebP(name){
     if(typeof window.ebGetParam === 'function') return window.ebGetParam(name);
@@ -475,6 +495,7 @@ function boutonFermer(){
   function verifier(){
     var h = courant();
     btn.classList.toggle('visible', suivie(h));
+    document.documentElement.classList.toggle('eb-jc-ouvert', suivie(h));
     if(pile.length && h === pile[pile.length - 1].from){ pile.pop(); sauver(); }
   }
 
