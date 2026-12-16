@@ -1,4 +1,6 @@
 // © 2026 ELKHA.B — Tous droits réservés. Reproduction interdite.
+// Livraison offerte sans minimum jusqu'au 31 janv. 2027 minuit, ensuite dès 65 € (test : ?date=2027-02-01)
+function ebLivraisonOfferte(){ var q=(location.search.match(/[?&]date=(\d{4}-\d{2}-\d{2})/)||[])[1]; var t=q?Date.parse(q+'T12:00:00+01:00'):Date.now(); return t<Date.parse('2027-02-01T00:00:00+01:00'); }
 (function(){
   // ==========================================================================
   // ELKHA.B — Fiches produits en panneau
@@ -1409,7 +1411,7 @@
         // petite ligne sous le bouton : « mention » de la version choisie, sinon le rappel de livraison
         // (pendant une promotion datée, la phrase de la promo remplace « Au lieu de … achetés séparément » : un seul prix barré)
         var avantLivraison = data.prixAvant ? '<span class="eb-fp-eco eb-fp-bw">' + esc((data.promo && data.promo.texte) || '') + '</span>' : prixSepares(data);
-        h += '<p class="eb-fp-ship">' + (variantes.length && variantes[dep].mention ? esc(variantes[dep].mention) : avantLivraison + 'Livraison offerte') + '</p>';
+        h += '<p class="eb-fp-ship">' + (variantes.length && variantes[dep].mention ? esc(variantes[dep].mention) : avantLivraison + (ebLivraisonOfferte() ? 'Livraison offerte' : 'Livraison offerte dès 65\u00a0€')) + '</p>';
         h += '<p class="eb-fp-rass">Expédié sous 48 h · Paiement sécurisé</p>';
         h += clipsHTML(id);
       }
@@ -1533,7 +1535,7 @@
       var ids = a.soins.map(function(id){ var f = window.EB_PRODUITS[id]; return f && f.variantId; }).filter(Boolean);
       if(ids.length === a.soins.length){
         h += '<button type="button" class="eb-fp-buy eb-fp-accord-buy eb-fp-duo-buy" data-variant-ids="' + esc(ids.join(',')) + '">Ajouter les deux au panier' + (a.prix ? ' <span class="eb-produit-add-price">— ' + esc(a.prix) + '</span>' : '') + '</button>';
-        h += '<p class="eb-fp-ship">Complétez votre rituel ' + (data.gamme === 'balance' ? 'Balance' : 'Bloom') + ', la livraison vous est offerte</p>';
+        h += '<p class="eb-fp-ship">Complétez votre rituel ' + (data.gamme === 'balance' ? 'Balance' : 'Bloom') + (ebLivraisonOfferte() ? ', la livraison vous est offerte' : ', livraison offerte dès 65\u00a0€') + '</p>';
       }
     } else if(a){
       h += '<hr class="eb-fp-sep">';
@@ -1572,7 +1574,7 @@
       var idAccord = variantesAccord.length ? variantesAccord[0].variantId : a.variantId;
       if(idAccord){
         h += boutonAchat(idAccord, a.prix || (ficheAccord && ficheAccord.prix), 'eb-fp-accord-buy');
-        h += '<p class="eb-fp-ship">Complétez votre rituel ' + (data.gamme === 'balance' ? 'Balance' : 'Bloom') + ', la livraison vous est offerte</p>';
+        h += '<p class="eb-fp-ship">Complétez votre rituel ' + (data.gamme === 'balance' ? 'Balance' : 'Bloom') + (ebLivraisonOfferte() ? ', la livraison vous est offerte' : ', livraison offerte dès 65\u00a0€') + '</p>';
       }
     }
 

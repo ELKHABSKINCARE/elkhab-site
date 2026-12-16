@@ -388,8 +388,10 @@ function calendrierFlottant(){
 
 /* ─── Bandeau noir de l'offre en cours, en haut de tous les sites (au-dessus du menu) ───
    ✏️ Pour l'enlever : ANNONCE = "" ; pour changer le texte : modifier les deux lignes ci-dessous */
-var ANNONCE_TITRE = "Offre de lancement";
-var ANNONCE = "Livraison offerte et −10 % sur votre première commande";
+/* Offre de lancement jusqu'au 31 janv. 2027 minuit, puis offre de bienvenue (−10 % seulement, livraison offerte dès 65 €). Test : ?date=2027-02-01 */
+function ebLivraisonOfferte(){ var q=(location.search.match(/[?&]date=(\d{4}-\d{2}-\d{2})/)||[])[1]; var t=q?Date.parse(q+'T12:00:00+01:00'):Date.now(); return t<Date.parse('2027-02-01T00:00:00+01:00'); }
+var ANNONCE_TITRE = ebLivraisonOfferte() ? "Offre de lancement" : "Offre de bienvenue";
+var ANNONCE = ebLivraisonOfferte() ? "Livraison offerte et −10 % sur votre première commande" : "−10 % sur votre première commande";
 function bandeauOffre(){
   if(!ANNONCE || document.getElementById('ebAnnonce')) return;
   var st=document.createElement('style');

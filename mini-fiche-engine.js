@@ -16,12 +16,15 @@
   var COULEUR = { bloom: '#a65a63', balance: '#5f7149' };
   var PAIEMENTS = [['cartes-bancaires','Cartes Bancaires'],['visa','Visa'],['master','Mastercard'],['apple-pay','Apple Pay'],['google-pay','Google Pay'],['shopify-pay','Shop Pay']];
   /* ✏️ Offre en cours, même texte que le bandeau noir du site (menu-test.js). OFFRE = '' : retour à « Livraison offerte dès 65 € ». */
-  var OFFRE_TITRE = 'Offre de lancement';
-  var OFFRE = 'Livraison offerte et −10 % sur votre première commande';
+  /* Jusqu'au 31 janv. 2027 minuit : offre de lancement ; ensuite offre de bienvenue (−10 %) et livraison offerte dès 65 €. Test : ?date=2027-02-01 */
+  function ebLivraisonOfferte(){ var q=(location.search.match(/[?&]date=(\d{4}-\d{2}-\d{2})/)||[])[1]; var t=q?Date.parse(q+'T12:00:00+01:00'):Date.now(); return t<Date.parse('2027-02-01T00:00:00+01:00'); }
+  var LIVRAISON_OFFERTE = ebLivraisonOfferte();
+  var OFFRE_TITRE = LIVRAISON_OFFERTE ? 'Offre de lancement' : 'Offre de bienvenue';
+  var OFFRE = LIVRAISON_OFFERTE ? 'Livraison offerte et −10 % sur votre première commande' : '−10 % sur votre première commande';
   function offreEnCours(){ return OFFRE; }
   function encart(avant, montant, avecSoins, classe){
     var o = offreEnCours(), t;
-    if(o) t = (avant ? avant + ' · ' : '') + '<b>' + esc(OFFRE_TITRE) + '</b> · ' + esc(o);
+    if(o) t = (avant ? avant + ' · ' : '') + '<b>' + esc(OFFRE_TITRE) + '</b> · ' + esc(o) + (LIVRAISON_OFFERTE ? '' : (montant >= SEUIL_LIVRAISON ? ' · livraison offerte' : ' · livraison offerte dès ' + SEUIL_LIVRAISON + '\u00a0€'));
     else t = (avant ? avant + ' · ' : '') + (montant >= SEUIL_LIVRAISON ? (avecSoins || '') + '<b>livraison offerte</b>' : 'Livraison offerte dès ' + SEUIL_LIVRAISON + '\u00a0€ d’achat');
     return '<div class="mf-off' + (classe ? ' ' + classe : '') + '">' + t + '<div class="mf-sur"><span>Paiement sécurisé · Expédié sous 48\u00a0h</span><div class="mf-pay">'
       + PAIEMENTS.map(function(x){ return '<img src="' + BASE + 'paiement-' + x[0] + '.svg" alt="' + x[1] + '" width="30" height="19">'; }).join('') + '</div></div></div>';
@@ -635,7 +638,7 @@
     if(R && R.variantId){
       var prixR = nb(R.prix);
       h += '<button type="button" class="mf-b2" data-routine="' + R.variantId + '"><span>AJOUTER LA ROUTINE COMPLÈTE</span><span>' + euros(prixR) + '</span></button>'
-        + '<div class="mf-eco">' + (somme - prixR >= 1 ? 'au lieu de <s>' + euros(somme) + '</s> · ' : '') + (prixR >= SEUIL_LIVRAISON || offreEnCours() ? '<b>livraison offerte</b>' : 'livraison offerte dès ' + SEUIL_LIVRAISON + '\u00a0€') + '</div>';
+        + '<div class="mf-eco">' + (somme - prixR >= 1 ? 'au lieu de <s>' + euros(somme) + '</s> · ' : '') + (prixR >= SEUIL_LIVRAISON || LIVRAISON_OFFERTE ? '<b>livraison offerte</b>' : 'livraison offerte dès ' + SEUIL_LIVRAISON + '\u00a0€') + '</div>';
     }
     h += '</div><div class="mf-dur" style="margin-top:16px">' + insec(m.duree) + '</div>'
       + '<div class="mf-coll"><button type="button" class="mf-b" data-ajout="' + p.i + '"><span>AJOUTER ' + (/crème/i.test(m.type) ? 'LA CRÈME' : /yeux/i.test(m.type) ? 'LE SÉRUM' : 'LE SÉRUM') + '</span><span>' + euros(nb(d.prix)) + '</span></button>'

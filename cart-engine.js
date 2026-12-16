@@ -549,8 +549,11 @@ function ebFormatPrice(amount){
 const EB_SEUIL_LIVRAISON = 65;
 // ✏️ OFFRE DE LANCEMENT : livraison offerte sans minimum (réglée dans Shopify) et code de bienvenue
 //    ajouté tout seul au panier (une fois par cliente, vérifié par Shopify au paiement).
-//    Mettre false à la fin de l'offre : la barre « Plus que X € » revient et le code n'est plus ajouté.
-const EB_OFFRE_LANCEMENT = true;
+//    Livraison offerte sans minimum jusqu'au 31 janv. 2027 minuit (puis barre « Plus que X € » et seuil de 65 €).
+//    Le code de bienvenue, lui, continue d'être ajouté tout seul. Test : ?date=2027-02-01
+function ebLivraisonOfferte(){ var q=(location.search.match(/[?&]date=(\d{4}-\d{2}-\d{2})/)||[])[1]; var t=q?Date.parse(q+'T12:00:00+01:00'):Date.now(); return t<Date.parse('2027-02-01T00:00:00+01:00'); }
+const EB_OFFRE_LANCEMENT = ebLivraisonOfferte();
+const EB_NOM_OFFRE = EB_OFFRE_LANCEMENT ? 'offre de lancement' : 'offre de bienvenue';
 const EB_CODE_BIENVENUE = 'BIENVENUE10';
 
 function ebCartLivraison(sousTotal){
@@ -1144,7 +1147,7 @@ function ebCartPromoZone(cart, reduction){
         } else if(c && dc && dc.applicable){
           const c2 = await ebEnFile(function(){ return ebCartSetCode(codesAvant); }); if(c2) ebRenderCart(c2);
           champ.value = '';
-          err.textContent = 'Votre offre de lancement est plus avantageuse, nous l\'avons gardée pour vous.';
+          err.textContent = 'Votre ' + EB_NOM_OFFRE + ' est plus avantageuse, nous l\'avons gardée pour vous.';
           err.classList.add('doux'); err.style.display = 'block';
         } else {
           if(c){ const c2 = await ebEnFile(function(){ return ebCartSetCode(codesAvant); }); if(c2) ebRenderCart(c2); }
@@ -1179,7 +1182,7 @@ function ebCartPromoZone(cart, reduction){
   const autoActif = ebCartCodeActif === EB_CODE_BIENVENUE;   // offre automatique : jamais montrée comme un code
   calLigne.style.display = (calActif || autoActif) ? 'block' : 'none';
   if(calActif) calLigne.innerHTML = 'Surprise du calendrier appliquée' + (reduction > 0 ? ' · <strong>−' + ebFormatPrice(reduction) + '</strong>' : '');
-  else if(autoActif) calLigne.innerHTML = 'Offre de lancement appliquée' + (reduction > 0 ? ' · <strong>−' + ebFormatPrice(reduction) + '</strong>' : '');
+  else if(autoActif) calLigne.innerHTML = (EB_OFFRE_LANCEMENT ? 'Offre de lancement' : 'Offre de bienvenue') + ' appliquée' + (reduction > 0 ? ' · <strong>−' + ebFormatPrice(reduction) + '</strong>' : '');
   const codeCliente = !!ebCartCodeActif && !calActif && !autoActif;
   zone.classList.toggle('applique', codeCliente);
   const champ = zone.querySelector('.eb-cart-promo-form input'), btn = zone.querySelector('.eb-cart-promo-form button');
@@ -1347,7 +1350,7 @@ function ebRenderCart(cart, attemptsLeft){
 // La surprise du calendrier (si la cliente a joué) est comparée ensuite : le plus avantageux est gardé.
 let ebBienvenueTente = {};
 function ebBienvenueSync(cart){
-  if(!EB_OFFRE_LANCEMENT || !cart || !cartId || !cart.lines.edges.length) return;
+  if(!cart || !cartId || !cart.lines.edges.length) return;
   if((cart.discountCodes || []).length) return;
   if(ebCalSession('eb_bienvenue_non') === '1') return;
   if(ebCalAchats(cart) === 0) return;
