@@ -92,16 +92,16 @@ var ARTICLES = [
   //    Essai avant la date : journal.elkhab.com/?date=2027-01-05
   { id: "article-exfolier-peau-sensible", des: "2027-01-05", section: "routine", gamme: "balance", titre: "Exfolier une peau sensible", question: "AHA et BHA, faut-il oser ?",
     intro: "Une peau sensible peut-elle profiter des bienfaits de l'exfoliation sans être fragilisée ? Oui, à condition de choisir les bons actifs et de respecter son équilibre.",
-    photo: "https://elkhabskincare.github.io/elkhab-site/journal-exfolier-peau-sensible.png" },
+    photo: "https://cdn.shopify.com/s/files/1/1016/8683/7593/files/Gros_plan_beaute_peau_radieuse.png?v=1793813098" },
   { id: "article-routine-anti-age-40-ans", des: "2027-01-19", section: "routine", gamme: "balance", titre: "Routine anti-âge à 40 ans", question: "Quelle routine adopter, et faut-il multiplier les soins ?",
     intro: "À 40 ans, la peau évolue. Elle peut perdre en fermeté, marquer davantage les traits et présenter un teint moins lumineux. Faut-il pour autant multiplier les soins ? Pas nécessairement.",
-    photo: "https://elkhabskincare.github.io/elkhab-site/journal-routine-anti-age-40-ans.png" },
+    photo: "https://elkhabskincare.github.io/elkhab-site/journal-une-routine-anti-age-40-ans.png" },
   { id: "article-rougeurs-hiver",      des: "2027-02-02", section: "besoins", gamme: "balance", titre: "Rougeurs et peau sensible en hiver", question: "Pourquoi la peau réagit-elle davantage ?",
     intro: "Joues qui rougissent, tiraillements, sensations d'inconfort… En hiver, la peau semble parfois perdre sa capacité à se défendre. Le froid n'est pas le seul responsable.",
-    photo: "https://elkhabskincare.github.io/elkhab-site/journal-rougeurs-hiver.png" },
+    photo: "https://elkhabskincare.github.io/elkhab-site/journal-une-rougeurs-hiver.png" },
   { id: "article-taches-brunes",       des: "2027-02-16", section: "besoins", titre: "Taches brunes", question: "Comprendre leur apparition et retrouver un teint plus uniforme",
     intro: "Elles apparaissent parfois après une exposition au soleil ou au fil des années. Pourquoi se forment-elles, et comment prendre soin d'une peau qui en présente ?",
-    photo: "https://elkhabskincare.github.io/elkhab-site/journal-taches-brunes.png" }
+    photo: "https://elkhabskincare.github.io/elkhab-site/journal-une-taches-brunes.png" }
 ];
 
 /* ┌─────────────────────────────────────────────────────────────────────┐
