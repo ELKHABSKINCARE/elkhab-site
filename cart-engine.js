@@ -436,6 +436,10 @@ async function ebCartAddLine(variantId, quantity, attributs){
         try { return await ebCartAddLine(variantId, quantity, attributs); } finally { ebCartAddLine.essai = false; }
       }
       console.error('ELKHA.B panier — Shopify a refusé l\'ajout deux fois', result);
+      // Un ancien panier peut refuser tout nouvel ajout (ex. panier créé avant un changement de produits).
+      // Pour un ajout de la cliente (sans attribut du calendrier), on repart d'un panier neuf
+      // en y remettant ses soins et ses codes.
+      if(!attributs) return ebCartRecreer(existe, variantId, quantity);
       return null;
     }
     console.error('ELKHA.B panier — le panier n\'existe plus, on en crée un nouveau', result);
@@ -501,6 +505,40 @@ async function ebUrlPaiementAvecChoix(){
     const c = r && r.data && r.data.cart;
     return (c && c.checkoutUrl && c.totalQuantity > 0) ? c.checkoutUrl : null;
   } catch(e){ return null; }
+}
+
+// Crée un panier neuf : le soin demandé, puis les soins et les codes de l'ancien panier (ceux que Shopify accepte).
+// L'ancien panier n'est abandonné que si le nouveau a bien été créé.
+async function ebCartRecreer(ancien, variantId, quantity){
+  try {
+    const lignes = ((ancien && ancien.lines && ancien.lines.edges) || []).map(function(e){ return e.node; })
+      .filter(function(l){ return l && l.merchandise && l.merchandise.id; });
+    const codes = ((ancien && ancien.discountCodes) || []).map(function(d){ return d.code; }).filter(Boolean);
+    const mutation = `mutation cartCreate($input: CartInput!) {
+      cartCreate(input: $input) { cart { ${CART_FIELDS} } userErrors { field message } }
+    }`;
+    const res = await shopifyFetch(mutation, { input: { lines: [{ quantity: quantity, merchandiseId: 'gid://shopify/ProductVariant/' + variantId }], discountCodes: codes } });
+    let cart = res && res.data && res.data.cartCreate && res.data.cartCreate.cart;
+    if(!cart){ console.error('ELKHA.B panier — nouveau panier refusé aussi', res); return null; }
+    const ancienId = cartId;
+    cartId = cart.id;
+    for(const l of lignes){
+      const ligne = { quantity: l.quantity, merchandiseId: l.merchandise.id };
+      const attrs = (l.attributes || []).map(function(a){ return { key: a.key, value: a.value }; });
+      if(attrs.length) ligne.attributes = attrs;
+      const r = await shopifyFetch(`mutation cartLinesAdd($cartId: ID!, $lines: [CartLineInput!]!) {
+        cartLinesAdd(cartId: $cartId, lines: $lines) { cart { ${CART_FIELDS} } userErrors { field message } }
+      }`, { cartId: cartId, lines: [ligne] });
+      const c = r && r.data && r.data.cartLinesAdd && r.data.cartLinesAdd.cart;
+      if(c) cart = c; else console.error('ELKHA.B panier — un soin de l\'ancien panier n\'a pas pu être repris', l.merchandise.id, r);
+    }
+    console.error('ELKHA.B panier — ancien panier remplacé', ancienId, '→', cartId);
+    ebCartMemoriser(cartId);
+    return cart;
+  } catch(err){
+    console.error('ELKHA.B panier — erreur en recréant le panier', err);
+    return null;
+  }
 }
 
 async function ebCartFetch(){
