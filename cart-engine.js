@@ -1602,10 +1602,11 @@ document.addEventListener('click', function(e){
   if(typeof EB_EST_TEST !== 'undefined' && EB_EST_TEST) return;
   if(!/(^|\.)elkhab\.com$/.test(location.hostname)) return;
   try {
+    // mémorisé pour tous les sites elkhab.com à la fois (bloom, balance, calendrier…)
     var moi = new URLSearchParams(location.search).get('moi');
-    if(moi === 'elkhab') localStorage.setItem('eb_suivi_moi', '1');
-    if(moi === '0') localStorage.removeItem('eb_suivi_moi');
-    if(localStorage.getItem('eb_suivi_moi') === '1') return;
+    if(moi === 'elkhab') document.cookie = 'eb_suivi_moi=1; domain=.elkhab.com; path=/; max-age=315360000; SameSite=Lax; Secure';
+    if(moi === '0') document.cookie = 'eb_suivi_moi=; domain=.elkhab.com; path=/; max-age=0; SameSite=Lax; Secure';
+    if(moi !== '0' && /(^|;\s*)eb_suivi_moi=1/.test(document.cookie)) return;
   } catch(e){}
   if(navigator.webdriver) return;
 
@@ -1660,7 +1661,7 @@ document.addEventListener('click', function(e){
       try {
         (cart.lines.edges || []).forEach(function(e){
           var m = e.node.merchandise;
-          if(m && String(m.id).split('/').pop() === String(variantId)) nom = m.product.title + (m.title && m.title !== 'Default Title' ? ' · ' + m.title : '');
+          if(m && String(m.id).split('/').pop() === String(variantId)) nom = m.product.title + (m.title && !/^default/i.test(m.title) ? ' · ' + m.title : '');
         });
       } catch(e){}
       envoyer('ajout', nom + (cart ? '' : ' (refusé)'));
