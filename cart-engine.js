@@ -517,7 +517,7 @@ async function ebCartFetch(){
   return result.data && result.data.cart;
 }
 
-function ebCartAddItem(variantId, quantity){ return ebEnFile(function(){ return ebCartAddItemDirect(variantId, quantity); }); }
+function ebCartAddItem(variantId, quantity){ const p = ebEnFile(function(){ return ebCartAddItemDirect(variantId, quantity); }); if(window.ebSuiviAjout) window.ebSuiviAjout(variantId, p); return p; }
 async function ebCartAddItemDirect(variantId, quantity){
   quantity = quantity || 1;
   try {
@@ -1453,6 +1453,7 @@ document.addEventListener('DOMContentLoaded', function(){
   const checkoutBtn = document.getElementById('ebCheckout');
 
   function openCart(){
+    if(window.ebSuivi) window.ebSuivi('panier', '');
     cartPanel.classList.add('open');
     cartBackdrop.classList.add('open');
   }
@@ -1478,6 +1479,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
   if(checkoutBtn){
     checkoutBtn.addEventListener('click', async function(){
+      if(window.ebSuivi){ let t = ''; try { t = ebDernierPanier && ebDernierPanier.cost ? String(ebDernierPanier.cost.totalAmount.amount).replace('.', ',') + ' €' : ''; } catch(err){} window.ebSuivi('paiement', t); }
       const originalText = checkoutBtn.textContent;
       checkoutBtn.textContent = 'CHARGEMENT...';
       checkoutBtn.disabled = true;
@@ -1586,4 +1588,83 @@ document.addEventListener('click', function(e){
   s.async = true;
   s.setAttribute('data-eb-newsletter', '1');
   (document.head || document.documentElement).appendChild(s);
+})();
+
+/* ─── Suivi anonyme du parcours boutique (visite, fiche, ajout au panier, panier, paiement) ───
+   Chaque étape est notée dans la feuille Google « ELKHA.B — Suivi du parcours boutique ».
+   Aucune donnée personnelle : ni e-mail, ni nom, ni adresse IP, aucun cookie.
+   Pour ne pas compter ses propres visites : ouvrir une fois n'importe quelle page avec ?moi=elkhab
+   (et ?moi=0 pour annuler). */
+(function(){
+  var URL_SUIVI = 'https://script.google.com/macros/s/AKfycbxrZccnH3FtVgT5-0N0VmshjgsdCMGrRjbnQQwnieQ1k1bzrNlNGt3g42NPb076QHyq/exec';
+  if(window.ebSuiviCharge || !/^https:\/\/script\.google\.com\//.test(URL_SUIVI)) return;
+  window.ebSuiviCharge = true;
+  if(typeof EB_EST_TEST !== 'undefined' && EB_EST_TEST) return;
+  if(!/(^|\.)elkhab\.com$/.test(location.hostname)) return;
+  try {
+    var moi = new URLSearchParams(location.search).get('moi');
+    if(moi === 'elkhab') localStorage.setItem('eb_suivi_moi', '1');
+    if(moi === '0') localStorage.removeItem('eb_suivi_moi');
+    if(localStorage.getItem('eb_suivi_moi') === '1') return;
+  } catch(e){}
+  if(navigator.webdriver) return;
+
+  var site = location.hostname.replace(/\.elkhab\.com$/, '').replace(/^(www\.)?elkhab\.com$/, 'accueil');
+  var app = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'téléphone' : 'ordinateur';
+  function memo(k, v){ try { if(v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch(e){ return null; } }
+  var parcours = memo('eb_suivi_id');
+  if(!parcours){ parcours = Math.random().toString(36).slice(2, 10); memo('eb_suivi_id', parcours); }
+  var src = (function(){
+    var q = new URLSearchParams(location.search);
+    var u = q.get('utm_source') || (q.get('fbclid') ? 'facebook/instagram' : '') || (q.get('ttclid') ? 'tiktok' : '') || (q.get('gclid') ? 'google (pub)' : '');
+    if(u) return u;
+    var r = ''; try { r = document.referrer ? new URL(document.referrer).hostname : ''; } catch(e){}
+    if(!r) return 'direct';
+    if(/(^|\.)elkhab\.com$/.test(r)) return 'site ELKHA.B';
+    if(/instagram/.test(r)) return 'instagram';
+    if(/facebook/.test(r)) return 'facebook';
+    if(/tiktok/.test(r)) return 'tiktok';
+    if(/google\./.test(r)) return 'google';
+    if(/pinterest/.test(r)) return 'pinterest';
+    return r;
+  })();
+
+  var dejaVu = {};
+  function envoyer(etape, soin, unique){
+    var cle = etape + '|' + (soin || '');
+    if(unique){ if(dejaVu[cle]) return; dejaVu[cle] = true; }
+    var q = 'e=' + encodeURIComponent(etape) + '&s=' + encodeURIComponent(soin || '') + '&site=' + encodeURIComponent(site)
+      + '&src=' + encodeURIComponent(src) + '&app=' + encodeURIComponent(app) + '&id=' + encodeURIComponent(parcours);
+    try { fetch(URL_SUIVI + '?' + q, { method: 'POST', mode: 'no-cors', keepalive: true }); } catch(e){}
+  }
+  window.ebSuivi = envoyer;
+
+  // 1. Visite (une fois par page) ; sur visage.elkhab.com, chaque page est une fiche
+  envoyer('visite', site === 'visage' ? location.pathname.replace(/^\/|\.html$/g, '') : '', true);
+  if(site === 'visage' && location.pathname.length > 1) envoyer('fiche', location.pathname.replace(/^\/|\.html$/g, ''), true);
+
+  // 2. Fiche ouverte : la fiche écrit ?fiche=… (ou ?mini=…) dans l'adresse
+  function ficheDeLAdresse(){
+    try { var q = new URLSearchParams(location.search); var f = q.get('fiche') || q.get('mini'); if(f) envoyer('fiche', f, true); } catch(e){}
+  }
+  ['pushState', 'replaceState'].forEach(function(n){
+    var orig = history[n];
+    history[n] = function(){ var r = orig.apply(this, arguments); ficheDeLAdresse(); return r; };
+  });
+  ficheDeLAdresse();
+
+  // 3. Ajout au panier (appelé par ebCartAddItem ; nom du soin lu dans le panier renvoyé par Shopify)
+  window.ebSuiviAjout = function(variantId, p){
+    Promise.resolve(p).then(function(cart){
+      var nom = String(variantId);
+      try {
+        (cart.lines.edges || []).forEach(function(e){
+          var m = e.node.merchandise;
+          if(m && String(m.id).split('/').pop() === String(variantId)) nom = m.product.title + (m.title && m.title !== 'Default Title' ? ' · ' + m.title : '');
+        });
+      } catch(e){}
+      envoyer('ajout', nom + (cart ? '' : ' (refusé)'));
+    }, function(){ envoyer('ajout', String(variantId) + ' (erreur)'); });
+  };
+  // 4. Panier ouvert et 5. Clic sur « Passer au paiement » : appelés depuis openCart et le bouton de paiement
 })();
