@@ -22,9 +22,9 @@
     'Radiance Eye Cream','Lumi-Eyes Bright & Glow Niacinamide + Acide hyaluronique',
     'Lumi-Eyes Bright & Glow Caféine + Vitamine C','Lumi-Eyes Bright & Glow Antioxydants + Provitamine B5',
     'Routine éclat','Routine hydratation','Routine fermeté','Routine équilibre',
-    'Routine teint & protection','Routine regard',
+    'Routine teint & protection','Routine regard','Routine régénération',
     // Bloom, nouveaux soins
-    'Lumi-Bloom Arbutin','Milky Bloom','Lumi-Pure','Radiance Cleanser','Luminescence Boost',
+    'Lumi-Bloom Arbutin','Milky Bloom','Lumi-Pure','Radiance Cleanser','Luminescence Boost','Lumi-Glow PDRN',
     // Balance
     'Hydra Balance','Balance Calm Jour','Balance Calm Nuit','Ceramide Night Restore','Cellular Renew','Cellular Eye Restore','Active Lift',
     'Age Lift','Eye Lift','Cellular Reveal','Bakuchiol Elixir','Spot Control','Bright Control','BHA Balance','Glyco Balance','AHA Balance Peel',
